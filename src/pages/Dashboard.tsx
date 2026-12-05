@@ -29,7 +29,9 @@ import {
   getGrowthData,
   getMilestones,
   getTrades,
+  getDailyProgress,
   type TradeRecord,
+  type DailyProgressEntry,
 } from "../services/firebase";
 import { useSiteConfig } from "../context/SiteContext";
 import { useExecutiveChat } from "../context/ChatContext";
@@ -39,6 +41,7 @@ import {
   LOCAL_ASSETS,
   SERIES_ONE_ASSETS,
 } from "../lib/defaults";
+import { SeriesProgressTracker } from "../components/series/SeriesProgressTracker";
 import { AnimatedCounter } from "../components/motion/AnimatedCounter";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
 import {
@@ -122,6 +125,7 @@ export default function Dashboard() {
   );
   const [milestones, setMilestones] = useState<any[]>(DEFAULT_MILESTONES);
   const [trades, setTrades] = useState<TradeRecord[]>([]);
+  const [dailyEntries, setDailyEntries] = useState<DailyProgressEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const [timeframe, setTimeframe] = useState<TimeframeOption>("all");
@@ -133,10 +137,11 @@ export default function Dashboard() {
     let active = true;
     const fetchData = async () => {
       try {
-        const [gData, mData, tData] = await Promise.all([
+        const [gData, mData, tData, dData] = await Promise.all([
           getGrowthData(),
           getMilestones(),
           getTrades(),
+          getDailyProgress(),
         ]);
         if (!active) return;
         if (gData && gData.length > 0) {
@@ -152,6 +157,9 @@ export default function Dashboard() {
         }
         if (tData && tData.length > 0) {
           setTrades(tData);
+        }
+        if (dData && dData.length > 0) {
+          setDailyEntries(dData);
         }
       } catch (e) {
         console.warn("Using default progress metrics", e);
@@ -757,6 +765,13 @@ export default function Dashboard() {
           </div>
         </SpotlightCard>
       </motion.div>
+
+      {/* Series 01 Daily Profit/Loss Chart + Auto Progress & Upcoming Series 02 ($5K -> $100K) */}
+      <SeriesProgressTracker
+        config={config}
+        dailyEntries={dailyEntries}
+        loading={isLoading}
+      />
 
       {/* Trading Performance & Transparency Section (Calculated strictly from real Firestore trades records) */}
       <motion.div

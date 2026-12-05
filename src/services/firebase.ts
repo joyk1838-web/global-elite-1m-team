@@ -242,3 +242,56 @@ export const deleteTradeRecord = async (tradeId: string) => {
   }
 };
 
+// Daily Series Progress (Series 1 & Series 2 Profit/Loss Tracker)
+export interface DailyProgressEntry {
+  id: string;
+  series: 'series-1' | 'series-2';
+  date: string;
+  dayNumber: number;
+  pnl: number;
+  tradesCount?: number;
+  winsCount?: number;
+  lossesCount?: number;
+  notes?: string;
+  order: number;
+}
+
+export const getDailyProgress = async (
+  seriesFilter?: 'series-1' | 'series-2'
+): Promise<DailyProgressEntry[]> => {
+  try {
+    const q = query(collection(db, 'daily_progress'), orderBy('order', 'asc'));
+    const querySnapshot = await getDocs(q);
+    const all = querySnapshot.docs
+      .map((d) => ({
+        id: d.id,
+        ...(d.data() as Omit<DailyProgressEntry, 'id'>),
+      }))
+      .sort((a, b) => (a.dayNumber ?? a.order ?? 0) - (b.dayNumber ?? b.order ?? 0));
+    return seriesFilter ? all.filter((entry) => entry.series === seriesFilter) : all;
+  } catch (error) {
+    console.warn("Unable to fetch daily progress from Firestore:", error);
+    return [];
+  }
+};
+
+export const saveDailyProgress = async (
+  dayId: string,
+  data: Omit<DailyProgressEntry, 'id'>
+) => {
+  try {
+    const docRef = doc(db, 'daily_progress', dayId);
+    await setDoc(docRef, data, { merge: true });
+  } catch (error) {
+    handleFirestoreError(error, 'write', 'daily_progress/' + dayId);
+  }
+};
+
+export const deleteDailyProgress = async (dayId: string) => {
+  try {
+    await deleteDoc(doc(db, 'daily_progress', dayId));
+  } catch (error) {
+    handleFirestoreError(error, 'delete', 'daily_progress/' + dayId);
+  }
+};
+

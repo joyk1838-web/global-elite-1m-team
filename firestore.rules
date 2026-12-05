@@ -100,21 +100,41 @@ service cloud.firestore {
              data.order is number;
     }
 
+    function isValidDailyProgress(data) {
+      return data.keys().hasAll(['series', 'date', 'dayNumber', 'pnl', 'order']) &&
+             data.keys().hasOnly(['id', 'series', 'date', 'dayNumber', 'pnl', 'tradesCount', 'winsCount', 'lossesCount', 'notes', 'order']) &&
+             data.series in ['series-1', 'series-2'] &&
+             data.date is string && data.date.size() > 0 && data.date.size() <= 32 &&
+             data.dayNumber is number && data.dayNumber >= 1 &&
+             data.pnl is number &&
+             (!('tradesCount' in data) || (data.tradesCount is number && data.tradesCount >= 0)) &&
+             (!('winsCount' in data) || (data.winsCount is number && data.winsCount >= 0)) &&
+             (!('lossesCount' in data) || (data.lossesCount is number && data.lossesCount >= 0)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+             data.order is number;
+    }
+
     function isValidSiteConfig(data) {
       return data.keys().hasOnly([
                'companyName', 'tagline', 'heroEyebrow', 'heroTitle', 'heroSubtitle',
-               'mission', 'vision', 'mdName', 'mdRole', 'mdImage', 'mdQuote',
+               'missionHeadline', 'mission', 'visionHeadline', 'vision', 'globalCorridors',
+               'mdName', 'mdRole', 'mdImage', 'mdQuote',
                'mdBannerQuote', 'totalRevenue', 'netWorth', 'multiplier', 'status',
                'activeUnits', 'valuationTarget', 'contactEmail', 'linkedinUrl',
-               'twitterUrl', 'instagramUrl'
+               'twitterUrl', 'instagramUrl',
+               'series1Title', 'series1Subtitle', 'series1Start', 'series1Target', 'series1Status',
+               'series2Title', 'series2Subtitle', 'series2Start', 'series2Target', 'series2Status', 'series2Note'
              ]) &&
              (!('companyName' in data) || (data.companyName is string && data.companyName.size() <= 120)) &&
              (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 200)) &&
              (!('heroEyebrow' in data) || (data.heroEyebrow is string && data.heroEyebrow.size() <= 200)) &&
              (!('heroTitle' in data) || (data.heroTitle is string && data.heroTitle.size() <= 200)) &&
              (!('heroSubtitle' in data) || (data.heroSubtitle is string && data.heroSubtitle.size() <= 1200)) &&
+             (!('missionHeadline' in data) || (data.missionHeadline is string && data.missionHeadline.size() <= 200)) &&
              (!('mission' in data) || (data.mission is string && data.mission.size() <= 1200)) &&
+             (!('visionHeadline' in data) || (data.visionHeadline is string && data.visionHeadline.size() <= 200)) &&
              (!('vision' in data) || (data.vision is string && data.vision.size() <= 1200)) &&
+             (!('globalCorridors' in data) || (data.globalCorridors is string && data.globalCorridors.size() <= 200)) &&
              (!('mdName' in data) || (data.mdName is string && data.mdName.size() <= 120)) &&
              (!('mdRole' in data) || (data.mdRole is string && data.mdRole.size() <= 120)) &&
              (!('mdImage' in data) || isSafeUrlOrEmpty(data.mdImage, 350000)) &&
@@ -129,7 +149,18 @@ service cloud.firestore {
              (!('contactEmail' in data) || (data.contactEmail is string && data.contactEmail.size() <= 200)) &&
              (!('linkedinUrl' in data) || isSafeUrlOrEmpty(data.linkedinUrl, 500)) &&
              (!('twitterUrl' in data) || isSafeUrlOrEmpty(data.twitterUrl, 500)) &&
-             (!('instagramUrl' in data) || isSafeUrlOrEmpty(data.instagramUrl, 500));
+             (!('instagramUrl' in data) || isSafeUrlOrEmpty(data.instagramUrl, 500)) &&
+             (!('series1Title' in data) || (data.series1Title is string && data.series1Title.size() <= 200)) &&
+             (!('series1Subtitle' in data) || (data.series1Subtitle is string && data.series1Subtitle.size() <= 800)) &&
+             (!('series1Start' in data) || (data.series1Start is number && data.series1Start >= 0)) &&
+             (!('series1Target' in data) || (data.series1Target is number && data.series1Target > 0)) &&
+             (!('series1Status' in data) || (data.series1Status is string && data.series1Status.size() <= 64)) &&
+             (!('series2Title' in data) || (data.series2Title is string && data.series2Title.size() <= 200)) &&
+             (!('series2Subtitle' in data) || (data.series2Subtitle is string && data.series2Subtitle.size() <= 800)) &&
+             (!('series2Start' in data) || (data.series2Start is number && data.series2Start >= 0)) &&
+             (!('series2Target' in data) || (data.series2Target is number && data.series2Target > 0)) &&
+             (!('series2Status' in data) || (data.series2Status is string && data.series2Status.size() <= 64)) &&
+             (!('series2Note' in data) || (data.series2Note is string && data.series2Note.size() <= 800));
     }
 
     match /{document=**} {
@@ -176,6 +207,12 @@ service cloud.firestore {
       allow read: if true;
       allow create, update: if isAdmin() && isValidId(tradeId) && isValidTradeRecord(request.resource.data);
       allow delete: if isAdmin() && isValidId(tradeId);
+    }
+
+    match /daily_progress/{dayId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidId(dayId) && isValidDailyProgress(request.resource.data);
+      allow delete: if isAdmin() && isValidId(dayId);
     }
 
     match /config/{configId} {

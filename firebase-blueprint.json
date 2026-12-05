@@ -98,9 +98,26 @@
       },
       "required": ["date", "entryType", "order"]
     },
+    "DailyProgress": {
+      "title": "Daily Progress",
+      "description": "Daily profit and loss tracking records for Series 01 ($600 to $5K) and Series 02 ($5K to $100K)",
+      "type": "object",
+      "properties": {
+        "series": { "type": "string", "enum": ["series-1", "series-2"] },
+        "date": { "type": "string", "maxLength": 32 },
+        "dayNumber": { "type": "number" },
+        "pnl": { "type": "number" },
+        "tradesCount": { "type": "number" },
+        "winsCount": { "type": "number" },
+        "lossesCount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "order": { "type": "number" }
+      },
+      "required": ["series", "date", "dayNumber", "pnl", "order"]
+    },
     "SiteConfig": {
       "title": "Site Config",
-      "description": "Global company identity, hero content, founder profile, metrics, and contact details",
+      "description": "Global company identity, hero content, founder profile, series settings, metrics, and contact details",
       "type": "object",
       "properties": {
         "companyName": { "type": "string", "maxLength": 120 },
@@ -108,8 +125,11 @@
         "heroEyebrow": { "type": "string", "maxLength": 200 },
         "heroTitle": { "type": "string", "maxLength": 200 },
         "heroSubtitle": { "type": "string", "maxLength": 1200 },
+        "missionHeadline": { "type": "string", "maxLength": 200 },
         "mission": { "type": "string", "maxLength": 1200 },
+        "visionHeadline": { "type": "string", "maxLength": 200 },
         "vision": { "type": "string", "maxLength": 1200 },
+        "globalCorridors": { "type": "string", "maxLength": 200 },
         "mdName": { "type": "string", "maxLength": 120 },
         "mdRole": { "type": "string", "maxLength": 120 },
         "mdImage": { "type": "string", "maxLength": 350000 },
@@ -124,7 +144,18 @@
         "contactEmail": { "type": "string", "maxLength": 200 },
         "linkedinUrl": { "type": "string", "maxLength": 500 },
         "twitterUrl": { "type": "string", "maxLength": 500 },
-        "instagramUrl": { "type": "string", "maxLength": 500 }
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "series1Title": { "type": "string", "maxLength": 200 },
+        "series1Subtitle": { "type": "string", "maxLength": 800 },
+        "series1Start": { "type": "number" },
+        "series1Target": { "type": "number" },
+        "series1Status": { "type": "string", "maxLength": 64 },
+        "series2Title": { "type": "string", "maxLength": 200 },
+        "series2Subtitle": { "type": "string", "maxLength": 800 },
+        "series2Start": { "type": "number" },
+        "series2Target": { "type": "number" },
+        "series2Status": { "type": "string", "maxLength": 64 },
+        "series2Note": { "type": "string", "maxLength": 800 }
       },
       "required": ["companyName", "mission"]
     }
@@ -157,6 +188,10 @@
     "trades": {
       "schema": "TradeRecord",
       "description": "Optional verified trading ledger entries"
+    },
+    "daily_progress": {
+      "schema": "DailyProgress",
+      "description": "Daily profit and loss tracking records for Series 01 and Series 02"
     },
     "config": {
       "schema": "SiteConfig",

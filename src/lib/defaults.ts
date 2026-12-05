@@ -9,6 +9,8 @@ export const LOCAL_ASSETS = {
   strategyRoom: strategyRoomImg,
   globalNetwork: globalNetworkImg,
   founderPortrait: "/assets/aistudio/IMG_7573_d82d520e.jpeg",
+  anisurPortrait: "/assets/aistudio/IMG_1071_809c7918.jpeg",
+  babuPortrait: "/assets/aistudio/IMG_1078_1b4ee57c.jpeg",
 };
 
 export interface SiteConfigData {
@@ -17,8 +19,11 @@ export interface SiteConfigData {
   heroEyebrow: string;
   heroTitle: string;
   heroSubtitle: string;
+  missionHeadline: string;
   mission: string;
+  visionHeadline: string;
   vision: string;
+  globalCorridors: string;
   mdName: string;
   mdRole: string;
   mdImage: string;
@@ -34,6 +39,17 @@ export interface SiteConfigData {
   linkedinUrl: string;
   twitterUrl: string;
   instagramUrl: string;
+  series1Title: string;
+  series1Subtitle: string;
+  series1Start: number;
+  series1Target: number;
+  series1Status: string;
+  series2Title: string;
+  series2Subtitle: string;
+  series2Start: number;
+  series2Target: number;
+  series2Status: string;
+  series2Note: string;
 }
 
 export const DEFAULT_SITE_CONFIG: SiteConfigData = {
@@ -43,8 +59,11 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   heroTitle: "Building Excellence",
   heroSubtitle:
     "From $1K to $1M and beyond. Engineering a disciplined portfolio of high-conviction ventures built for financial sovereignty and global scale.",
+  missionHeadline: "Our Corporate Mission",
   mission: "Scale from $1K to $1M and achieve enduring financial freedom.",
+  visionHeadline: "Vision 2030",
   vision: "A borderless portfolio of category-leading enterprises by 2030.",
+  globalCorridors: "Dhaka HQ · Dubai · London · Singapore",
   mdName: "MD JOY HOSSEN",
   mdRole: "Founder",
   mdImage: "/assets/aistudio/IMG_7573_d82d520e.jpeg",
@@ -61,6 +80,20 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   linkedinUrl: "",
   twitterUrl: "",
   instagramUrl: "",
+  series1Title: "$600 → $5K Live Challenge Series",
+  series1Subtitle:
+    "সহজ বাংলায় ট্রেডিং শিক্ষা এবং নিয়ম মেনে $600 থেকে $5,000 ক্যাপিটাল গ্রোথের লাইভ প্রজেক্ট।",
+  series1Start: 600,
+  series1Target: 5000,
+  series1Status: "Active",
+  series2Title: "$5K → $100K Capital Expansion",
+  series2Subtitle:
+    "প্রথম সিরিজ ($600 → $5K) সফলভাবে সম্পন্ন হওয়ার পর পরবর্তী ধাপে $5,000 থেকে $100,000 ক্যাপিটাল স্কেলিং সিরিজ।",
+  series2Start: 5000,
+  series2Target: 100000,
+  series2Status: "Upcoming",
+  series2Note:
+    "Unlocks upon completing Series 01 ($5,000 target) with strict risk management and compounding discipline.",
 };
 
 export const DEFAULT_BRANDS = [
@@ -138,7 +171,7 @@ export const DEFAULT_TEAM = [
     name: "ANISUR RAHMAN",
     role: "Team Member",
     bio: "Core member of ELITE TEAM 07 contributing to planning, coordination, and active series growth.",
-    image: "",
+    image: "/assets/aistudio/IMG_1071_809c7918.jpeg",
     badges: [] as string[],
     initials: "AR",
     email: "",
@@ -148,12 +181,12 @@ export const DEFAULT_TEAM = [
   },
   {
     id: "babu",
-    name: "BABU",
+    name: "Babu Ahammed",
     role: "Team Member",
     bio: "Core member of ELITE TEAM 07 contributing to collaborative execution and momentum.",
-    image: "",
+    image: "/assets/aistudio/IMG_1078_1b4ee57c.jpeg",
     badges: [] as string[],
-    initials: "BB",
+    initials: "BA",
     email: "",
     linkedin: "",
     twitter: "",
@@ -185,23 +218,44 @@ export function getMemberInitials(member: any): string {
   return "EG";
 }
 
+export function getDefaultMemberPortrait(member: any): string {
+  if (!member) return "";
+  if (isFounderMember(member)) return LOCAL_ASSETS.founderPortrait;
+  const rawName = String(member.name || "").trim().toLowerCase();
+  if (member.id === "anisur" || rawName === "anisur rahman") {
+    return LOCAL_ASSETS.anisurPortrait;
+  }
+  if (member.id === "babu" || rawName === "babu" || rawName === "babu ahammed") {
+    return LOCAL_ASSETS.babuPortrait;
+  }
+  return "";
+}
+
 export function normalizeTeamMembers(members: any[]): any[] {
   return (members || []).map((member) => {
     const founder = isFounderMember(member);
     const rawImage = typeof member?.image === "string" ? member.image.trim() : "";
     const rawName = String(member?.name || "").trim();
-    const displayName =
-      founder && rawName.toLowerCase() === "md joy hossen"
-        ? "MD JOY HOSSEN"
-        : rawName;
+    const isBabu = member?.id === "babu" || rawName.toLowerCase() === "babu";
+    let displayName = rawName;
+    if (founder && rawName.toLowerCase() === "md joy hossen") {
+      displayName = "MD JOY HOSSEN";
+    } else if (isBabu && rawName.toLowerCase() === "babu") {
+      displayName = "Babu Ahammed";
+    }
+
+    const normalizedInitials =
+      isBabu && String(member?.initials || "").toUpperCase() === "BB"
+        ? "BA"
+        : getMemberInitials({ ...member, name: displayName });
 
     return {
       ...member,
       name: displayName || member?.name || "",
       role: founder ? "Founder" : "Team Member",
       badges: [],
-      image: rawImage || (founder ? LOCAL_ASSETS.founderPortrait : ""),
-      initials: getMemberInitials(member),
+      image: rawImage || getDefaultMemberPortrait(member),
+      initials: normalizedInitials,
     };
   });
 }
@@ -331,6 +385,20 @@ export const DEFAULT_GALLERY = [
     title: "MD JOY HOSSEN — Founder of GLOBAL ELITE 1M TEAM",
     category: "Leadership",
     uploadedAt: "2026-11-24T18:00:00.000Z",
+  },
+  {
+    id: "gal-member-anisur",
+    url: "/assets/aistudio/IMG_1071_809c7918.jpeg",
+    title: "ANISUR RAHMAN — Team Member of GLOBAL ELITE 1M TEAM",
+    category: "Leadership",
+    uploadedAt: "2026-12-05T13:42:00.000Z",
+  },
+  {
+    id: "gal-member-babu",
+    url: "/assets/aistudio/IMG_1078_1b4ee57c.jpeg",
+    title: "Babu Ahammed — Team Member of GLOBAL ELITE 1M TEAM",
+    category: "Leadership",
+    uploadedAt: "2026-12-05T13:46:00.000Z",
   },
   {
     id: "gal-s1-1",

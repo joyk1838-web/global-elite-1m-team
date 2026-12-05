@@ -59,14 +59,14 @@ export default function Founder() {
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      url: "https://global-elite-1m-team.vercel.app/md-joy-hossen",
+      url: "https://globaleliteteam.site/md-joy-hossen",
       mainEntity: {
         "@type": "Person",
-        "@id": "https://global-elite-1m-team.vercel.app/#founder",
+        "@id": "https://globaleliteteam.site/#founder",
         name: founderName,
         alternateName: ["MD Joy Hossen", "Joy Hossen"],
         jobTitle: "Founder",
-        image: `https://global-elite-1m-team.vercel.app${
+        image: `https://globaleliteteam.site${
           founderPortrait.startsWith("/") ? founderPortrait : `/${founderPortrait}`
         }`,
         description: founderBio,
@@ -74,7 +74,7 @@ export default function Founder() {
           "@type": "Organization",
           name: "GLOBAL ELITE 1M TEAM",
           alternateName: "ELITE GROUP",
-          url: "https://global-elite-1m-team.vercel.app/",
+          url: "https://globaleliteteam.site/",
         },
         ...(sameAs.length > 0 ? { sameAs } : {}),
       },

@@ -50,21 +50,21 @@ export default function Team() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: "GLOBAL ELITE 1M TEAM — Founder & Team",
-      url: "https://global-elite-1m-team.vercel.app/team",
+      url: "https://globaleliteteam.site/team",
       mainEntity: {
         "@type": "Person",
-        "@id": "https://global-elite-1m-team.vercel.app/#founder",
+        "@id": "https://globaleliteteam.site/#founder",
         name: founderName,
         alternateName: ["MD Joy Hossen", "Joy Hossen"],
         jobTitle: "Founder",
         image: founderImg.startsWith("http")
           ? founderImg
-          : `https://global-elite-1m-team.vercel.app${founderImg}`,
-        url: "https://global-elite-1m-team.vercel.app/md-joy-hossen",
+          : `https://globaleliteteam.site${founderImg}`,
+        url: "https://globaleliteteam.site/md-joy-hossen",
         worksFor: {
           "@type": "Organization",
           name: "GLOBAL ELITE 1M TEAM",
-          url: "https://global-elite-1m-team.vercel.app/",
+          url: "https://globaleliteteam.site/",
         },
       },
     },
@@ -214,14 +214,14 @@ export default function Team() {
                     {memberImg ? (
                       <img
                         src={memberImg}
-                        alt={member.name}
+                        alt={`${member.name} — Team Member of GLOBAL ELITE 1M TEAM`}
                         loading="lazy"
                         decoding="async"
-                        className="w-12 h-12 rounded-xl border border-white/10 object-cover shrink-0"
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-white/15 object-cover object-top shrink-0"
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center shrink-0">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center shrink-0">
                         <span className="font-heading text-base font-semibold text-zinc-200">
                           {member.initials}
                         </span>

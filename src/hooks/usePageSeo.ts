@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_ORIGIN = "https://global-elite-1m-team.vercel.app";
+const SITE_ORIGIN = "https://globaleliteteam.site";
 const BRAND_NAME = "GLOBAL ELITE 1M TEAM";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/aistudio/IMG_8702_c83b4115.png`;
 

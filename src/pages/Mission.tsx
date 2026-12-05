@@ -61,7 +61,7 @@ export default function Mission() {
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            Our Corporate Mission
+            {config.missionHeadline || "Our Corporate Mission"}
           </TextMaskReveal>
         </h1>
         <motion.p

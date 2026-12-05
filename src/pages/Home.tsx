@@ -12,7 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import { sanitizeHref, sanitizeImageSrc } from "@/lib/utils";
 import { usePageSeo } from "../hooks/usePageSeo";
-import { getBrands, getTeam } from "../services/firebase";
+import { getBrands, getTeam, getDailyProgress, type DailyProgressEntry } from "../services/firebase";
 import { Logo } from "@/components/ui/Logo";
 import { useSiteConfig } from "../context/SiteContext";
 import { useExecutiveChat } from "../context/ChatContext";
@@ -24,6 +24,7 @@ import {
   isFounderMember,
   normalizeTeamMembers,
 } from "../lib/defaults";
+import { SeriesProgressTracker } from "../components/series/SeriesProgressTracker";
 import { ParticleSculpture, type ParticleShape } from "../components/motion/ParticleSculpture";
 import { AnimatedCounter } from "../components/motion/AnimatedCounter";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
@@ -144,6 +145,8 @@ export default function Home() {
   const { openChat } = useExecutiveChat();
   const [brands, setBrands] = useState<any[]>(DEFAULT_BRANDS);
   const [teamMembers, setTeamMembers] = useState<any[]>(DEFAULT_TEAM);
+  const [dailyEntries, setDailyEntries] = useState<DailyProgressEntry[]>([]);
+  const [loadingDaily, setLoadingDaily] = useState(true);
   const [activeCapIndex, setActiveCapIndex] = useState(0);
   const [activeVentureIndex, setActiveVentureIndex] = useState(0);
   const [activeSeriesIndex, setActiveSeriesIndex] = useState(0);
@@ -174,6 +177,9 @@ export default function Home() {
         setTeamMembers(normalizeTeamMembers(DEFAULT_TEAM));
       }
     });
+    getDailyProgress()
+      .then((data) => setDailyEntries(data || []))
+      .finally(() => setLoadingDaily(false));
   }, []);
 
   const activeCap = CAPABILITIES[activeCapIndex] || CAPABILITIES[0];
@@ -371,17 +377,18 @@ export default function Home() {
           >
             <motion.div variants={fadeUpItem} className="space-y-3">
               <p className="text-xs font-medium tracking-[0.2em] uppercase text-primary">
-                First Series · Active Project
+                First Series · {config.series1Status || "Active Project"}
               </p>
               <h2 className="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-50">
-                <WordStaggerReveal text="$600 → $5K Live Challenge Series" />
+                <WordStaggerReveal text={config.series1Title || "$600 → $5K Live Challenge Series"} />
               </h2>
             </motion.div>
             <motion.p
               variants={fadeUpItem}
               className="max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed"
             >
-              সহজ বাংলায় ট্রেডিং শিক্ষা এবং নিয়ম মেনে $600 থেকে $5,000 ক্যাপিটাল গ্রোথের লাইভ প্রজেক্ট।
+              {config.series1Subtitle ||
+                "সহজ বাংলায় ট্রেডিং শিক্ষা এবং নিয়ম মেনে $600 থেকে $5,000 ক্যাপিটাল গ্রোথের লাইভ প্রজেক্ট।"}
             </motion.p>
           </motion.div>
 
@@ -575,6 +582,14 @@ export default function Home() {
               </motion.div>
             </ParallaxFrame>
           </div>
+
+          {/* Series 01 Live Daily Profit/Loss Chart + Auto Progress + Upcoming Series 02 ($5K -> $100K) */}
+          <SeriesProgressTracker
+            config={config}
+            dailyEntries={dailyEntries}
+            loading={loadingDaily}
+            showDashboardLink
+          />
         </div>
       </section>
 
@@ -985,13 +1000,18 @@ export default function Home() {
               variants={fadeUpItem}
               className="pt-2 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm font-medium text-zinc-300"
             >
-              <span>Dhaka HQ</span>
-              <span className="text-primary/60" aria-hidden="true">·</span>
-              <span>Dubai</span>
-              <span className="text-primary/60" aria-hidden="true">·</span>
-              <span>London</span>
-              <span className="text-primary/60" aria-hidden="true">·</span>
-              <span>Singapore</span>
+              {(config.globalCorridors || "Dhaka HQ · Dubai · London · Singapore")
+                .split("·")
+                .map((c) => c.trim())
+                .filter(Boolean)
+                .map((corridor, idx, arr) => (
+                  <span key={`${corridor}-${idx}`} className="inline-flex items-center gap-7">
+                    <span>{corridor}</span>
+                    {idx < arr.length - 1 && (
+                      <span className="text-primary/60" aria-hidden="true">·</span>
+                    )}
+                  </span>
+                ))}
             </motion.div>
           </motion.div>
 
@@ -1107,14 +1127,14 @@ export default function Home() {
                               {memberImg ? (
                                 <img
                                   src={memberImg}
-                                  alt={member.name}
+                                  alt={`${member.name} — Team Member of GLOBAL ELITE 1M TEAM`}
                                   loading="lazy"
                                   decoding="async"
-                                  className="w-11 h-11 rounded-lg border border-white/10 object-cover shrink-0"
+                                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-white/15 object-cover object-top shrink-0"
                                   referrerPolicy="no-referrer"
                                 />
                               ) : (
-                                <div className="w-11 h-11 rounded-lg border border-white/10 bg-white/[0.03] flex items-center justify-center">
+                                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center">
                                   <span className="font-heading text-sm font-semibold text-zinc-200">
                                     {member.initials}
                                   </span>

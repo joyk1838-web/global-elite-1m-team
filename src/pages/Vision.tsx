@@ -33,7 +33,7 @@ export default function Vision() {
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            Vision 2030
+            {config.visionHeadline || "Vision 2030"}
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -161,7 +161,7 @@ export default function Vision() {
               Positioning ELITE GROUP ventures across strategic global commercial hubs through 2030.
             </p>
             <p className="text-xs font-mono tracking-[0.22em] text-primary uppercase">
-              Dhaka · Dubai · New York · London · Singapore
+              {config.globalCorridors || "Dhaka HQ · Dubai · London · Singapore"}
             </p>
           </div>
         </motion.section>

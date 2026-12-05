@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://global-elite-1m-team.vercel.app/sitemap.xml
+Sitemap: https://globaleliteteam.site/sitemap.xml
