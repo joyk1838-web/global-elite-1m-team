@@ -50,21 +50,21 @@ export default function Team() {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: "GLOBAL ELITE 1M TEAM — Founder & Team",
-      url: "https://globaleliteteam.site/team",
+      url: "https://www.globaleliteteam.site/team",
       mainEntity: {
         "@type": "Person",
-        "@id": "https://globaleliteteam.site/#founder",
+        "@id": "https://www.globaleliteteam.site/#founder",
         name: founderName,
         alternateName: ["MD Joy Hossen", "Joy Hossen"],
         jobTitle: "Founder",
         image: founderImg.startsWith("http")
           ? founderImg
-          : `https://globaleliteteam.site${founderImg}`,
-        url: "https://globaleliteteam.site/md-joy-hossen",
+          : `https://www.globaleliteteam.site${founderImg}`,
+        url: "https://www.globaleliteteam.site/md-joy-hossen",
         worksFor: {
           "@type": "Organization",
           name: "GLOBAL ELITE 1M TEAM",
-          url: "https://globaleliteteam.site/",
+          url: "https://www.globaleliteteam.site/",
         },
       },
     },

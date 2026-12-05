@@ -1,5 +1,6 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
+import fs from "fs";
 import path from "path";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
@@ -99,19 +100,23 @@ async function startServer() {
   });
 
   // Serve SEO files explicitly so they never fall back to index.html
-  const staticRoot =
-    process.env.NODE_ENV === "production"
-      ? path.join(process.cwd(), "dist")
-      : path.join(process.cwd(), "public");
+  const resolveSeoFile = (filename: string) => {
+    const distFile = path.join(process.cwd(), "dist", filename);
+    const publicFile = path.join(process.cwd(), "public", filename);
+    if (process.env.NODE_ENV === "production" && fs.existsSync(distFile)) {
+      return distFile;
+    }
+    return fs.existsSync(publicFile) ? publicFile : distFile;
+  };
 
   app.get("/sitemap.xml", (_req, res) => {
-    res.type("application/xml; charset=utf-8");
-    res.sendFile(path.join(staticRoot, "sitemap.xml"));
+    const filePath = resolveSeoFile("sitemap.xml");
+    res.status(200).type("application/xml; charset=utf-8").sendFile(filePath);
   });
 
   app.get("/robots.txt", (_req, res) => {
-    res.type("text/plain; charset=utf-8");
-    res.sendFile(path.join(staticRoot, "robots.txt"));
+    const filePath = resolveSeoFile("robots.txt");
+    res.status(200).type("text/plain; charset=utf-8").sendFile(filePath);
   });
 
   if (process.env.NODE_ENV !== "production") {
