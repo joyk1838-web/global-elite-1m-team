@@ -25,6 +25,8 @@ import {
   normalizeTeamMembers,
 } from "../lib/defaults";
 import { SeriesProgressTracker } from "../components/series/SeriesProgressTracker";
+import { MemberPortrait } from "../components/team/MemberPortrait";
+import { MemberProfileModal } from "../components/team/MemberProfileModal";
 import { ParticleSculpture, type ParticleShape } from "../components/motion/ParticleSculpture";
 import { AnimatedCounter } from "../components/motion/AnimatedCounter";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
@@ -150,6 +152,7 @@ export default function Home() {
   const [activeCapIndex, setActiveCapIndex] = useState(0);
   const [activeVentureIndex, setActiveVentureIndex] = useState(0);
   const [activeSeriesIndex, setActiveSeriesIndex] = useState(0);
+  const [selectedMember, setSelectedMember] = useState<any | null>(null);
   const [inlinePrompt, setInlinePrompt] = useState("");
 
   const heroRef = useRef<HTMLElement | null>(null);
@@ -583,12 +586,11 @@ export default function Home() {
             </ParallaxFrame>
           </div>
 
-          {/* Series 01 Live Daily Profit/Loss Chart + Auto Progress + Upcoming Series 02 ($5K -> $100K) */}
+          {/* Upcoming Series 02 ($5K -> $100K) */}
           <SeriesProgressTracker
             config={config}
             dailyEntries={dailyEntries}
             loading={loadingDaily}
-            showDashboardLink
           />
         </div>
       </section>
@@ -1060,28 +1062,19 @@ export default function Home() {
                       transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
                       viewport={SCROLL_VIEWPORT}
                     >
-                      <SpotlightCard active className="p-7 sm:p-9 bg-[#0b0b10]">
+                      <SpotlightCard active tilt={false} className="p-6 sm:p-8 bg-[#0b0b10] group">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                          <div className="flex items-start sm:items-center gap-5">
-                            {founderImg ? (
-                              <img
-                                src={founderImg}
-                                alt={`${founderName} — Founder of GLOBAL ELITE 1M TEAM`}
-                                loading="lazy"
-                                decoding="async"
-                                className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-primary/45 object-cover object-top shrink-0"
-                                referrerPolicy="no-referrer"
+                          <div className="flex items-start sm:items-center gap-5 sm:gap-6">
+                            <div className="w-20 h-24 sm:w-24 sm:h-28 rounded-xl border border-primary/45 overflow-hidden shrink-0">
+                              <MemberPortrait
+                                member={{ ...founder, image: founderImg }}
+                                isFounder
+                                className="w-full h-full"
                               />
-                            ) : (
-                              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-primary/40 bg-primary/10 flex items-center justify-center shrink-0">
-                                <span className="font-heading text-lg font-semibold text-primary tracking-tight">
-                                  {founder.initials}
-                                </span>
-                              </div>
-                            )}
+                            </div>
                             <div className="space-y-1.5">
                               <p className="text-xs font-medium tracking-[0.18em] uppercase text-primary">
-                                Founder
+                                Founder · GLOBAL ELITE 1M TEAM
                               </p>
                               <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-50">
                                 <Link
@@ -1091,13 +1084,24 @@ export default function Home() {
                                   {founderName}
                                 </Link>
                               </h3>
-                              <Link
-                                to="/md-joy-hossen"
-                                className="inline-flex items-center gap-1.5 text-xs font-medium text-primary/90 hover:text-primary transition-colors pt-0.5"
-                              >
-                                Founder Profile
-                                <ArrowRight className="w-3 h-3" />
-                              </Link>
+                              <div className="flex flex-wrap items-center gap-4 pt-1">
+                                <Link
+                                  to="/md-joy-hossen"
+                                  className="inline-flex items-center gap-1.5 text-xs font-medium text-primary/90 hover:text-primary transition-colors"
+                                >
+                                  Founder Profile
+                                  <ArrowRight className="w-3 h-3" />
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setSelectedMember({ ...founder, image: founderImg })
+                                  }
+                                  className="text-xs text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
+                                >
+                                  Quick Brief
+                                </button>
+                              </div>
                             </div>
                           </div>
                           {founder.bio && (
@@ -1111,59 +1115,58 @@ export default function Home() {
                   )}
 
                   <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {members.map((member, i) => {
-                      const memberImg = sanitizeImageSrc(member?.image);
-                      return (
-                        <motion.div
-                          key={member.id || i}
-                          initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ duration: 0.6, delay: i * 0.08, ease: EASE_OUT_EXPO }}
-                          viewport={SCROLL_VIEWPORT}
-                          className="h-full"
+                    {members.map((member, i) => (
+                      <motion.div
+                        key={member.id || i}
+                        initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ duration: 0.6, delay: i * 0.08, ease: EASE_OUT_EXPO }}
+                        viewport={SCROLL_VIEWPORT}
+                        className="h-full"
+                      >
+                        <SpotlightCard
+                          tilt={false}
+                          className="p-0 h-full overflow-hidden bg-[#0a0a0e] group cursor-pointer"
                         >
-                          <SpotlightCard className="p-6 h-full flex flex-col justify-between gap-5 bg-[#0a0a0e]">
-                            <div className="flex items-center justify-between gap-3">
-                              {memberImg ? (
-                                <img
-                                  src={memberImg}
-                                  alt={`${member.name} — Team Member of GLOBAL ELITE 1M TEAM`}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-white/15 object-cover object-top shrink-0"
-                                  referrerPolicy="no-referrer"
-                                />
-                              ) : (
-                                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center">
-                                  <span className="font-heading text-sm font-semibold text-zinc-200">
-                                    {member.initials}
-                                  </span>
-                                </div>
-                              )}
-                              <span className="font-mono text-xs text-zinc-600 tabular-nums">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMember(member)}
+                            aria-label={`View profile of ${member.name}`}
+                            className="w-full h-full flex flex-col justify-between text-left cursor-pointer"
+                          >
+                            <div className="relative aspect-[4/4.2] w-full border-b border-white/[0.07]">
+                              <MemberPortrait member={member} className="w-full h-full" />
+                              <span className="pointer-events-none absolute top-3 right-3 font-mono text-[11px] text-zinc-300/85 bg-black/55 backdrop-blur-sm px-2 py-0.5 rounded-md tabular-nums">
                                 {String(i + 1).padStart(2, "0")}
                               </span>
                             </div>
 
-                            <div className="space-y-2">
-                              <div className="space-y-1">
-                                <p className="text-xs font-medium text-zinc-500">
-                                  Team Member
-                                </p>
-                                <h3 className="font-heading text-xl font-semibold text-zinc-50 leading-snug">
+                            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 w-full">
+                              <div className="space-y-2">
+                                <div className="flex items-center gap-2 text-[11px] text-zinc-500">
+                                  <span className="text-primary font-medium">ELITE TEAM 07</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span>Team Member</span>
+                                </div>
+                                <h3 className="font-heading text-xl font-semibold text-zinc-50 group-hover:text-primary transition-colors leading-snug">
                                   {member.name}
                                 </h3>
+                                {member.bio && (
+                                  <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
+                                    {member.bio}
+                                  </p>
+                                )}
                               </div>
-                              {member.bio && (
-                                <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
-                                  {member.bio}
-                                </p>
-                              )}
+
+                              <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs font-medium text-zinc-300 group-hover:text-primary transition-colors">
+                                <span>View Profile</span>
+                                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                              </div>
                             </div>
-                          </SpotlightCard>
-                        </motion.div>
-                      );
-                    })}
+                          </button>
+                        </SpotlightCard>
+                      </motion.div>
+                    ))}
                   </div>
                 </div>
               );
@@ -1305,6 +1308,14 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <MemberProfileModal
+        member={selectedMember}
+        onClose={() => setSelectedMember(null)}
+        onAskStrategist={(name) =>
+          openChat(`Tell me about ${name} and their role in GLOBAL ELITE 1M TEAM.`)
+        }
+      />
     </div>
   );
 }

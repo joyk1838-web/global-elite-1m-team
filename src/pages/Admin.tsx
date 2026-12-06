@@ -1135,7 +1135,7 @@ export default function Admin() {
                 Daily Progress &amp; Profit / Loss Logger
               </h2>
               <p className="text-sm text-zinc-400">
-                প্রতিদিনের প্রফিট বা লস যোগ করুন — সাথে সাথে ওয়েবসাইটের Series 01 চার্ট এবং প্রোগ্রেস বার আপডেট হবে।
+                প্রতিদিনের প্রফিট বা লস রেকর্ড সংরক্ষণ ও পরিচালনা করুন।
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -1418,7 +1418,7 @@ export default function Admin() {
                   No daily profit/loss sessions logged yet
                 </p>
                 <p className="text-xs text-zinc-400">
-                  Click &ldquo;Add Series 1 Day&rdquo; to log Day 01 profit or loss. The website&apos;s Series 01 chart and progress bar update immediately.
+                  Click &ldquo;Add Series 1 Day&rdquo; to record a daily trading session log.
                 </p>
               </div>
               <Button className="gold-glow" onClick={() => openNewDailyForm("series-1")}>

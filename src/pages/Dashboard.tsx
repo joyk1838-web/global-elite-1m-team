@@ -766,7 +766,7 @@ export default function Dashboard() {
         </SpotlightCard>
       </motion.div>
 
-      {/* Series 01 Daily Profit/Loss Chart + Auto Progress & Upcoming Series 02 ($5K -> $100K) */}
+      {/* Upcoming Series 02 ($5K -> $100K) */}
       <SeriesProgressTracker
         config={config}
         dailyEntries={dailyEntries}

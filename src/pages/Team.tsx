@@ -6,6 +6,7 @@ import { sanitizeHref, sanitizeImageSrc } from "@/lib/utils";
 import { usePageSeo } from "../hooks/usePageSeo";
 import { getTeam } from "../services/firebase";
 import { useSiteConfig } from "../context/SiteContext";
+import { useExecutiveChat } from "../context/ChatContext";
 import {
   DEFAULT_TEAM,
   LOCAL_ASSETS,
@@ -14,12 +15,16 @@ import {
 } from "../lib/defaults";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
 import { EASE_OUT_EXPO, TextMaskReveal } from "../components/motion/MotionPrimitives";
+import { MemberPortrait } from "../components/team/MemberPortrait";
+import { MemberProfileModal } from "../components/team/MemberProfileModal";
 
 export default function Team() {
   const { config } = useSiteConfig();
+  const { openChat } = useExecutiveChat();
   const [teamMembers, setTeamMembers] = useState<any[]>(
     normalizeTeamMembers(DEFAULT_TEAM)
   );
+  const [selectedMember, setSelectedMember] = useState<any | null>(null);
 
   useEffect(() => {
     getTeam().then((data) => {
@@ -83,7 +88,7 @@ export default function Team() {
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            Founder & Team
+            Founder &amp; Team
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -103,29 +108,27 @@ export default function Team() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
         >
-          <SpotlightCard active className="p-8 sm:p-10 bg-[#0b0b10]">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-              <div className="flex items-start sm:items-center gap-6">
-                {founderImg ? (
-                  <img
-                    src={founderImg}
-                    alt={`${founderName} — Founder of GLOBAL ELITE 1M TEAM`}
-                    loading="eager"
-                    decoding="async"
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border border-primary/45 object-cover object-top shrink-0"
-                    referrerPolicy="no-referrer"
-                  />
-                ) : (
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border border-primary/40 bg-primary/10 flex items-center justify-center shrink-0">
-                    <span className="font-heading text-xl font-semibold text-primary tracking-tight">
-                      {founder.initials}
+          <SpotlightCard active tilt={false} className="p-0 overflow-hidden bg-[#0b0b10]">
+            <div className="grid md:grid-cols-12 items-stretch group">
+              <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-white/[0.08]">
+                <MemberPortrait
+                  member={{ ...founder, image: founderImg }}
+                  isFounder
+                  priority
+                  className="aspect-[4/4.2] md:aspect-auto md:h-full min-h-[280px] w-full"
+                />
+              </div>
+
+              <div className="md:col-span-8 p-7 sm:p-10 flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                    <span className="font-semibold uppercase tracking-[0.2em] text-primary">
+                      Founder
                     </span>
+                    <span aria-hidden="true" className="text-zinc-600">·</span>
+                    <span className="text-zinc-400">GLOBAL ELITE 1M TEAM</span>
                   </div>
-                )}
-                <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                    Founder
-                  </p>
+
                   <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-zinc-50">
                     <Link
                       to="/md-joy-hossen"
@@ -134,160 +137,211 @@ export default function Team() {
                       {founderName}
                     </Link>
                   </h2>
-                  <Link
-                    to="/md-joy-hossen"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary/90 hover:text-primary transition-colors pt-1"
-                  >
-                    View Founder Profile
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+
+                  {founder.bio && (
+                    <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+                      {founder.bio}
+                    </p>
+                  )}
                 </div>
-              </div>
 
-              <div className="flex-1 max-w-xl space-y-4">
-                {founder.bio && (
-                  <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-                    {founder.bio}
-                  </p>
-                )}
-
-                {(founderLinkedIn || founderTwitter || founderMail) && (
-                  <div className="flex items-center gap-3 pt-2">
-                    {founderLinkedIn && (
-                      <a
-                        href={founderLinkedIn}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${founderName} LinkedIn`}
-                        className="w-11 h-11 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </a>
-                    )}
-                    {founderTwitter && (
-                      <a
-                        href={founderTwitter}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${founderName} Twitter`}
-                        className="w-11 h-11 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
-                      >
-                        <Twitter className="w-4 h-4" />
-                      </a>
-                    )}
-                    {founderMail && (
-                      <a
-                        href={founderMail}
-                        aria-label={`Email ${founderName}`}
-                        className="w-11 h-11 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
-                      >
-                        <Mail className="w-4 h-4" />
-                      </a>
-                    )}
+                <div className="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      to="/md-joy-hossen"
+                      className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-zinc-950 hover:bg-primary/90 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+                    >
+                      View Founder Profile
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMember({ ...founder, image: founderImg })}
+                      className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-xs font-medium text-zinc-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      Quick Dossier
+                    </button>
                   </div>
-                )}
+
+                  {(founderLinkedIn || founderTwitter || founderMail) && (
+                    <div className="flex items-center gap-2.5">
+                      {founderLinkedIn && (
+                        <a
+                          href={founderLinkedIn}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${founderName} LinkedIn`}
+                          className="w-10 h-10 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
+                        >
+                          <Linkedin className="w-4 h-4" />
+                        </a>
+                      )}
+                      {founderTwitter && (
+                        <a
+                          href={founderTwitter}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${founderName} Twitter`}
+                          className="w-10 h-10 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
+                        >
+                          <Twitter className="w-4 h-4" />
+                        </a>
+                      )}
+                      {founderMail && (
+                        <a
+                          href={founderMail}
+                          aria-label={`Email ${founderName}`}
+                          className="w-10 h-10 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
+                        >
+                          <Mail className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </SpotlightCard>
         </motion.article>
       )}
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
-        {members.map((member, i) => {
-          const memberImg = sanitizeImageSrc(member?.image);
-          const linkedInHref = sanitizeHref(member?.linkedin);
-          const twitterHref = sanitizeHref(member?.twitter);
-          const mailHref = sanitizeHref(member?.email ? `mailto:${member.email}` : "");
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/[0.08] pb-4">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              ELITE TEAM 07
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-50">
+              Core Team Members
+            </h2>
+          </div>
+          <p className="text-xs font-mono text-zinc-500 tabular-nums">
+            {members.length} {members.length === 1 ? "Member" : "Members"}
+          </p>
+        </div>
 
-          return (
-            <motion.article
-              key={member.id || i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: i * 0.08, ease: EASE_OUT_EXPO }}
-              className="h-full"
-            >
-              <SpotlightCard className="p-7 sm:p-8 h-full flex flex-col justify-between gap-6 bg-[#0a0a0e]">
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-4">
-                    {memberImg ? (
-                      <img
-                        src={memberImg}
-                        alt={`${member.name} — Team Member of GLOBAL ELITE 1M TEAM`}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-white/15 object-cover object-top shrink-0"
-                        referrerPolicy="no-referrer"
+        <div className="grid lg:grid-cols-2 gap-6">
+          {members.map((member, i) => {
+            const linkedInHref = sanitizeHref(member?.linkedin);
+            const twitterHref = sanitizeHref(member?.twitter);
+            const mailHref = sanitizeHref(member?.email ? `mailto:${member.email}` : "");
+
+            return (
+              <motion.article
+                key={member.id || i}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: i * 0.08, ease: EASE_OUT_EXPO }}
+                className="h-full"
+              >
+                <SpotlightCard
+                  tilt={false}
+                  className="p-0 h-full overflow-hidden bg-[#0a0a0e] group cursor-pointer"
+                >
+                  <div
+                    onClick={() => setSelectedMember(member)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedMember(member);
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Inspect profile for ${member.name}`}
+                    className="grid sm:grid-cols-12 items-stretch h-full text-left"
+                  >
+                    <div className="sm:col-span-5 relative border-b sm:border-b-0 sm:border-r border-white/[0.07]">
+                      <MemberPortrait
+                        member={member}
+                        className="aspect-[4/4.2] sm:aspect-auto sm:h-full min-h-[240px] w-full"
                       />
-                    ) : (
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-white/10 bg-white/[0.03] flex items-center justify-center shrink-0">
-                        <span className="font-heading text-base font-semibold text-zinc-200">
-                          {member.initials}
-                        </span>
+                      <span className="pointer-events-none absolute top-3 left-3 font-mono text-[11px] text-zinc-300/85 bg-black/55 backdrop-blur-sm px-2 py-0.5 rounded-md tabular-nums">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2 text-xs text-zinc-400">
+                          <span className="text-primary font-medium">ELITE TEAM 07</span>
+                          <span aria-hidden="true" className="text-zinc-600">·</span>
+                          <span>Team Member</span>
+                        </div>
+
+                        <h3 className="font-heading text-2xl font-semibold text-zinc-50 group-hover:text-primary transition-colors leading-snug">
+                          {member.name}
+                        </h3>
+
+                        {member.bio && (
+                          <p className="text-sm text-zinc-400 leading-relaxed">
+                            {member.bio}
+                          </p>
+                        )}
                       </div>
-                    )}
-                    <span className="font-mono text-xs text-zinc-600 tabular-nums">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </div>
 
-                  <div className="space-y-1">
-                    <p className="text-xs font-medium text-zinc-500">
-                      Team Member
-                    </p>
-                    <h2 className="font-heading text-2xl font-semibold text-zinc-50">
-                      {member.name}
-                    </h2>
-                  </div>
+                      <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-200 group-hover:text-primary transition-colors">
+                          View Profile
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                        </span>
 
-                  {member.bio && (
-                    <p className="text-sm text-zinc-400 leading-relaxed">
-                      {member.bio}
-                    </p>
-                  )}
-                </div>
-
-                {(linkedInHref || twitterHref || mailHref) && (
-                  <div className="flex items-center gap-3 pt-4 border-t border-white/[0.07]">
-                    {linkedInHref && (
-                      <a
-                        href={linkedInHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${member.name} LinkedIn`}
-                        className="w-11 h-11 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </a>
-                    )}
-                    {twitterHref && (
-                      <a
-                        href={twitterHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${member.name} Twitter`}
-                        className="w-11 h-11 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
-                      >
-                        <Twitter className="w-4 h-4" />
-                      </a>
-                    )}
-                    {mailHref && (
-                      <a
-                        href={mailHref}
-                        aria-label={`Email ${member.name}`}
-                        className="w-11 h-11 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
-                      >
-                        <Mail className="w-4 h-4" />
-                      </a>
-                    )}
+                        {(linkedInHref || twitterHref || mailHref) && (
+                          <div
+                            className="flex items-center gap-2"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            {linkedInHref && (
+                              <a
+                                href={linkedInHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${member.name} LinkedIn`}
+                                className="w-10 h-10 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
+                              >
+                                <Linkedin className="w-4 h-4" />
+                              </a>
+                            )}
+                            {twitterHref && (
+                              <a
+                                href={twitterHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${member.name} Twitter`}
+                                className="w-10 h-10 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
+                              >
+                                <Twitter className="w-4 h-4" />
+                              </a>
+                            )}
+                            {mailHref && (
+                              <a
+                                href={mailHref}
+                                aria-label={`Email ${member.name}`}
+                                className="w-10 h-10 rounded-lg border border-white/10 text-zinc-400 hover:text-primary hover:border-primary/40 transition-colors flex items-center justify-center"
+                              >
+                                <Mail className="w-4 h-4" />
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                )}
-              </SpotlightCard>
-            </motion.article>
-          );
-        })}
+                </SpotlightCard>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
+
+      <MemberProfileModal
+        member={selectedMember}
+        onClose={() => setSelectedMember(null)}
+        onAskStrategist={(name) =>
+          openChat(`Tell me about ${name} and their role in GLOBAL ELITE 1M TEAM.`)
+        }
+      />
     </div>
   );
 }
