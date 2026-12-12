@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Linkedin, Twitter, Mail, MessageSquare, ArrowRight } from "lucide-react";
+import { X, Linkedin, Twitter, Mail, MessageSquare, ArrowRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { sanitizeHref } from "@/lib/utils";
-import { isFounderMember } from "../../lib/defaults";
+import { getMemberLocation, isFounderMember } from "../../lib/defaults";
 import { MemberPortrait } from "./MemberPortrait";
 import { EASE_OUT_EXPO } from "../motion/MotionPrimitives";
 
@@ -28,6 +28,8 @@ export function MemberProfileModal({
   }, [member, onClose]);
 
   const founder = isFounderMember(member);
+  const location = getMemberLocation(member);
+  const roleLabel = founder ? "Founder" : String(member?.role || "Team Member");
   const linkedInHref = sanitizeHref(member?.linkedin);
   const twitterHref = sanitizeHref(member?.twitter);
   const mailHref = sanitizeHref(member?.email ? `mailto:${member.email}` : "");
@@ -77,7 +79,7 @@ export function MemberProfileModal({
                 <div className="space-y-4">
                   <div className="space-y-1.5 pr-8">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                      {founder ? "Founder · GLOBAL ELITE 1M TEAM" : "ELITE TEAM 07 · Team Member"}
+                      {roleLabel} · ELITE TEAM 07
                     </p>
                     <h2
                       id="member-modal-name"
@@ -85,9 +87,18 @@ export function MemberProfileModal({
                     >
                       {member.name}
                     </h2>
-                    <p className="text-xs text-zinc-500">
-                      GLOBAL ELITE 1M TEAM · ELITE GROUP
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                      <span>GLOBAL ELITE 1M TEAM</span>
+                      {location && (
+                        <>
+                          <span aria-hidden="true" className="text-zinc-600">·</span>
+                          <span className="inline-flex items-center gap-1 text-zinc-200">
+                            <MapPin className="w-3 h-3 text-primary" aria-hidden="true" />
+                            {location}
+                          </span>
+                        </>
+                      )}
+                    </div>
                   </div>
 
                   {member.bio ? (
@@ -96,7 +107,7 @@ export function MemberProfileModal({
                     </p>
                   ) : (
                     <p className="text-sm text-zinc-400 leading-relaxed">
-                      Core member of ELITE TEAM 07 contributing to disciplined execution across GLOBAL ELITE 1M TEAM initiatives.
+                      {roleLabel} contributing to GLOBAL ELITE 1M TEAM initiatives.
                     </p>
                   )}
 

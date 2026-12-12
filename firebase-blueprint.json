@@ -142,6 +142,7 @@
         "activeUnits": { "type": "string", "maxLength": 32 },
         "valuationTarget": { "type": "string", "maxLength": 64 },
         "contactEmail": { "type": "string", "maxLength": 200 },
+        "shopUrl": { "type": "string", "maxLength": 500 },
         "linkedinUrl": { "type": "string", "maxLength": 500 },
         "twitterUrl": { "type": "string", "maxLength": 500 },
         "instagramUrl": { "type": "string", "maxLength": 500 },

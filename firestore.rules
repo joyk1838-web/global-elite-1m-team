@@ -120,7 +120,7 @@ service cloud.firestore {
                'missionHeadline', 'mission', 'visionHeadline', 'vision', 'globalCorridors',
                'mdName', 'mdRole', 'mdImage', 'mdQuote',
                'mdBannerQuote', 'totalRevenue', 'netWorth', 'multiplier', 'status',
-               'activeUnits', 'valuationTarget', 'contactEmail', 'linkedinUrl',
+               'activeUnits', 'valuationTarget', 'contactEmail', 'shopUrl', 'linkedinUrl',
                'twitterUrl', 'instagramUrl',
                'series1Title', 'series1Subtitle', 'series1Start', 'series1Target', 'series1Status',
                'series2Title', 'series2Subtitle', 'series2Start', 'series2Target', 'series2Status', 'series2Note'
@@ -147,6 +147,7 @@ service cloud.firestore {
              (!('activeUnits' in data) || (data.activeUnits is string && data.activeUnits.size() <= 32)) &&
              (!('valuationTarget' in data) || (data.valuationTarget is string && data.valuationTarget.size() <= 64)) &&
              (!('contactEmail' in data) || (data.contactEmail is string && data.contactEmail.size() <= 200)) &&
+             (!('shopUrl' in data) || isSafeUrlOrEmpty(data.shopUrl, 500)) &&
              (!('linkedinUrl' in data) || isSafeUrlOrEmpty(data.linkedinUrl, 500)) &&
              (!('twitterUrl' in data) || isSafeUrlOrEmpty(data.twitterUrl, 500)) &&
              (!('instagramUrl' in data) || isSafeUrlOrEmpty(data.instagramUrl, 500)) &&

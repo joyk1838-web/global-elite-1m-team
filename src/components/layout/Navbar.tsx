@@ -1,8 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X, Sparkles, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, sanitizeHref } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { useSiteConfig } from "../../context/SiteContext";
 import { useExecutiveChat } from "../../context/ChatContext";
@@ -25,6 +25,7 @@ export default function Navbar() {
     config.companyName && config.companyName !== "ELITE GROUP"
       ? config.companyName
       : "GLOBAL ELITE 1M TEAM";
+  const safeShopUrl = sanitizeHref(config.shopUrl, "");
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-nav">
@@ -41,7 +42,7 @@ export default function Navbar() {
         </Link>
 
         {/* Zone 2: Clean Single-Line Navigation */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6">
           {navItems.map((item) => {
             const isActive = pathname === item.path;
             return (
@@ -64,6 +65,17 @@ export default function Navbar() {
               </Link>
             );
           })}
+          {safeShopUrl && (
+            <a
+              href={safeShopUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative py-1.5 text-sm font-medium text-primary/90 hover:text-primary transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 rounded-sm"
+            >
+              Shop
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
         </nav>
 
         {/* Zone 3: Single Executive Action */}
@@ -143,6 +155,18 @@ export default function Navbar() {
               >
                 Roadmap
               </Link>
+              {safeShopUrl && (
+                <a
+                  href={safeShopUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium text-primary hover:bg-primary/10 transition-colors"
+                >
+                  <span>Official Store (Shop)</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              )}
               <div className="h-px bg-white/10 my-2" />
               <button
                 type="button"

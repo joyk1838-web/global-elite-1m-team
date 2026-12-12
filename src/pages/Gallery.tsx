@@ -25,7 +25,14 @@ export default function Gallery() {
       try {
         const data = await getGallery();
         if (data && data.length > 0) {
-          setPhotos(data);
+          const cleaned = data.filter(
+            (item: any) =>
+              item.id !== "gal-member-anisur" &&
+              item.id !== "gal-member-babu" &&
+              !String(item.url || "").includes("IMG_1071_809c7918") &&
+              !String(item.url || "").includes("IMG_1078_1b4ee57c")
+          );
+          if (cleaned.length > 0) setPhotos(cleaned);
         }
       } catch (e) {
         console.warn("Using default corporate gallery", e);

@@ -19,6 +19,7 @@ import {
   ExternalLink,
   Search,
   RefreshCw,
+  ShoppingBag,
 } from "lucide-react";
 import { useState, useEffect, useMemo, useRef, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
@@ -70,7 +71,9 @@ import {
   SiteConfigData,
   getDefaultMemberPortrait,
   getMemberInitials,
+  getMemberLocation,
   isFounderMember,
+  normalizeTeamMembers,
 } from "../lib/defaults";
 import {
   computeSeriesMetrics,
@@ -250,11 +253,19 @@ export default function Admin() {
         getDailyProgress(),
       ]);
     setBrands(bData || []);
-    setTeamMembers(tData || []);
+    setTeamMembers(normalizeTeamMembers(tData || []));
     setTimeline(tlData || []);
     setMilestones(mData || []);
     setGrowthPoints(gData || []);
-    setGalleryItems(galData || []);
+    setGalleryItems(
+      (galData || []).filter(
+        (item: any) =>
+          item.id !== "gal-member-anisur" &&
+          item.id !== "gal-member-babu" &&
+          !String(item.url || "").includes("IMG_1071_809c7918") &&
+          !String(item.url || "").includes("IMG_1078_1b4ee57c")
+      )
+    );
     setTrades(trData || []);
     setDailyEntries(dData || []);
     await refreshConfig();
@@ -401,6 +412,9 @@ export default function Admin() {
       for (const t of DEFAULT_TEAM) {
         await setDoc(doc(db, "team", t.id), t, { merge: true });
       }
+      for (const oldGalId of ["gal-member-anisur", "gal-member-babu"]) {
+        await deleteGalleryItem(oldGalId).catch(() => {});
+      }
       for (const ev of DEFAULT_TIMELINE) {
         await setDoc(doc(db, "timeline", ev.id), ev, { merge: true });
       }
@@ -438,10 +452,11 @@ export default function Admin() {
   };
 
   const saveGeneralConfig = async (customMsg?: string) => {
+    const shopUrl = validateOptionalUrl(siteConfig.shopUrl, "Shopify Store URL");
     const linkedin = validateOptionalUrl(siteConfig.linkedinUrl, "LinkedIn URL");
     const twitter = validateOptionalUrl(siteConfig.twitterUrl, "X / Twitter URL");
     const instagram = validateOptionalUrl(siteConfig.instagramUrl, "Instagram URL");
-    if (linkedin === null || twitter === null || instagram === null) return;
+    if (shopUrl === null || linkedin === null || twitter === null || instagram === null) return;
     if (
       siteConfig.contactEmail &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(siteConfig.contactEmail.trim())
@@ -471,6 +486,7 @@ export default function Admin() {
       await updateSiteConfig({
         ...siteConfig,
         mdImage: mdImg,
+        shopUrl,
         linkedinUrl: linkedin,
         twitterUrl: twitter,
         instagramUrl: instagram,
@@ -528,14 +544,21 @@ export default function Admin() {
     try {
       const id = member.id || doc(collection(db, "team")).id;
       const founder = isFounderMember({ ...member, id });
+      const cleanLocation = String(
+        member.locationInput !== undefined
+          ? member.locationInput
+          : getMemberLocation(member)
+      ).trim();
 
       await saveTeamMember(id, {
         name: member.name.trim(),
-        role: founder ? "Founder" : "Team Member",
+        role: founder
+          ? "Founder"
+          : String(member.role || "").trim() || "Team Member",
         bio: member.bio || "",
-        image: safeImage,
+        image: founder ? safeImage : "",
         initials: getMemberInitials(member),
-        badges: [],
+        badges: cleanLocation ? [cleanLocation] : [],
         email: member.email?.trim() || "",
         linkedin: safeLinkedIn,
         twitter: safeTwitter,
@@ -543,7 +566,7 @@ export default function Admin() {
       });
       showStatus("success", `Saved profile for ${member.name}.`);
       setEditingMember(null);
-      setTeamMembers((await getTeam()) || []);
+      setTeamMembers(normalizeTeamMembers((await getTeam()) || []));
     } catch (e) {
       console.error(e);
       showStatus("error", "Failed to save team member.");
@@ -1135,7 +1158,7 @@ export default function Admin() {
                 Daily Progress &amp; Profit / Loss Logger
               </h2>
               <p className="text-sm text-zinc-400">
-                প্রতিদিনের প্রফিট বা লস রেকর্ড সংরক্ষণ ও পরিচালনা করুন।
+                Record and manage daily profit or loss entries.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -1893,6 +1916,61 @@ export default function Admin() {
                 </div>
               </div>
 
+              <div className="pt-4 border-t border-white/10 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-semibold text-sm text-primary inline-flex items-center gap-2">
+                    <ShoppingBag className="w-4 h-4" />
+                    Shopify Store Connection (Subdomain)
+                  </h4>
+                  {sanitizeHref(siteConfig.shopUrl, "") && (
+                    <a
+                      href={sanitizeHref(siteConfig.shopUrl, "")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
+                    >
+                      Open Storefront
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-zinc-300">
+                    Official Shopify Store URL (Leave empty to hide store links)
+                  </label>
+                  <Input
+                    placeholder="https://shop.globaleliteteam.site"
+                    value={siteConfig.shopUrl}
+                    onChange={(e) =>
+                      setSiteConfig({ ...siteConfig, shopUrl: e.target.value })
+                    }
+                  />
+                </div>
+
+                <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-4 space-y-2 text-xs text-zinc-300 leading-relaxed">
+                  <p className="font-semibold text-primary">
+                    How to connect Shopify to shop.globaleliteteam.site:
+                  </p>
+                  <ol className="list-decimal list-inside space-y-1 text-zinc-400">
+                    <li>
+                      Open your domain DNS panel (Cloudflare / Namecheap / GoDaddy) and add a{" "}
+                      <span className="text-zinc-200 font-mono">CNAME</span> record: Host{" "}
+                      <span className="text-zinc-200 font-mono">shop</span> → Target{" "}
+                      <span className="text-zinc-200 font-mono">shops.myshopify.com</span>.
+                    </li>
+                    <li>
+                      In Shopify Admin, go to{" "}
+                      <span className="text-zinc-200">Settings → Domains → Connect existing domain</span>{" "}
+                      and enter <span className="text-zinc-200 font-mono">shop.globaleliteteam.site</span>.
+                    </li>
+                    <li>
+                      Save your live store URL above — it automatically updates the Navigation Bar, Core Ventures section, and Footer.
+                    </li>
+                  </ol>
+                </div>
+              </div>
+
               <Button
                 className="gold-glow w-full h-11 font-semibold"
                 onClick={() => saveGeneralConfig()}
@@ -1943,13 +2021,15 @@ export default function Admin() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <ImageField
-                  label="Profile Photo (optional)"
-                  value={editingMember.image || ""}
-                  onChange={(val) => setEditingMember({ ...editingMember, image: val })}
-                  onErrorMsg={(msg) => showStatus("error", msg)}
-                  aspectClass="w-16 h-16"
-                />
+                  {isFounderMember(editingMember) && (
+                  <ImageField
+                    label="Founder Profile Photo"
+                    value={editingMember.image || ""}
+                    onChange={(val) => setEditingMember({ ...editingMember, image: val })}
+                    onErrorMsg={(msg) => showStatus("error", msg)}
+                    aspectClass="w-16 h-16"
+                  />
+                )}
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-medium text-zinc-300">Full Name</label>
@@ -1962,11 +2042,38 @@ export default function Admin() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-zinc-300">Status</label>
+                    <label className="text-xs font-medium text-zinc-300">Role / Status</label>
                     <Input
-                      value={isFounderMember(editingMember) ? "Founder" : "Team Member"}
-                      disabled
-                      className="opacity-75"
+                      placeholder="e.g. Operations Team or Future Team Member"
+                      value={
+                        isFounderMember(editingMember)
+                          ? "Founder"
+                          : editingMember.role || "Team Member"
+                      }
+                      disabled={isFounderMember(editingMember)}
+                      className={isFounderMember(editingMember) ? "opacity-75" : ""}
+                      onChange={(e) =>
+                        setEditingMember({ ...editingMember, role: e.target.value })
+                      }
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-zinc-300">
+                      Country / Location (optional)
+                    </label>
+                    <Input
+                      placeholder="e.g. Saudi Arabia"
+                      value={
+                        editingMember.locationInput !== undefined
+                          ? editingMember.locationInput
+                          : getMemberLocation(editingMember)
+                      }
+                      onChange={(e) =>
+                        setEditingMember({
+                          ...editingMember,
+                          locationInput: e.target.value,
+                        })
+                      }
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -2061,9 +2168,10 @@ export default function Admin() {
             <div className="grid md:grid-cols-2 gap-5">
               {teamMembers.map((member) => {
                 const founder = isFounderMember(member);
-                const memberPhoto = sanitizeImageSrc(
-                  member.image || getDefaultMemberPortrait(member)
-                );
+                const location = getMemberLocation(member);
+                const memberPhoto = founder
+                  ? sanitizeImageSrc(member.image || getDefaultMemberPortrait(member))
+                  : "";
                 return (
                   <Card key={member.id} className="surface-card border-white/10">
                     <CardContent className="p-5 flex items-center gap-4">
@@ -2089,8 +2197,9 @@ export default function Admin() {
                       )}
                       <div className="flex-1 min-w-0">
                         <p className="font-semibold text-zinc-100 truncate">{member.name}</p>
-                        <p className={`text-xs truncate ${founder ? "text-primary" : "text-zinc-400"}`}>
-                          {founder ? "Founder" : "Team Member"}
+                        <p className={`text-xs truncate ${founder || member.role === "Operations Team" ? "text-primary" : "text-zinc-400"}`}>
+                          {founder ? "Founder" : member.role || "Team Member"}
+                          {location ? ` · ${location}` : ""}
                         </p>
                         {member.bio && (
                           <p className="text-xs text-zinc-500 mt-1 truncate">{member.bio}</p>

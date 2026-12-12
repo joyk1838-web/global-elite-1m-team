@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { sanitizeImageSrc } from "@/lib/utils";
-import { getMemberInitials } from "../../lib/defaults";
+import { getMemberInitials, getMemberLocation } from "../../lib/defaults";
 
 interface MemberPortraitProps {
   member: any;
@@ -16,17 +16,25 @@ export function MemberPortrait({
   className = "",
 }: MemberPortraitProps) {
   const [imgError, setImgError] = useState(false);
-  const src = !imgError ? sanitizeImageSrc(member?.image) : "";
+  // Only the Founder retains a portrait photograph; all non-founder profiles use the monogram crest.
+  const src = isFounder && !imgError ? sanitizeImageSrc(member?.image) : "";
   const initials = getMemberInitials(member);
+  const location = getMemberLocation(member);
+  const roleLabel = String(member?.role || "").trim();
+  const crestSubLabel = isFounder
+    ? "FOUNDER"
+    : roleLabel === "Operations Team"
+    ? location
+      ? `OPERATIONS · ${location}`
+      : "OPERATIONS TEAM"
+    : roleLabel || "ELITE TEAM 07";
 
   if (src) {
     return (
       <div className={`relative overflow-hidden bg-[#060609] ${className}`}>
         <img
           src={src}
-          alt={`${member?.name || "Team Member"} — ${
-            isFounder ? "Founder" : "Team Member"
-          } of GLOBAL ELITE 1M TEAM`}
+          alt={`${member?.name || "Founder"} — Founder of GLOBAL ELITE 1M TEAM`}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           referrerPolicy="no-referrer"
@@ -50,7 +58,9 @@ export function MemberPortrait({
         style={{
           background: isFounder
             ? "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.16), transparent 70%)"
-            : "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.09), transparent 72%)",
+            : roleLabel === "Operations Team"
+            ? "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.14), transparent 72%)"
+            : "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.08), transparent 72%)",
         }}
         aria-hidden="true"
       />
@@ -58,10 +68,10 @@ export function MemberPortrait({
         className="pointer-events-none absolute inset-4 rounded-xl border border-white/[0.06]"
         aria-hidden="true"
       />
-      <div className="relative z-10 flex flex-col items-center gap-2.5 text-center px-4">
+      <div className="relative z-10 flex flex-col items-center gap-3 text-center px-4">
         <div
           className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border flex items-center justify-center transition-colors duration-300 ${
-            isFounder
+            isFounder || roleLabel === "Operations Team"
               ? "border-primary/45 bg-primary/10 text-primary"
               : "border-primary/25 bg-[#0c0c12] text-zinc-100 group-hover:border-primary/45 group-hover:text-primary"
           }`}
@@ -70,8 +80,8 @@ export function MemberPortrait({
             {initials}
           </span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500">
-          ELITE TEAM 07
+        <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-400">
+          {crestSubLabel}
         </span>
       </div>
     </div>

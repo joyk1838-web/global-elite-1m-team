@@ -40,6 +40,7 @@ export default function Footer() {
       ? config.companyName
       : "GLOBAL ELITE 1M TEAM";
 
+  const safeShopUrl = sanitizeHref(config.shopUrl, "");
   const safeMailto = sanitizeHref(
     config.contactEmail ? `mailto:${config.contactEmail.trim()}` : "",
     ""
@@ -150,6 +151,19 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                {safeShopUrl && (
+                  <li>
+                    <a
+                      href={safeShopUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-primary/90 hover:text-primary transition-colors font-medium"
+                    >
+                      Official Store
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 

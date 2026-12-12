@@ -8,6 +8,8 @@ import {
   Send,
   ShieldAlert,
   Quote,
+  MapPin,
+  ShoppingBag,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { sanitizeHref, sanitizeImageSrc } from "@/lib/utils";
@@ -21,6 +23,7 @@ import {
   DEFAULT_TEAM,
   LOCAL_ASSETS,
   SERIES_ONE_ASSETS,
+  getMemberLocation,
   isFounderMember,
   normalizeTeamMembers,
 } from "../lib/defaults";
@@ -203,6 +206,15 @@ export default function Home() {
   const titleWords = (config.heroTitle || "Building Excellence").trim().split(/\s+/);
   const leadWords = titleWords.length > 1 ? titleWords.slice(0, -1).join(" ") : "";
   const accentWord = titleWords.length > 1 ? titleWords[titleWords.length - 1] : titleWords[0];
+  const safeShopUrl = sanitizeHref(config.shopUrl, "");
+  const shopHostLabel = (() => {
+    if (!safeShopUrl) return "";
+    try {
+      return new URL(safeShopUrl).hostname;
+    } catch {
+      return "shop.globaleliteteam.site";
+    }
+  })();
 
   return (
     <div className="w-full overflow-x-clip">
@@ -358,6 +370,7 @@ export default function Home() {
           "Elite Soft Drink",
           "Elite Funder",
           "Elite Fashion",
+          ...(shopHostLabel ? [`Official Store · ${shopHostLabel}`] : []),
           "2030 Horizon · $1M Target",
           "Dhaka · Dubai · London · Singapore",
         ]}
@@ -762,12 +775,23 @@ export default function Home() {
                 Core Ventures
               </h2>
             </motion.div>
-            <motion.p
-              variants={fadeUpItem}
-              className="max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed"
-            >
-              Category-focused businesses spanning ultra-premium consumer beverages, structured finance, and tailored apparel.
-            </motion.p>
+            <motion.div variants={fadeUpItem} className="max-w-md space-y-3">
+              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                Category-focused businesses spanning ultra-premium consumer beverages, structured finance, and tailored apparel.
+              </p>
+              {safeShopUrl && (
+                <a
+                  href={safeShopUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary hover:text-zinc-50 transition-colors"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  Official Shopify Store · {shopHostLabel}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </motion.div>
           </motion.div>
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -833,18 +857,39 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <Link
-                      to={sanitizeHref(brand.link && brand.link !== "#" ? brand.link : "/vision", "/vision")}
-                      aria-label={`Explore ${brand.name}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className={`relative z-10 w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 ${
+                    {(() => {
+                      const targetHref = sanitizeHref(
+                        brand.link && brand.link !== "#" ? brand.link : "/vision",
+                        "/vision"
+                      );
+                      const isExternal = /^https?:\/\//i.test(targetHref);
+                      const linkClass = `relative z-10 w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 ${
                         isSelected
                           ? "border-primary bg-primary text-zinc-950 scale-105"
                           : "border-white/15 text-zinc-500 group-hover:border-white/35 group-hover:text-zinc-100"
-                      }`}
-                    >
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
+                      }`;
+                      return isExternal ? (
+                        <a
+                          href={targetHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Explore ${brand.name}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className={linkClass}
+                        >
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={targetHref}
+                          aria-label={`Explore ${brand.name}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className={linkClass}
+                        >
+                          <ArrowUpRight className="w-4 h-4" />
+                        </Link>
+                      );
+                    })()}
                   </motion.div>
                 );
               })}
@@ -897,28 +942,58 @@ export default function Home() {
                     <p className="text-sm text-zinc-400 leading-relaxed">
                       {activeVenture?.desc}
                     </p>
-                    <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-4">
-                      <Link
-                        to={sanitizeHref(
+                    <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4">
+                      {(() => {
+                        const targetHref = sanitizeHref(
                           activeVenture?.link && activeVenture.link !== "#"
                             ? activeVenture.link
                             : "/vision",
                           "/vision"
+                        );
+                        const isExternal = /^https?:\/\//i.test(targetHref);
+                        return isExternal ? (
+                          <a
+                            href={targetHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center text-xs font-semibold uppercase tracking-widest text-zinc-100 hover:text-primary transition-colors"
+                          >
+                            Explore Division
+                            <ArrowUpRight className="ml-2 w-3.5 h-3.5" />
+                          </a>
+                        ) : (
+                          <Link
+                            to={targetHref}
+                            className="inline-flex items-center text-xs font-semibold uppercase tracking-widest text-zinc-100 hover:text-primary transition-colors"
+                          >
+                            Explore Division
+                            <ArrowRight className="ml-2 w-3.5 h-3.5" />
+                          </Link>
+                        );
+                      })()}
+                      <div className="flex items-center gap-4">
+                        {safeShopUrl && (
+                          <a
+                            href={safeShopUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary hover:text-zinc-50 transition-colors"
+                          >
+                            <ShoppingBag className="w-3.5 h-3.5" />
+                            Visit Store
+                            <ArrowUpRight className="w-3 h-3" />
+                          </a>
                         )}
-                        className="inline-flex items-center text-xs font-semibold uppercase tracking-widest text-zinc-100 hover:text-primary transition-colors"
-                      >
-                        Explore Division
-                        <ArrowRight className="ml-2 w-3.5 h-3.5" />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openChat(`Give me an executive brief on ${activeVenture?.name}.`)
-                        }
-                        className="text-xs text-zinc-400 hover:text-primary transition-colors cursor-pointer"
-                      >
-                        Ask Strategist
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openChat(`Give me an executive brief on ${activeVenture?.name}.`)
+                          }
+                          className="text-xs text-zinc-400 hover:text-primary transition-colors cursor-pointer"
+                        >
+                          Ask Strategist
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
@@ -1115,58 +1190,72 @@ export default function Home() {
                   )}
 
                   <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    {members.map((member, i) => (
-                      <motion.div
-                        key={member.id || i}
-                        initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ duration: 0.6, delay: i * 0.08, ease: EASE_OUT_EXPO }}
-                        viewport={SCROLL_VIEWPORT}
-                        className="h-full"
-                      >
-                        <SpotlightCard
-                          tilt={false}
-                          className="p-0 h-full overflow-hidden bg-[#0a0a0e] group cursor-pointer"
+                    {members.map((member, i) => {
+                      const location = getMemberLocation(member);
+                      const isOps = String(member?.role || "").trim() === "Operations Team";
+                      return (
+                        <motion.div
+                          key={member.id || i}
+                          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{ duration: 0.6, delay: i * 0.08, ease: EASE_OUT_EXPO }}
+                          viewport={SCROLL_VIEWPORT}
+                          className="h-full"
                         >
-                          <button
-                            type="button"
-                            onClick={() => setSelectedMember(member)}
-                            aria-label={`View profile of ${member.name}`}
-                            className="w-full h-full flex flex-col justify-between text-left cursor-pointer"
+                          <SpotlightCard
+                            active={isOps}
+                            tilt={false}
+                            className="p-0 h-full overflow-hidden bg-[#0a0a0e] group cursor-pointer"
                           >
-                            <div className="relative aspect-[4/4.2] w-full border-b border-white/[0.07]">
-                              <MemberPortrait member={member} className="w-full h-full" />
-                              <span className="pointer-events-none absolute top-3 right-3 font-mono text-[11px] text-zinc-300/85 bg-black/55 backdrop-blur-sm px-2 py-0.5 rounded-md tabular-nums">
-                                {String(i + 1).padStart(2, "0")}
-                              </span>
-                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedMember(member)}
+                              aria-label={`View profile of ${member.name}`}
+                              className="w-full h-full flex flex-col justify-between text-left cursor-pointer"
+                            >
+                              <div className="relative aspect-[4/4.2] w-full border-b border-white/[0.07]">
+                                <MemberPortrait member={member} className="w-full h-full" />
+                                <span className="pointer-events-none absolute top-3 right-3 font-mono text-[11px] text-zinc-300/85 bg-black/55 backdrop-blur-sm px-2 py-0.5 rounded-md tabular-nums">
+                                  {String(i + 1).padStart(2, "0")}
+                                </span>
+                              </div>
 
-                            <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 w-full">
-                              <div className="space-y-2">
-                                <div className="flex items-center gap-2 text-[11px] text-zinc-500">
-                                  <span className="text-primary font-medium">ELITE TEAM 07</span>
-                                  <span aria-hidden="true">·</span>
-                                  <span>Team Member</span>
+                              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4 w-full">
+                                <div className="space-y-2">
+                                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-400">
+                                    <span className={isOps ? "text-primary font-semibold" : "text-primary/90 font-medium"}>
+                                      {member.role || "Team Member"}
+                                    </span>
+                                    {location && (
+                                      <>
+                                        <span aria-hidden="true" className="text-zinc-600">·</span>
+                                        <span className="inline-flex items-center gap-1 text-zinc-200">
+                                          <MapPin className="w-3 h-3 text-primary" aria-hidden="true" />
+                                          {location}
+                                        </span>
+                                      </>
+                                    )}
+                                  </div>
+                                  <h3 className="font-heading text-xl font-semibold text-zinc-50 group-hover:text-primary transition-colors leading-snug">
+                                    {member.name}
+                                  </h3>
+                                  {member.bio && (
+                                    <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
+                                      {member.bio}
+                                    </p>
+                                  )}
                                 </div>
-                                <h3 className="font-heading text-xl font-semibold text-zinc-50 group-hover:text-primary transition-colors leading-snug">
-                                  {member.name}
-                                </h3>
-                                {member.bio && (
-                                  <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
-                                    {member.bio}
-                                  </p>
-                                )}
-                              </div>
 
-                              <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs font-medium text-zinc-300 group-hover:text-primary transition-colors">
-                                <span>View Profile</span>
-                                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                                <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs font-medium text-zinc-300 group-hover:text-primary transition-colors">
+                                  <span>View Profile</span>
+                                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                                </div>
                               </div>
-                            </div>
-                          </button>
-                        </SpotlightCard>
-                      </motion.div>
-                    ))}
+                            </button>
+                          </SpotlightCard>
+                        </motion.div>
+                      );
+                    })}
                   </div>
                 </div>
               );

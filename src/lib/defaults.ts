@@ -9,8 +9,6 @@ export const LOCAL_ASSETS = {
   strategyRoom: strategyRoomImg,
   globalNetwork: globalNetworkImg,
   founderPortrait: "/assets/aistudio/IMG_7573_d82d520e.jpeg",
-  anisurPortrait: "/assets/aistudio/IMG_1071_809c7918.jpeg",
-  babuPortrait: "/assets/aistudio/IMG_1078_1b4ee57c.jpeg",
 };
 
 export interface SiteConfigData {
@@ -36,6 +34,7 @@ export interface SiteConfigData {
   activeUnits: string;
   valuationTarget: string;
   contactEmail: string;
+  shopUrl: string;
   linkedinUrl: string;
   twitterUrl: string;
   instagramUrl: string;
@@ -77,6 +76,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   activeUnits: "15",
   valuationTarget: "1,000,000",
   contactEmail: "contact@elitegroup.global",
+  shopUrl: "https://shop.globaleliteteam.site",
   linkedinUrl: "",
   twitterUrl: "",
   instagramUrl: "",
@@ -141,26 +141,26 @@ export const DEFAULT_TEAM = [
     order: 1,
   },
   {
-    id: "tarif",
-    name: "MD Tarif Hossain",
-    role: "Team Member",
-    bio: "Core member of ELITE TEAM 07 contributing to disciplined execution across group projects.",
+    id: "asif",
+    name: "ASIF HOSSAIN",
+    role: "Operations Team",
+    bio: "Operations Team member based in Saudi Arabia, contributing to active execution and operational coordination across GLOBAL ELITE 1M TEAM.",
     image: "",
-    badges: [] as string[],
-    initials: "TH",
+    badges: ["Saudi Arabia"],
+    initials: "AH",
     email: "",
     linkedin: "",
     twitter: "",
     order: 2,
   },
   {
-    id: "asif",
-    name: "MD ASIF HOSSAIN",
-    role: "Team Member",
-    bio: "Core member of ELITE TEAM 07 contributing to digital systems and project delivery.",
+    id: "tarif",
+    name: "TARIF HOSSAIN",
+    role: "Future Team Member",
+    bio: "Future Team Member aligned with ELITE TEAM 07's long-term vision and upcoming operational expansion.",
     image: "",
     badges: [] as string[],
-    initials: "AH",
+    initials: "TH",
     email: "",
     linkedin: "",
     twitter: "",
@@ -169,9 +169,9 @@ export const DEFAULT_TEAM = [
   {
     id: "anisur",
     name: "ANISUR RAHMAN",
-    role: "Team Member",
-    bio: "Core member of ELITE TEAM 07 contributing to planning, coordination, and active series growth.",
-    image: "/assets/aistudio/IMG_1071_809c7918.jpeg",
+    role: "Future Team Member",
+    bio: "Future Team Member aligned with ELITE TEAM 07's long-term vision and upcoming growth roadmap.",
+    image: "",
     badges: [] as string[],
     initials: "AR",
     email: "",
@@ -181,12 +181,12 @@ export const DEFAULT_TEAM = [
   },
   {
     id: "babu",
-    name: "Babu Ahammed",
-    role: "Team Member",
-    bio: "Core member of ELITE TEAM 07 contributing to collaborative execution and momentum.",
-    image: "/assets/aistudio/IMG_1078_1b4ee57c.jpeg",
+    name: "AHAMMED BABU",
+    role: "Future Team Member",
+    bio: "Future Team Member aligned with ELITE TEAM 07's long-term vision and collaborative momentum.",
+    image: "",
     badges: [] as string[],
-    initials: "BA",
+    initials: "AB",
     email: "",
     linkedin: "",
     twitter: "",
@@ -199,6 +199,14 @@ export function isFounderMember(member: any): boolean {
   if (member.id === "joy") return true;
   const role = String(member.role || "").trim().toLowerCase();
   return role === "founder" || role === "funder";
+}
+
+export function getMemberLocation(member: any): string {
+  if (!member) return "";
+  if (Array.isArray(member.badges) && member.badges.length > 0) {
+    return String(member.badges[0] || "").trim();
+  }
+  return "";
 }
 
 export function getMemberInitials(member: any): string {
@@ -221,43 +229,96 @@ export function getMemberInitials(member: any): string {
 export function getDefaultMemberPortrait(member: any): string {
   if (!member) return "";
   if (isFounderMember(member)) return LOCAL_ASSETS.founderPortrait;
-  const rawName = String(member.name || "").trim().toLowerCase();
-  if (member.id === "anisur" || rawName === "anisur rahman") {
-    return LOCAL_ASSETS.anisurPortrait;
-  }
-  if (member.id === "babu" || rawName === "babu" || rawName === "babu ahammed") {
-    return LOCAL_ASSETS.babuPortrait;
-  }
   return "";
 }
 
 export function normalizeTeamMembers(members: any[]): any[] {
-  return (members || []).map((member) => {
+  const normalized = (members || []).map((member) => {
     const founder = isFounderMember(member);
     const rawImage = typeof member?.image === "string" ? member.image.trim() : "";
     const rawName = String(member?.name || "").trim();
-    const isBabu = member?.id === "babu" || rawName.toLowerCase() === "babu";
+    const lowerName = rawName.toLowerCase();
+
+    const isAsif = member?.id === "asif" || lowerName === "md asif hossain" || lowerName === "asif hossain";
+    const isTarif = member?.id === "tarif" || lowerName === "md tarif hossain" || lowerName === "tarif hossain";
+    const isAnisur = member?.id === "anisur" || lowerName === "anisur rahman";
+    const isBabu =
+      member?.id === "babu" ||
+      lowerName === "babu" ||
+      lowerName === "babu ahammed" ||
+      lowerName === "ahammed babu";
+
     let displayName = rawName;
-    if (founder && rawName.toLowerCase() === "md joy hossen") {
+    if (founder && lowerName === "md joy hossen") {
       displayName = "MD JOY HOSSEN";
-    } else if (isBabu && rawName.toLowerCase() === "babu") {
-      displayName = "Babu Ahammed";
+    } else if (isAsif && (lowerName === "md asif hossain" || lowerName === "asif hossain")) {
+      displayName = "ASIF HOSSAIN";
+    } else if (isTarif && (lowerName === "md tarif hossain" || lowerName === "tarif hossain")) {
+      displayName = "TARIF HOSSAIN";
+    } else if (isAnisur) {
+      displayName = "ANISUR RAHMAN";
+    } else if (isBabu && (lowerName === "babu" || lowerName === "babu ahammed" || lowerName === "ahammed babu")) {
+      displayName = "AHAMMED BABU";
     }
 
+    let role = String(member?.role || "").trim();
+    if (founder) {
+      role = "Founder";
+    } else if (isAsif && (!role || role === "Team Member")) {
+      role = "Operations Team";
+    } else if (
+      (isTarif || isAnisur || isBabu) &&
+      (!role || role === "Team Member" || role === "ভবিষ্যত টিম মেম্বার")
+    ) {
+      role = "Future Team Member";
+    } else if (role === "ভবিষ্যত টিম মেম্বার") {
+      role = "Future Team Member";
+    } else if (!role) {
+      role = "Team Member";
+    }
+
+    let badges: string[] = Array.isArray(member?.badges)
+      ? member.badges.filter(Boolean).map((b: string) => (b === "সৌদি আরব" ? "Saudi Arabia" : b))
+      : [];
+    if (isAsif && badges.length === 0) {
+      badges = ["Saudi Arabia"];
+    }
+
+    let order = Number(member?.order ?? 99);
+    if (founder) order = 1;
+    else if (isAsif && order === 3) order = 2;
+    else if (isTarif && order === 2) order = 3;
+    else if (isAnisur) order = 4;
+    else if (isBabu) order = 5;
+
+    const defaultMeta = DEFAULT_TEAM.find((d) => d.id === member?.id);
+    const rawBio = String(member?.bio || "");
+    const hasLegacyBio =
+      !rawBio ||
+      rawBio.includes("Core member of ELITE TEAM 07") ||
+      rawBio.includes("সৌদি আরব") ||
+      rawBio.includes("ভবিষ্যত টিম মেম্বার");
+    const bio = hasLegacyBio ? defaultMeta?.bio || rawBio : rawBio;
+
     const normalizedInitials =
-      isBabu && String(member?.initials || "").toUpperCase() === "BB"
-        ? "BA"
+      isBabu
+        ? "AB"
         : getMemberInitials({ ...member, name: displayName });
 
     return {
       ...member,
       name: displayName || member?.name || "",
-      role: founder ? "Founder" : "Team Member",
-      badges: [],
-      image: rawImage || getDefaultMemberPortrait(member),
+      role,
+      badges,
+      order,
+      bio,
+      // Only the Founder retains a portrait image; all non-founder photos are removed.
+      image: founder ? rawImage || LOCAL_ASSETS.founderPortrait : "",
       initials: normalizedInitials,
     };
   });
+
+  return normalized.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
 }
 
 export const DEFAULT_MILESTONES = [
@@ -385,20 +446,6 @@ export const DEFAULT_GALLERY = [
     title: "MD JOY HOSSEN — Founder of GLOBAL ELITE 1M TEAM",
     category: "Leadership",
     uploadedAt: "2026-11-24T18:00:00.000Z",
-  },
-  {
-    id: "gal-member-anisur",
-    url: "/assets/aistudio/IMG_1071_809c7918.jpeg",
-    title: "ANISUR RAHMAN — Team Member of GLOBAL ELITE 1M TEAM",
-    category: "Leadership",
-    uploadedAt: "2026-12-05T13:42:00.000Z",
-  },
-  {
-    id: "gal-member-babu",
-    url: "/assets/aistudio/IMG_1078_1b4ee57c.jpeg",
-    title: "Babu Ahammed — Team Member of GLOBAL ELITE 1M TEAM",
-    category: "Leadership",
-    uploadedAt: "2026-12-05T13:46:00.000Z",
   },
   {
     id: "gal-s1-1",
