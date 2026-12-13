@@ -15,7 +15,11 @@ import {
   normalizeTeamMembers,
 } from "../lib/defaults";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
-import { EASE_OUT_EXPO, TextMaskReveal } from "../components/motion/MotionPrimitives";
+import {
+  ArchitecturalDivider,
+  EASE_OUT_EXPO,
+  TextMaskReveal,
+} from "../components/motion/MotionPrimitives";
 import { MemberPortrait } from "../components/team/MemberPortrait";
 import { MemberProfileModal } from "../components/team/MemberProfileModal";
 
@@ -336,6 +340,8 @@ export default function Team() {
           </SpotlightCard>
         </motion.article>
       )}
+
+      <ArchitecturalDivider />
 
       {operationsMembers.length > 0 && (
         <div className="space-y-6">

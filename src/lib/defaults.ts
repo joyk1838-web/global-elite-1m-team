@@ -2,13 +2,28 @@ import eliteFunderImg from "../assets/images/elite_funder_capital_1795355125511.
 import corporateHqImg from "../assets/images/corporate_hq_architecture_1795355124288.jpg";
 import strategyRoomImg from "../assets/images/executive_strategy_room_1795355124159.jpg";
 import globalNetworkImg from "../assets/images/global_network_horizon_1795355124395.jpg";
+import eliteFashionOnyxImg from "../assets/images/elite_fashion_onyx_gold_1797121266261.jpg";
+import eliteSmartOnlineOsImg from "../assets/images/elite_smart_online_os_1797122153674.jpg";
+import visionSkylineImg from "../assets/images/vision_2030_skyline_horizon_1797122153613.jpg";
+import tradingStudioImg from "../assets/images/trading_discipline_studio_1797122153544.jpg";
+import ecosystemVaultImg from "../assets/images/elite_ecosystem_vault_1797122153814.jpg";
 
 export const LOCAL_ASSETS = {
   eliteFunder: eliteFunderImg,
   corporateHq: corporateHqImg,
   strategyRoom: strategyRoomImg,
   globalNetwork: globalNetworkImg,
+  visionSkyline: visionSkylineImg,
+  tradingStudio: tradingStudioImg,
+  ecosystemVault: ecosystemVaultImg,
   founderPortrait: "/assets/aistudio/IMG_7573_d82d520e.jpeg",
+  eliteSoftDrinkVideo: "/assets/aistudio/Professional_video_ads_ee8b084a_81303644.mp4",
+  eliteSoftDrinkHero: "/assets/aistudio/IMG_1615_de8dac6f.jpeg",
+  eliteSoftDrinkEmerald: "/assets/aistudio/IMG_1613_63f88e2d.jpeg",
+  eliteFashionHero: eliteFashionOnyxImg,
+  eliteFashionVideo: "/assets/aistudio/_r07qxo__-_R_Download_ac89e3dc.mp4",
+  eliteSmartOnlineHero: eliteSmartOnlineOsImg,
+  eliteSmartOnlineVideo: "/assets/aistudio/_r07qxo__-_R_Download_2ac40614.mp4",
 };
 
 export interface SiteConfigData {
@@ -54,26 +69,27 @@ export interface SiteConfigData {
 export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   companyName: "ELITE GROUP",
   tagline: "Building Excellence",
-  heroEyebrow: "ELITE TEAM 07 · The $1M Horizon",
-  heroTitle: "Building Excellence",
+  heroEyebrow: "Future Project · ELITE TEAM 07 · Horizon 2030",
+  heroTitle: "Building The Future",
   heroSubtitle:
-    "From $1K to $1M and beyond. Engineering a disciplined portfolio of high-conviction ventures built for financial sovereignty and global scale.",
-  missionHeadline: "Our Corporate Mission",
-  mission: "Scale from $1K to $1M and achieve enduring financial freedom.",
-  visionHeadline: "Vision 2030",
-  vision: "A borderless portfolio of category-leading enterprises by 2030.",
-  globalCorridors: "Dhaka HQ · Dubai · London · Singapore",
+    "An upcoming Future Project by GLOBAL ELITE 1M TEAM (ELITE GROUP). Currently in our foundation, trading education, and blueprint phase—engineering a long-term portfolio from $1K toward $1M by 2030.",
+  missionHeadline: "Future Project Mission",
+  mission:
+    "A future project scaling from $1K to $1M through disciplined execution, transparent learning, and long-term venture building.",
+  visionHeadline: "Future Project · Vision 2030",
+  vision: "Building a borderless portfolio of upcoming consumer, financial, and digital enterprises by 2030.",
+  globalCorridors: "Dhaka Foundation · Saudi Arabia Ops · Dubai · London · Singapore (Planned)",
   mdName: "MD JOY HOSSEN",
   mdRole: "Founder",
   mdImage: "/assets/aistudio/IMG_7573_d82d520e.jpeg",
   mdQuote: "Vision without execution is merely an ambition.",
   mdBannerQuote:
-    "We are not simply building a company; we are building an enduring institution where financial independence is the baseline and global impact is the standard.",
+    "We are building a disciplined future project where financial education, patience, and transparent execution lay the foundation for enduring global ventures by 2030.",
   totalRevenue: "7,200",
   netWorth: "12,450",
   multiplier: "4.2",
-  status: "Foundation",
-  activeUnits: "15",
+  status: "Future Project",
+  activeUnits: "5 Planned",
   valuationTarget: "1,000,000",
   contactEmail: "contact@elitegroup.global",
   shopUrl: "https://shop.globaleliteteam.site",
@@ -85,44 +101,190 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     "সহজ বাংলায় ট্রেডিং শিক্ষা এবং নিয়ম মেনে $600 থেকে $5,000 ক্যাপিটাল গ্রোথের লাইভ প্রজেক্ট।",
   series1Start: 600,
   series1Target: 5000,
-  series1Status: "Active",
+  series1Status: "Active Foundation",
   series2Title: "$5K → $100K Capital Expansion",
   series2Subtitle:
-    "প্রথম সিরিজ ($600 → $5K) সফলভাবে সম্পন্ন হওয়ার পর পরবর্তী ধাপে $5,000 থেকে $100,000 ক্যাপিটাল স্কেলিং সিরিজ।",
+    "প্রথম সিরিজ ($600 → $5K) সফলভাবে সম্পন্ন হওয়ার পর পরবর্তী ধাপে $5,000 থেকে $100,000 ক্যাপিটাল স্কেলিংয়ের ভবিষ্যৎ প্রজেক্ট।",
   series2Start: 5000,
   series2Target: 100000,
-  series2Status: "Upcoming",
+  series2Status: "Future Phase",
   series2Note:
     "Unlocks upon completing Series 01 ($5,000 target) with strict risk management and compounding discipline.",
 };
+
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  category: "Capital & Trading" | "Consumer Ventures" | "Digital & Commerce";
+  stage: string;
+  horizon: string;
+  summary: string;
+  deliverables: string[];
+  image: string;
+  link: string;
+  ctaLabel: string;
+  featured?: boolean;
+}
+
+export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
+  {
+    id: "port-series-1",
+    title: "Series 01 · $600 to $5K Foundation",
+    category: "Capital & Trading",
+    stage: "Active Foundation · Phase 01",
+    horizon: "2025 – 2026",
+    summary:
+      "Foundational live trading and Bengali education challenge validating risk management, emotional discipline, and rule-based compounding before multi-venture expansion.",
+    deliverables: [
+      "Strict risk-per-trade rules and drawdown limits",
+      "Bengali educational series on trading psychology",
+      "Transparent progress milestone tracking toward $5,000",
+    ],
+    image: "/assets/aistudio/IMG_8920_ff6da8e6.png",
+    link: "/dashboard",
+    ctaLabel: "View Progress Dashboard",
+    featured: true,
+  },
+  {
+    id: "port-elite-fashion",
+    title: "ELITE 1M FASHION · Apparel Concept",
+    category: "Consumer Ventures",
+    stage: "Future Project · Pre-Launch",
+    horizon: "2026 – 2027",
+    summary:
+      "Upcoming executive apparel, streetwear, and curated footwear brand engineered for our Shopify storefront infrastructure with tailored silhouettes and gold-accented details.",
+    deliverables: [
+      "Capsule wardrobe & footwear curation standards",
+      "Dedicated Shopify commerce subdomain integration",
+      "Global direct-to-consumer launch roadmap",
+    ],
+    image: eliteFashionOnyxImg,
+    link: "/elite-fashion",
+    ctaLabel: "Open Fashion Page",
+  },
+  {
+    id: "port-elite-soft-drink",
+    title: "Elite Soft Drink · Formulation Blueprint",
+    category: "Consumer Ventures",
+    stage: "Future Project · R&D Planning",
+    horizon: "2027 – 2028",
+    summary:
+      "Planned signature beverage venture built around clean flavor formulation, distinctive executive packaging, and staged regional distribution.",
+    deliverables: [
+      "Product formulation & sensory benchmark research",
+      "Minimalist obsidian & gold can packaging system",
+      "Pilot retail distribution plan across key corridors",
+    ],
+    image: "/assets/aistudio/IMG_1615_de8dac6f.jpeg",
+    link: "/elite-soft-drink",
+    ctaLabel: "Open Brand Experience",
+  },
+  {
+    id: "port-elite-funder",
+    title: "Elite Funder · Capital Architecture",
+    category: "Capital & Trading",
+    stage: "Future Project · Blueprint",
+    horizon: "2027 – 2030",
+    summary:
+      "Future capital allocation and advisory framework designed to reinvest trading reserves into internal consumer brands and high-conviction ventures.",
+    deliverables: [
+      "Multi-stage capital allocation playbook ($1K → $1M)",
+      "Governance and transparent milestone review cycles",
+      "Internal venture incubation & treasury rules",
+    ],
+    image: eliteFunderImg,
+    link: "/mission",
+    ctaLabel: "Read Project Mission",
+  },
+  {
+    id: "port-series-2",
+    title: "Series 02 · $5K to $100K Expansion",
+    category: "Capital & Trading",
+    stage: "Future Project · Upcoming",
+    horizon: "2026 – 2028",
+    summary:
+      "Next-phase compounding project that unlocks once Series 01 reaches its $5,000 foundation goal, scaling disciplined capital deployment toward six figures.",
+    deliverables: [
+      "Unlocked strictly upon Series 01 milestone completion",
+      "Scaled position sizing with preserved risk caps",
+      "Bridge capital for physical venture launches",
+    ],
+    image: "/assets/aistudio/IMG_9147_c7b2e618.png",
+    link: "/dashboard",
+    ctaLabel: "Track Readiness",
+  },
+  {
+    id: "port-digital-ecosystem",
+    title: "Digital HQ & Storefront Architecture",
+    category: "Digital & Commerce",
+    stage: "Foundation Live · Expanding",
+    horizon: "2026 – 2030",
+    summary:
+      "Dual-domain web platform unifying our corporate future-project showcase, AI Strategist advisory, and dedicated Shopify storefront subdomain.",
+    deliverables: [
+      "Corporate portal at www.globaleliteteam.site",
+      "Connected commerce store at shop.globaleliteteam.site",
+      "Real-time Firestore content & milestone CMS",
+    ],
+    image: ecosystemVaultImg,
+    link: "/timeline",
+    ctaLabel: "Explore 2030 Roadmap",
+  },
+  {
+    id: "port-elite-smart-online",
+    title: "ELITE 1M SMART ONLINE সলিউশন · Smart OS",
+    category: "Digital & Commerce",
+    stage: "Future Project · Concept",
+    horizon: "2026 – 2030",
+    summary:
+      "Upcoming smart digital productivity platform engineered to plan daily schedules, manage structured team tasks, and track milestone progress beat by beat.",
+    deliverables: [
+      "Interactive calendar planning & daily focus blocks",
+      "Unified task engine for ELITE TEAM 07 operations",
+      "Real-time goal analytics synced across web & mobile",
+    ],
+    image: eliteSmartOnlineOsImg,
+    link: "/elite-smart-online",
+    ctaLabel: "Open Solution Page",
+  },
+];
 
 export const DEFAULT_BRANDS = [
   {
     id: "brand-1",
     name: "Elite Soft Drink",
-    tagline: "Consumer Beverage",
-    image: "https://lh3.googleusercontent.com/d/1zd5W3ODQ-8wdU8zn_ABNn8CR7a-6BTgz",
-    link: "/vision",
-    desc: "Ultra-premium formulation crafted for peak clarity, refined taste, and modern lifestyle positioning.",
+    tagline: "Future Consumer Venture · R&D",
+    image: "/assets/aistudio/IMG_1615_de8dac6f.jpeg",
+    link: "/elite-soft-drink",
+    desc: "Upcoming ultra-premium beverage concept planned for peak clarity, refined taste, and modern lifestyle positioning.",
     order: 1,
   },
   {
     id: "brand-2",
     name: "Elite Funder",
-    tagline: "Capital & Advisory",
+    tagline: "Future Capital & Advisory",
     image: eliteFunderImg,
-    link: "/dashboard",
-    desc: "Disciplined capital allocation, structured business funding, and long-term wealth architecture.",
+    link: "/portfolio",
+    desc: "Planned capital allocation framework, structured venture funding blueprint, and long-term wealth architecture toward 2030.",
     order: 2,
   },
   {
     id: "brand-3",
-    name: "Elite Fashion",
-    tagline: "Bespoke Apparel",
-    image: "https://lh3.googleusercontent.com/d/1J1UaPpZ95un_go-wFGAQ8sMiUMUsdIDZ",
-    link: "/gallery",
-    desc: "Tailored executive craftsmanship designed for discerning leaders across global markets.",
+    name: "ELITE 1M FASHION",
+    tagline: "Pre-Launch Apparel & Footwear",
+    image: eliteFashionOnyxImg,
+    link: "/elite-fashion",
+    desc: "Upcoming streetwear, curated footwear, and tailored craftsmanship designed for our official storefront launch across global markets.",
     order: 3,
+  },
+  {
+    id: "brand-4",
+    name: "ELITE 1M SMART ONLINE সলিউশন",
+    tagline: "Future Project · Smart Digital OS",
+    image: eliteSmartOnlineOsImg,
+    link: "/elite-smart-online",
+    desc: "Upcoming smart online task, calendar, and progress analytics suite redefining structured execution toward 2030.",
+    order: 4,
   },
 ];
 
@@ -463,10 +625,31 @@ export const DEFAULT_GALLERY = [
   },
   {
     id: "gal1",
-    url: corporateHqImg,
-    title: "Corporate Headquarters Architecture",
+    url: ecosystemVaultImg,
+    title: "ELITE GROUP — Sovereign Architectural Vault",
     category: "Headquarters",
-    uploadedAt: "2026-01-15T10:00:00.000Z",
+    uploadedAt: "2026-12-12T10:12:00.000Z",
+  },
+  {
+    id: "gal-trading-studio",
+    url: tradingStudioImg,
+    title: "Capital Discipline — Trading Command Studio",
+    category: "Series 01",
+    uploadedAt: "2026-12-12T10:15:00.000Z",
+  },
+  {
+    id: "gal-vision-horizon",
+    url: visionSkylineImg,
+    title: "Vision 2030 — Borderless Commercial Corridors",
+    category: "Vision 2030",
+    uploadedAt: "2026-12-12T10:18:00.000Z",
+  },
+  {
+    id: "gal-smart-online-os",
+    url: eliteSmartOnlineOsImg,
+    title: "ELITE 1M SMART ONLINE সলিউশন — Workspace UI",
+    category: "Ventures",
+    uploadedAt: "2026-12-12T10:20:00.000Z",
   },
   {
     id: "gal2",
@@ -477,10 +660,17 @@ export const DEFAULT_GALLERY = [
   },
   {
     id: "gal6",
-    url: "https://lh3.googleusercontent.com/d/1zd5W3ODQ-8wdU8zn_ABNn8CR7a-6BTgz",
-    title: "Elite Soft Drink — Flagship Consumer Venture",
+    url: "/assets/aistudio/IMG_1615_de8dac6f.jpeg",
+    title: "Elite Soft Drink — Silver Reserve Pour Edition",
     category: "Ventures",
-    uploadedAt: "2026-03-01T10:00:00.000Z",
+    uploadedAt: "2026-12-12T10:00:00.000Z",
+  },
+  {
+    id: "gal-soft-drink-emerald",
+    url: "/assets/aistudio/IMG_1613_63f88e2d.jpeg",
+    title: "Elite Soft Drink — Emerald Lime Reserve Can",
+    category: "Ventures",
+    uploadedAt: "2026-12-12T10:05:00.000Z",
   },
   {
     id: "gal7",
@@ -491,9 +681,9 @@ export const DEFAULT_GALLERY = [
   },
   {
     id: "gal8",
-    url: "https://lh3.googleusercontent.com/d/1J1UaPpZ95un_go-wFGAQ8sMiUMUsdIDZ",
-    title: "Elite Fashion — Bespoke Executive Collection",
+    url: eliteFashionOnyxImg,
+    title: "ELITE 1M FASHION — Onyx Gold Reserve",
     category: "Ventures",
-    uploadedAt: "2026-03-15T10:00:00.000Z",
+    uploadedAt: "2026-12-12T10:10:00.000Z",
   },
 ];

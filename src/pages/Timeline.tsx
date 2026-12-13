@@ -1,11 +1,17 @@
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Milestone, Flag, Rocket, Shield, Crown } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { getTimeline } from "../services/firebase";
 import { DEFAULT_TIMELINE } from "../lib/defaults";
 import { usePageSeo } from "../hooks/usePageSeo";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
-import { EASE_OUT_EXPO, TextMaskReveal } from "../components/motion/MotionPrimitives";
+import {
+  ArchitecturalDivider,
+  EASE_OUT_EXPO,
+  InteractiveCapitalCurve,
+  SCROLL_VIEWPORT,
+  TextMaskReveal,
+} from "../components/motion/MotionPrimitives";
 
 const iconMap: Record<string, any> = {
   Rocket,
@@ -34,6 +40,7 @@ export default function Timeline() {
     damping: 28,
     restDelta: 0.001,
   });
+  const beaconTop = useTransform(spineScaleY, [0, 1], ["0%", "100%"]);
 
   useEffect(() => {
     getTimeline().then((data) => {
@@ -50,11 +57,11 @@ export default function Timeline() {
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
           className="text-xs font-semibold uppercase tracking-[0.24em] text-primary"
         >
-          Strategic Chronology
+          Future Project · Strategic Chronology
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            Corporate Roadmap
+            Future Project Roadmap
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -63,9 +70,11 @@ export default function Timeline() {
           transition={{ duration: 0.6, delay: 0.14, ease: EASE_OUT_EXPO }}
           className="text-base md:text-lg text-zinc-400 leading-relaxed"
         >
-          Mapping our foundational execution and multi-year trajectory toward global market leadership.
+          Mapping our ongoing foundation steps and multi-year future project milestones from 2025 through 2030.
         </motion.p>
       </div>
+
+      <ArchitecturalDivider />
 
       <div ref={timelineRef} className="relative max-w-4xl mx-auto">
         {/* Static Track */}
@@ -73,7 +82,13 @@ export default function Timeline() {
         {/* Scroll-Driven Luminous Gold Spine */}
         <motion.div
           style={{ scaleY: spineScaleY }}
-          className="absolute left-6 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary via-primary to-primary/20 origin-top pointer-events-none"
+          className="absolute left-6 md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary via-[#f6e7b2] to-primary/25 origin-top pointer-events-none"
+        />
+        {/* Scroll-Tracked Specular Beacon */}
+        <motion.div
+          style={{ top: beaconTop }}
+          className="hidden md:block absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#f6e7b2] shadow-[0_0_16px_rgba(226,190,83,0.9)] pointer-events-none z-20"
+          aria-hidden="true"
         />
 
         <div className="space-y-10">
@@ -93,7 +108,7 @@ export default function Timeline() {
                 <motion.div
                   initial={{ opacity: 0, y: 24, x: isEven ? 24 : -24 }}
                   whileInView={{ opacity: 1, y: 0, x: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={SCROLL_VIEWPORT}
                   transition={{ duration: 0.65, delay: 0.05, ease: EASE_OUT_EXPO }}
                   className="pl-16 md:pl-0 w-full md:w-[45%]"
                 >
@@ -105,7 +120,15 @@ export default function Timeline() {
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-5 h-5 ${isActive || isCompleted ? "text-primary" : "text-zinc-500"}`} />
+                      <div
+                        className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${
+                          isActive || isCompleted
+                            ? "border-primary/40 bg-primary/10 text-primary"
+                            : "border-white/10 bg-white/[0.03] text-zinc-500"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
                       <h3 className="font-heading text-2xl font-semibold text-zinc-100">
                         {event.title}
                       </h3>
@@ -127,15 +150,15 @@ export default function Timeline() {
                   <div className="relative flex items-center justify-center">
                     {isActive && (
                       <motion.span
-                        animate={{ scale: [1, 1.85, 1], opacity: [0.55, 0, 0.55] }}
+                        animate={{ scale: [1, 1.9, 1], opacity: [0.6, 0, 0.6] }}
                         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute w-6 h-6 rounded-full bg-primary/35 pointer-events-none"
+                        className="absolute w-7 h-7 rounded-full bg-primary/35 pointer-events-none"
                         aria-hidden="true"
                       />
                     )}
                     <div
                       className={`w-4 h-4 rounded-full border-2 bg-[#09090b] relative z-10 ${
-                        isActive || isCompleted ? "border-primary bg-primary/30" : "border-zinc-700"
+                        isActive || isCompleted ? "border-primary bg-primary/35" : "border-zinc-700"
                       }`}
                     />
                   </div>
@@ -146,6 +169,10 @@ export default function Timeline() {
             );
           })}
         </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto pt-4">
+        <InteractiveCapitalCurve />
       </div>
     </div>
   );

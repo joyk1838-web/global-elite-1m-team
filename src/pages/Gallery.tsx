@@ -7,7 +7,11 @@ import { usePageSeo } from "../hooks/usePageSeo";
 import { getGallery } from "../services/firebase";
 import { DEFAULT_GALLERY, LOCAL_ASSETS } from "../lib/defaults";
 
-import { EASE_OUT_EXPO, TextMaskReveal } from "../components/motion/MotionPrimitives";
+import {
+  ArchitecturalDivider,
+  EASE_OUT_EXPO,
+  TextMaskReveal,
+} from "../components/motion/MotionPrimitives";
 
 export default function Gallery() {
   usePageSeo({
@@ -25,14 +29,59 @@ export default function Gallery() {
       try {
         const data = await getGallery();
         if (data && data.length > 0) {
-          const cleaned = data.filter(
-            (item: any) =>
-              item.id !== "gal-member-anisur" &&
-              item.id !== "gal-member-babu" &&
-              !String(item.url || "").includes("IMG_1071_809c7918") &&
-              !String(item.url || "").includes("IMG_1078_1b4ee57c")
+          const cleaned = data
+            .filter(
+              (item: any) =>
+                item.id !== "gal-member-anisur" &&
+                item.id !== "gal-member-babu" &&
+                !String(item.url || "").includes("IMG_1071_809c7918") &&
+                !String(item.url || "").includes("IMG_1078_1b4ee57c")
+            )
+            .map((item: any) => {
+              if (
+                item.id === "gal6" ||
+                String(item.url || "").includes("1zd5W3ODQ-8wdU8zn_ABNn8CR7a-6BTgz")
+              ) {
+                return {
+                  ...item,
+                  url: LOCAL_ASSETS.eliteSoftDrinkHero,
+                  title: "Elite Soft Drink — Silver Reserve Pour Edition",
+                };
+              }
+              if (
+                item.id === "gal8" ||
+                String(item.url || "").includes("1J1UaPpZ95un_go-wFGAQ8sMiUMUsdIDZ")
+              ) {
+                return {
+                  ...item,
+                  url: LOCAL_ASSETS.eliteFashionHero,
+                  title: "ELITE 1M FASHION — Onyx Gold Reserve",
+                };
+              }
+              if (
+                item.id === "gal1" ||
+                String(item.url || "").includes("corporate_hq_architecture")
+              ) {
+                return {
+                  ...item,
+                  url: LOCAL_ASSETS.ecosystemVault,
+                  title: "ELITE GROUP — Sovereign Architectural Vault",
+                };
+              }
+              return item;
+            });
+          const requiredIds = [
+            "gal-soft-drink-emerald",
+            "gal-trading-studio",
+            "gal-vision-horizon",
+            "gal-smart-online-os",
+          ];
+          const existingIds = new Set(cleaned.map((item: any) => item.id));
+          const extraDefaults = DEFAULT_GALLERY.filter(
+            (g) => requiredIds.includes(g.id) && !existingIds.has(g.id)
           );
-          if (cleaned.length > 0) setPhotos(cleaned);
+          const merged = [...cleaned, ...extraDefaults];
+          if (merged.length > 0) setPhotos(merged);
         }
       } catch (e) {
         console.warn("Using default corporate gallery", e);
@@ -99,6 +148,8 @@ export default function Gallery() {
           );
         })}
       </div>
+
+      <ArchitecturalDivider />
 
       {/* Photo Grid */}
       <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

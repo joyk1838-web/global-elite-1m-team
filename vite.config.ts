@@ -90,5 +90,6 @@ export default defineConfig({
   server: {
     // HMR is disabled in AI Studio.
     hmr: false,
+    allowedHosts: true,
   },
 });

@@ -54,19 +54,30 @@ export default function Footer() {
   ].filter((item) => Boolean(item.href));
 
   return (
-    <footer className="bg-[#050507] border-t border-white/[0.07] mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <footer className="relative bg-[#050507] border-t border-white/[0.07] mt-auto overflow-hidden z-10">
+      {/* Subtle Top Architectural Horizon Accent */}
+      <div
+        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[560px] h-[180px] rounded-full blur-3xl opacity-20"
+        style={{ background: "radial-gradient(ellipse at center, rgba(226, 190, 83, 0.25), transparent 72%)" }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Brand + Live Executive Clock Column */}
           <div className="lg:col-span-5 space-y-6">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <Logo size="md" />
+            <Link to="/" className="inline-flex items-center gap-3 group">
+              <Logo size="md" className="group-hover:scale-105 transition-transform duration-200" />
               <div className="flex flex-col leading-tight">
-                <span className="font-heading text-lg font-semibold tracking-tight text-zinc-50">
+                <span className="font-heading text-lg font-semibold tracking-tight text-zinc-50 group-hover:text-primary transition-colors">
                   {brandDisplayName}
                 </span>
                 <span className="text-xs text-zinc-400">
-                  {config.tagline || "One Team. One Vision. One Goal."}
+                  {config.tagline || "Future Project · One Team. One Vision. One Goal."}
                 </span>
               </div>
             </Link>
@@ -75,17 +86,17 @@ export default function Footer() {
               <div>
                 <a
                   href={safeMailto}
-                  className="text-base sm:text-xl font-medium text-zinc-100 hover:text-primary transition-colors inline-flex items-center gap-1.5 break-all"
+                  className="text-base sm:text-xl font-medium text-zinc-100 hover:text-primary transition-colors inline-flex items-center gap-1.5 break-all group"
                 >
                   {config.contactEmail}
-                  <ArrowUpRight className="w-4 h-4 text-primary shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-primary shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
             )}
 
             <div className="pt-2 space-y-1.5">
               <p className="text-xs text-zinc-500">
-                Dhaka Headquarters · Serving Globally
+                Future Project · Pre-Launch &amp; Foundation (2025–2030)
               </p>
               <p className="font-mono text-3xl sm:text-4xl font-medium tracking-tight text-zinc-100 tabular-nums">
                 {liveClock}
@@ -101,7 +112,7 @@ export default function Footer() {
                     target={item.href.startsWith("mailto:") ? undefined : "_blank"}
                     rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                     aria-label={item.label}
-                    className="w-11 h-11 rounded-lg border border-white/10 flex items-center justify-center text-zinc-400 hover:border-primary/50 hover:text-primary transition-colors"
+                    className="w-11 h-11 rounded-lg border border-white/10 bg-white/[0.02] flex items-center justify-center text-zinc-400 hover:border-primary/55 hover:text-primary hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <item.icon className="w-4 h-4" />
                   </a>
@@ -117,6 +128,7 @@ export default function Footer() {
               <ul className="space-y-2.5 text-sm">
                 {[
                   { label: "Home", path: "/" },
+                  { label: "Project Portfolio", path: "/portfolio" },
                   { label: "Mission", path: "/mission" },
                   { label: "Vision 2030", path: "/vision" },
                   { label: "Leadership", path: "/team" },
@@ -141,6 +153,9 @@ export default function Footer() {
                   { label: "Progress Dashboard", path: "/dashboard" },
                   { label: "Strategic Roadmap", path: "/timeline" },
                   { label: "Visual Gallery", path: "/gallery" },
+                  { label: "Elite Soft Drink", path: "/elite-soft-drink" },
+                  { label: "ELITE 1M FASHION", path: "/elite-fashion" },
+                  { label: "ELITE 1M SMART ONLINE সলিউশন", path: "/elite-smart-online" },
                 ].map((item) => (
                   <li key={item.path}>
                     <Link
@@ -190,11 +205,11 @@ export default function Footer() {
 
         <div className="border-t border-white/10 mt-12 pt-6 space-y-4">
           <p className="text-[11px] text-zinc-500 leading-relaxed max-w-4xl">
-            Risk Disclaimer: Trading involves substantial financial risk. Past performance does not guarantee future results. Visitors should make independent financial decisions.
+            Future Project &amp; Risk Notice: GLOBAL ELITE 1M TEAM (ELITE GROUP) and its upcoming venture divisions represent a pre-launch future project roadmap (2025–2030). Trading involves substantial financial risk. Past performance does not guarantee future results.
           </p>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-zinc-500">
-            <p>© {new Date().getFullYear()} {brandDisplayName}. All rights reserved.</p>
-            <p>Dhaka · Dubai · London · Singapore</p>
+            <p>© {new Date().getFullYear()} {brandDisplayName} · Future Project Portfolio. All rights reserved.</p>
+            <p>Planned Corridors: Dhaka · Saudi Arabia · Dubai · London · Singapore</p>
           </div>
         </div>
       </div>

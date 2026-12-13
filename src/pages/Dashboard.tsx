@@ -45,7 +45,9 @@ import { SeriesProgressTracker } from "../components/series/SeriesProgressTracke
 import { AnimatedCounter } from "../components/motion/AnimatedCounter";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
 import {
+  ArchitecturalDivider,
   EASE_OUT_EXPO,
+  InteractiveCapitalCurve,
   MiniSparkline,
   RadialProgressRing,
   SCROLL_VIEWPORT,
@@ -520,11 +522,12 @@ export default function Dashboard() {
         <SpotlightCard tilt={false} className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.07] pb-5">
             <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-baseline gap-2.5">
                 <h2 className="font-heading text-2xl font-semibold text-zinc-50">
                   Historical Monthly Performance
                 </h2>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 border border-white/10 rounded-md px-2 py-0.5">
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">
                   Historical Series
                 </span>
               </div>
@@ -783,12 +786,13 @@ export default function Dashboard() {
         <SpotlightCard tilt={false} className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.07] pb-5">
             <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Activity className="w-5 h-5 text-primary shrink-0" />
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <Activity className="w-5 h-5 text-primary shrink-0 self-center" />
                 <h2 className="font-heading text-2xl font-semibold text-zinc-50">
                   Trading Performance & Transparency
                 </h2>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-primary border border-primary/30 rounded-md px-2 py-0.5">
+                <span aria-hidden="true" className="text-zinc-600">·</span>
+                <span className="text-xs font-mono uppercase tracking-wider text-primary">
                   {ledgerStats.hasRecords ? "Live Verified Ledger" : "Awaiting Trade Entries"}
                 </span>
               </div>
@@ -1088,6 +1092,10 @@ export default function Dashboard() {
           </SpotlightCard>
         </motion.div>
       </div>
+
+      <ArchitecturalDivider />
+
+      <InteractiveCapitalCurve />
     </div>
   );
 }

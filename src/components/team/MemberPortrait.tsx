@@ -16,7 +16,7 @@ export function MemberPortrait({
   className = "",
 }: MemberPortraitProps) {
   const [imgError, setImgError] = useState(false);
-  // Only the Founder retains a portrait photograph; all non-founder profiles use the monogram crest.
+  // Only the Founder retains a portrait photograph; all non-founder profiles use the architectural monogram crest.
   const src = isFounder && !imgError ? sanitizeImageSrc(member?.image) : "";
   const initials = getMemberInitials(member);
   const location = getMemberLocation(member);
@@ -51,16 +51,19 @@ export function MemberPortrait({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#07070c] flex flex-col items-center justify-center select-none ${className}`}
+      className={`relative overflow-hidden bg-[#06060b] flex flex-col items-center justify-center select-none ${className}`}
     >
+      <div
+        className="pointer-events-none absolute inset-0 dot-matrix-bg opacity-35"
+        aria-hidden="true"
+      />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background: isFounder
-            ? "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.16), transparent 70%)"
-            : roleLabel === "Operations Team"
-            ? "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.14), transparent 72%)"
-            : "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.08), transparent 72%)",
+          background:
+            isFounder || roleLabel === "Operations Team"
+              ? "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.2), transparent 68%)"
+              : "radial-gradient(circle at 50% 42%, rgba(226, 190, 83, 0.1), transparent 68%)",
         }}
         aria-hidden="true"
       />
@@ -68,12 +71,16 @@ export function MemberPortrait({
         className="pointer-events-none absolute inset-4 rounded-xl border border-white/[0.06]"
         aria-hidden="true"
       />
+      <div
+        className="pointer-events-none absolute w-36 h-36 rounded-full border border-dashed border-primary/15 animate-orbit-slow"
+        aria-hidden="true"
+      />
       <div className="relative z-10 flex flex-col items-center gap-3 text-center px-4">
         <div
-          className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border flex items-center justify-center transition-colors duration-300 ${
+          className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
             isFounder || roleLabel === "Operations Team"
-              ? "border-primary/45 bg-primary/10 text-primary"
-              : "border-primary/25 bg-[#0c0c12] text-zinc-100 group-hover:border-primary/45 group-hover:text-primary"
+              ? "border-primary/50 bg-primary/12 text-primary shadow-[0_0_24px_rgba(226,190,83,0.16)]"
+              : "border-primary/25 bg-[#0c0c12] text-zinc-100 group-hover:border-primary/50 group-hover:text-primary"
           }`}
         >
           <span className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight">

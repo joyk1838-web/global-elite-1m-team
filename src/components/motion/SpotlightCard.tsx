@@ -39,8 +39,8 @@ export function SpotlightCard({
     if (tilt && !prefersReducedMotion && rect.width > 0 && rect.height > 0) {
       const nx = (px / rect.width) * 2 - 1;
       const ny = (py / rect.height) * 2 - 1;
-      rawRotY.set(nx * 2.2);
-      rawRotX.set(-ny * 2.2);
+      rawRotY.set(nx * 2.4);
+      rawRotX.set(-ny * 2.4);
     }
   };
 
@@ -66,21 +66,27 @@ export function SpotlightCard({
         ["--spot-opacity" as string]: "0",
         rotateX: tilt && !prefersReducedMotion ? rotateX : 0,
         rotateY: tilt && !prefersReducedMotion ? rotateY : 0,
-        transformPerspective: 1000,
+        transformPerspective: 1100,
       }}
       className={`group/spot relative overflow-hidden rounded-2xl border transition-[border-color,background-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         active
-          ? "border-primary/45 bg-[#0f0f15]"
-          : "border-white/[0.08] bg-[#0b0b0f] hover:border-white/20"
+          ? "border-primary/45 bg-gradient-to-b from-[#12121a] to-[#0b0b10]"
+          : "border-white/[0.08] bg-gradient-to-b from-[#0e0e14] to-[#09090d] hover:border-white/25"
       } ${className}`}
     >
+      {/* Top Metallic Specular Rim */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent opacity-60 group-hover/spot:opacity-100 transition-opacity duration-300"
+        aria-hidden="true"
+      />
+
       {/* Dynamic 120fps CSS-var Interior Spotlight Glow */}
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity: active ? "max(0.65, var(--spot-opacity))" : "var(--spot-opacity)",
           background:
-            "radial-gradient(360px circle at var(--spot-x) var(--spot-y), rgba(226, 190, 83, 0.14), transparent 72%)",
+            "radial-gradient(380px circle at var(--spot-x) var(--spot-y), rgba(226, 190, 83, 0.16), transparent 72%)",
         }}
         aria-hidden="true"
       />
@@ -89,9 +95,9 @@ export function SpotlightCard({
       <div
         className="pointer-events-none absolute inset-0 rounded-2xl p-px transition-opacity duration-300"
         style={{
-          opacity: active ? "max(0.7, var(--spot-opacity))" : "var(--spot-opacity)",
+          opacity: active ? "max(0.75, var(--spot-opacity))" : "var(--spot-opacity)",
           background:
-            "radial-gradient(240px circle at var(--spot-x) var(--spot-y), rgba(226, 190, 83, 0.54), transparent 70%)",
+            "radial-gradient(260px circle at var(--spot-x) var(--spot-y), rgba(246, 231, 178, 0.58), transparent 70%)",
           WebkitMask:
             "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",

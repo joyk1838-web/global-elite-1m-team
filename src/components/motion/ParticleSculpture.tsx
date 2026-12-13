@@ -239,7 +239,7 @@ export function ParticleSculpture({
 
   useEffect(() => {
     if (shapeRef.current !== shape) {
-      swirlImpulseRef.current = 1;
+      swirlImpulseRef.current = 1.15;
       rippleRef.current = 0.05;
     }
     shapeRef.current = shape;
@@ -301,7 +301,7 @@ export function ParticleSculpture({
 
     const handlePointerDown = () => {
       if (!interactive || prefersReducedMotion) return;
-      swirlImpulseRef.current = Math.min(1.4, swirlImpulseRef.current + 0.9);
+      swirlImpulseRef.current = Math.min(1.45, swirlImpulseRef.current + 0.95);
       rippleRef.current = 0.04;
     };
 
@@ -324,26 +324,47 @@ export function ParticleSculpture({
       tiltX: number,
       tiltZ: number,
       arcAngle: number,
-      alpha: number
+      alpha: number,
+      withTicks: boolean
     ) => {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(tiltZ);
-      ctx.scale(1, Math.max(0.18, Math.abs(Math.sin(tiltX))));
+      ctx.scale(1, Math.max(0.2, Math.abs(Math.sin(tiltX))));
 
       ctx.beginPath();
       ctx.arc(0, 0, radius, 0, Math.PI * 2);
       ctx.strokeStyle = `rgba(226, 190, 83, ${alpha.toFixed(3)})`;
-      ctx.lineWidth = 0.85;
+      ctx.lineWidth = 0.9;
       ctx.stroke();
 
-      // Traveling luminous comet arc along the gimbal ring
+      if (withTicks) {
+        ctx.strokeStyle = `rgba(246, 231, 178, ${(alpha * 1.45).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        for (let k = 0; k < 24; k++) {
+          const ang = (k / 24) * Math.PI * 2;
+          const inner = k % 6 === 0 ? radius - 6 : radius - 3;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ang) * inner, Math.sin(ang) * inner);
+          ctx.lineTo(Math.cos(ang) * radius, Math.sin(ang) * radius);
+          ctx.stroke();
+        }
+      }
+
+      // Dual opposing traveling luminous arcs along the gimbal ring
       ctx.beginPath();
-      ctx.arc(0, 0, radius, arcAngle, arcAngle + 0.75);
-      ctx.strokeStyle = `rgba(243, 223, 155, ${(alpha * 3.2).toFixed(3)})`;
-      ctx.lineWidth = 1.6;
+      ctx.arc(0, 0, radius, arcAngle, arcAngle + 0.82);
+      ctx.strokeStyle = `rgba(246, 231, 178, ${(alpha * 3.8).toFixed(3)})`;
+      ctx.lineWidth = 1.75;
       ctx.lineCap = "round";
       ctx.stroke();
+
+      const headX = Math.cos(arcAngle + 0.82) * radius;
+      const headY = Math.sin(arcAngle + 0.82) * radius;
+      ctx.beginPath();
+      ctx.arc(headX, headY, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 250, 230, 0.85)";
+      ctx.fill();
 
       ctx.restore();
     };
@@ -371,15 +392,14 @@ export function ParticleSculpture({
           if (rippleRef.current > 1.35) rippleRef.current = 0;
         }
 
-        // Smooth spring-like interpolation of pointer coords
         const targetPX = pointer.active ? pointer.x : 0;
         const targetPY = pointer.active ? pointer.y : 0;
         pointer.smoothX += (targetPX - pointer.smoothX) * 0.1;
         pointer.smoothY += (targetPY - pointer.smoothY) * 0.1;
 
-        angleY += 0.0045 + swirlBoost;
+        angleY += 0.0046 + swirlBoost;
         const targetTiltX = pointer.active
-          ? pointer.smoothY * 0.36 + 0.14
+          ? pointer.smoothY * 0.38 + 0.14
           : 0.16 + Math.sin(time * 0.45) * 0.055;
         angleX += (targetTiltX - angleX) * 0.06;
 
@@ -387,7 +407,7 @@ export function ParticleSculpture({
         pointer.vy *= 0.86;
       }
 
-      const rotY = angleY + (!prefersReducedMotion ? pointer.smoothX * 0.46 : 0);
+      const rotY = angleY + (!prefersReducedMotion ? pointer.smoothX * 0.48 : 0);
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
       const cosX = Math.cos(angleX);
@@ -398,18 +418,27 @@ export function ParticleSculpture({
       const cy = height * 0.5;
       const perspective = 3.2;
 
-      // Multi-layered volumetric gold/slate atmospheric core glow
-      const pulse = prefersReducedMotion ? 1 : 1 + Math.sin(time * 1.1) * 0.04;
-      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.65 * pulse);
-      glow.addColorStop(0, "rgba(226, 190, 83, 0.19)");
-      glow.addColorStop(0.36, "rgba(226, 190, 83, 0.065)");
-      glow.addColorStop(0.7, "rgba(148, 163, 184, 0.03)");
+      // Multi-layered volumetric champagne-gold core glow
+      const pulse = prefersReducedMotion ? 1 : 1 + Math.sin(time * 1.1) * 0.045;
+      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.75 * pulse);
+      glow.addColorStop(0, "rgba(246, 231, 178, 0.22)");
+      glow.addColorStop(0.32, "rgba(226, 190, 83, 0.085)");
+      glow.addColorStop(0.68, "rgba(148, 163, 184, 0.03)");
       glow.addColorStop(1, "rgba(5, 5, 7, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
-      // Dual counter-rotating precision gyroscopic gimbal rings with traveling light arcs
+      // Calibrated exterior degree halo
       if (density >= 280) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 1.48, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
+        ctx.setLineDash([2, 8]);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
         drawGimbalRing(
           cx,
           cy,
@@ -417,7 +446,8 @@ export function ParticleSculpture({
           0.36 + Math.sin(time * 0.25) * 0.06,
           -0.2 + Math.sin(time * 0.2) * 0.06,
           time * 0.65,
-          0.11
+          0.13,
+          true
         );
         drawGimbalRing(
           cx,
@@ -426,18 +456,18 @@ export function ParticleSculpture({
           0.26 + Math.cos(time * 0.22) * 0.05,
           0.32 + Math.cos(time * 0.18) * 0.05,
           -time * 0.42 + 1.8,
-          0.075
+          0.085,
+          false
         );
       }
 
-      // Expanding tactile shockwave ring on click or shape morph
       if (rippleRef.current > 0 && !prefersReducedMotion) {
         const rp = rippleRef.current;
-        const rippleAlpha = Math.max(0, (1 - rp / 1.35) * 0.42);
+        const rippleAlpha = Math.max(0, (1 - rp / 1.35) * 0.48);
         ctx.beginPath();
         ctx.arc(cx, cy, scale * (0.35 + rp * 1.15), 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(243, 223, 155, ${rippleAlpha.toFixed(3)})`;
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = `rgba(246, 231, 178, ${rippleAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
       }
 
@@ -463,12 +493,11 @@ export function ParticleSculpture({
           p.y = t.y;
           p.z = t.z;
         } else {
-          // Spring-damped target attraction + subtle swirl impulse during shape transitions
-          const stiffness = 0.068;
-          const damping = 0.79;
-          const ax = (t.x - p.x) * stiffness - p.z * swirl * 0.042;
+          const stiffness = 0.072;
+          const damping = 0.785;
+          const ax = (t.x - p.x) * stiffness - p.z * swirl * 0.044;
           const ay = (t.y - p.y) * stiffness;
-          const az = (t.z - p.z) * stiffness + p.x * swirl * 0.042;
+          const az = (t.z - p.z) * stiffness + p.x * swirl * 0.044;
 
           p.vx = (p.vx + ax) * damping;
           p.vy = (p.vy + ay) * damping;
@@ -479,7 +508,6 @@ export function ParticleSculpture({
           p.z += p.vz;
         }
 
-        // Harmonic breathing + shockwave radial ripple
         const distFromOrigin = Math.hypot(p.x, p.y, p.z) || 0.001;
         const waveBoost =
           ripple > 0 && !prefersReducedMotion
@@ -487,13 +515,12 @@ export function ParticleSculpture({
             : 0;
         const breathe = prefersReducedMotion
           ? 0
-          : Math.sin(time * 1.45 + p.phase) * 0.013 + waveBoost;
+          : Math.sin(time * 1.45 + p.phase) * 0.014 + waveBoost;
 
         const bx = p.x * (1 + breathe);
         const by = p.y * (1 + breathe);
         const bz = p.z * (1 + breathe);
 
-        // 3D rotation
         const x1 = bx * cosY - bz * sinY;
         const z1 = bz * cosY + bx * sinY;
         const y2 = by * cosX - z1 * sinX;
@@ -503,17 +530,16 @@ export function ParticleSculpture({
         let sx = cx + x1 * scale * depthFactor;
         let sy = cy + y2 * scale * depthFactor;
 
-        // Interactive cursor force-field wave
         if (pointer.active && interactive && !prefersReducedMotion) {
           const px = cx + pointer.smoothX * (width * 0.5);
           const py = cy + pointer.smoothY * (height * 0.5);
           const dx = sx - px;
           const dy = sy - py;
           const dist = Math.hypot(dx, dy);
-          const maxRadius = 118;
+          const maxRadius = 122;
           if (dist < maxRadius && dist > 0.01) {
             const factor = (maxRadius - dist) / maxRadius;
-            const push = factor * factor * 26;
+            const push = factor * factor * 28;
             sx += (dx / dist) * push + pointer.vx * 16 * factor;
             sy += (dy / dist) * push + pointer.vy * 16 * factor;
           }
@@ -524,19 +550,18 @@ export function ParticleSculpture({
           sx,
           sy,
           z: z2,
-          size: 0.8 + normalizedDepth * 1.95 + waveBoost * 4.5,
-          alpha: Math.min(1, 0.14 + normalizedDepth * 0.84 + waveBoost * 1.2),
+          size: 0.85 + normalizedDepth * 2.0 + waveBoost * 4.5,
+          alpha: Math.min(1, 0.16 + normalizedDepth * 0.84 + waveBoost * 1.2),
           warmth: i % 4 === 0 ? 1 : normalizedDepth,
           idx: i,
         });
       }
 
-      // Fast O(N) constellation filaments linking select foreground nodes
       if (density >= 280) {
-        const threshold = scale * 0.36;
+        const threshold = scale * 0.37;
         const thresholdSq = threshold * threshold;
-        ctx.lineWidth = 0.65;
-        const step = Math.max(2, Math.floor(projected.length / 115));
+        ctx.lineWidth = 0.7;
+        const step = Math.max(2, Math.floor(projected.length / 120));
         for (let i = 0; i < projected.length; i += step) {
           const a = projected[i];
           if (a.z < -0.1) continue;
@@ -549,7 +574,7 @@ export function ParticleSculpture({
             const distSq = dx * dx + dy * dy;
             if (distSq < thresholdSq) {
               const lineAlpha =
-                (1 - Math.sqrt(distSq) / threshold) * 0.24 * Math.min(a.alpha, b.alpha);
+                (1 - Math.sqrt(distSq) / threshold) * 0.26 * Math.min(a.alpha, b.alpha);
               ctx.strokeStyle = `rgba(226, 190, 83, ${lineAlpha.toFixed(3)})`;
               ctx.beginPath();
               ctx.moveTo(a.sx, a.sy);
@@ -560,28 +585,26 @@ export function ParticleSculpture({
         }
       }
 
-      // Depth-sort back to front for authentic 3D shimmer
       projected.sort((a, b) => a.z - b.z);
 
       for (let i = 0; i < projected.length; i++) {
         const pt = projected[i];
 
-        // Soft bokeh halo + white specular glint on prominent front-layer golden nodes
-        if (pt.z > 0.58 && pt.idx % 10 === 0) {
+        if (pt.z > 0.56 && pt.idx % 9 === 0) {
           ctx.beginPath();
-          ctx.arc(pt.sx, pt.sy, pt.size * 3.1, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(226, 190, 83, ${(pt.alpha * 0.14).toFixed(3)})`;
+          ctx.arc(pt.sx, pt.sy, pt.size * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 190, 83, ${(pt.alpha * 0.16).toFixed(3)})`;
           ctx.fill();
         }
 
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, pt.size, 0, Math.PI * 2);
         if (pt.warmth > 0.68) {
-          ctx.fillStyle = `rgba(252, 247, 229, ${pt.alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(255, 250, 232, ${pt.alpha.toFixed(3)})`;
         } else if (pt.warmth > 0.38) {
-          ctx.fillStyle = `rgba(226, 190, 83, ${(pt.alpha * 0.94).toFixed(3)})`;
+          ctx.fillStyle = `rgba(226, 190, 83, ${(pt.alpha * 0.96).toFixed(3)})`;
         } else {
-          ctx.fillStyle = `rgba(212, 212, 216, ${(pt.alpha * 0.55).toFixed(3)})`;
+          ctx.fillStyle = `rgba(212, 212, 216, ${(pt.alpha * 0.58).toFixed(3)})`;
         }
         ctx.fill();
       }
