@@ -96,7 +96,7 @@ export default function Footer() {
 
             <div className="pt-2 space-y-1.5">
               <p className="text-xs text-zinc-500">
-                Future Project · Pre-Launch &amp; Foundation (2025–2030)
+                Global Brand House · Est. 2020 · Full Launch 2033
               </p>
               <p className="font-mono text-3xl sm:text-4xl font-medium tracking-tight text-zinc-100 tabular-nums">
                 {liveClock}
@@ -130,7 +130,7 @@ export default function Footer() {
                   { label: "Home", path: "/" },
                   { label: "Project Portfolio", path: "/portfolio" },
                   { label: "Mission", path: "/mission" },
-                  { label: "Vision 2030", path: "/vision" },
+                  { label: "Vision 2033", path: "/vision" },
                   { label: "Leadership", path: "/team" },
                   { label: "Founder: MD JOY HOSSEN", path: "/md-joy-hossen" },
                 ].map((item) => (
@@ -150,9 +150,9 @@ export default function Footer() {
               <h4 className="text-xs font-medium text-zinc-500">Operations</h4>
               <ul className="space-y-2.5 text-sm">
                 {[
-                  { label: "Progress Dashboard", path: "/dashboard" },
-                  { label: "Strategic Roadmap", path: "/timeline" },
-                  { label: "Visual Gallery", path: "/gallery" },
+                  { label: "Brand Launch Hub", path: "/dashboard" },
+                  { label: "2020–2033 Roadmap", path: "/timeline" },
+                  { label: "Visual Archive", path: "/gallery" },
                   { label: "Elite Soft Drink", path: "/elite-soft-drink" },
                   { label: "ELITE 1M FASHION", path: "/elite-fashion" },
                   { label: "ELITE 1M SMART ONLINE সলিউশন", path: "/elite-smart-online" },
@@ -186,7 +186,7 @@ export default function Footer() {
               <h4 className="text-xs font-medium text-zinc-500">Core Values</h4>
               <div className="space-y-2.5 text-sm">
                 <p className="text-zinc-300 text-xs font-medium tracking-wide">
-                  DISCIPLINE · CONSISTENCY · TRANSPARENCY · GROWTH
+                  CRAFT · INTEGRITY · CONSISTENCY · LEGACY
                 </p>
                 <p className="text-zinc-400 leading-relaxed text-xs">
                   {config.mission}
@@ -195,7 +195,7 @@ export default function Footer() {
                   to="/vision"
                   className="inline-flex items-center gap-1.5 text-primary hover:underline font-medium"
                 >
-                  Explore Vision 2030
+                  Explore Vision 2033
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -205,11 +205,11 @@ export default function Footer() {
 
         <div className="border-t border-white/10 mt-12 pt-6 space-y-4">
           <p className="text-[11px] text-zinc-500 leading-relaxed max-w-4xl">
-            Future Project &amp; Risk Notice: GLOBAL ELITE 1M TEAM (ELITE GROUP) and its upcoming venture divisions represent a pre-launch future project roadmap (2025–2030). Trading involves substantial financial risk. Past performance does not guarantee future results.
+            Brand Roadmap Notice: GLOBAL ELITE 1M TEAM (ELITE GROUP) began in 2020 and is actively building its consumer, apparel, beverage, digital, and holding divisions toward full global commercial launch in 2033.
           </p>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-zinc-500">
-            <p>© {new Date().getFullYear()} {brandDisplayName} · Future Project Portfolio. All rights reserved.</p>
-            <p>Planned Corridors: Dhaka · Saudi Arabia · Dubai · London · Singapore</p>
+            <p>© 2020–{new Date().getFullYear()} {brandDisplayName} · Global Brand House. All rights reserved.</p>
+            <p>Corridors: Dhaka · Malaysia · Saudi Arabia · Dubai · London · Singapore</p>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Home as HomeIcon, Car, Globe, Heart, Wallet } from "lucide-react";
+import { Award, Compass, Globe, Layers, Sparkles } from "lucide-react";
 import { useSiteConfig } from "../context/SiteContext";
 import { LOCAL_ASSETS } from "../lib/defaults";
 import { usePageSeo } from "../hooks/usePageSeo";
@@ -13,44 +13,44 @@ import {
   TextMaskReveal,
 } from "../components/motion/MotionPrimitives";
 
-const missions = [
+const brandPillars = [
   {
-    icon: Heart,
-    title: "Family Security",
-    desc: "Clearing legacy obligations and establishing lasting financial security for our families.",
-    status: "Priority",
+    icon: Sparkles,
+    title: "Timeless Brand Craft",
+    desc: "Every silhouette, bottle, garment tag, and digital interface is crafted to age gracefully rather than chase temporary trends.",
+    status: "Core Standard",
   },
   {
-    icon: HomeIcon,
-    title: "Foundation Assets",
-    desc: "Building enduring real estate and family equity that anchors long-term stability.",
+    icon: Award,
+    title: "Uncompromising Quality",
+    desc: "From formulation R&D for Elite Soft Drink to textile curation for ELITE 1M FASHION, quality precedes speed at every milestone.",
+    status: "Non-Negotiable",
+  },
+  {
+    icon: Layers,
+    title: "Unified House Architecture",
+    desc: "Four distinct divisions linked under one recognizable obsidian and champagne-gold identity standard.",
     status: "In Progress",
   },
   {
-    icon: Car,
-    title: "Executive Mobility",
-    desc: "Equipping leadership with operational mobility aligned with international enterprise standards.",
-    status: "Upcoming",
+    icon: Compass,
+    title: "Long-Horizon Patience",
+    desc: "Begun in 2020 with a deliberate 13-year build window—prioritizing depth, readiness, and trust ahead of our 2033 launch.",
+    status: "2020 – 2033",
   },
   {
     icon: Globe,
-    title: "Global Brand Authority",
-    desc: "Expanding ELITE GROUP from a regional venture into an internationally recognized standard.",
-    status: "Long Term",
-  },
-  {
-    icon: Wallet,
-    title: "Financial Sovereignty",
-    desc: "Structuring compounding assets that sustain independent growth across market cycles.",
-    status: "Core Objective",
+    title: "Global Cultural Reach",
+    desc: "Designed in Dhaka, Malaysia, and Saudi Arabia with international standards ready for Dubai, London, and Singapore.",
+    status: "Horizon Goal",
   },
 ];
 
 export default function Mission() {
   usePageSeo({
-    title: "Corporate Mission",
+    title: "Brand Mission | GLOBAL ELITE 1M TEAM",
     description:
-      "Explore the strategic mandate, three-phase framework, and operating standards of GLOBAL ELITE 1M TEAM.",
+      "Discover the brand-building mission of GLOBAL ELITE 1M TEAM (ELITE GROUP) — crafting enduring global labels from our 2020 origin to full operations launch in 2033.",
     path: "/mission",
   });
   const { config } = useSiteConfig();
@@ -64,11 +64,11 @@ export default function Mission() {
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
           className="text-xs font-semibold uppercase tracking-[0.24em] text-primary"
         >
-          Future Project · Purpose &amp; Mandate
+          Est. 2020 · Purpose &amp; Brand Mandate
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            {config.missionHeadline || "Future Project Mission"}
+            {config.missionHeadline || "Our Brand Mission"}
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -81,7 +81,7 @@ export default function Mission() {
         </motion.p>
       </div>
 
-      {/* ELITE TEAM 07 Mandate */}
+      {/* Three-Phase Brand Building Mandate */}
       <motion.section
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -95,17 +95,16 @@ export default function Mission() {
         />
         <div className="max-w-3xl mx-auto text-center space-y-4">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-            Strategic Mandate
+            Brand House Mandate
           </p>
           <h2 className="font-heading text-3xl md:text-4xl font-semibold tracking-tight text-zinc-50">
-            ELITE TEAM 07 Three-Phase Framework
+            Three Chapters From Origin to Launch
           </h2>
           <p className="text-base text-zinc-400 leading-relaxed">
-            Transforming our capital trajectory through disciplined sequencing and compounding enterprise execution.
+            Real brands earn trust over years of quiet craftsmanship, disciplined prototyping, and consistent delivery.
           </p>
         </div>
 
-        {/* Visual Phase Connector Beam */}
         <div className="relative">
           <motion.div
             initial={{ scaleX: 0 }}
@@ -120,18 +119,21 @@ export default function Mission() {
             {[
               {
                 num: "01",
-                phase: "Foundation Zero",
-                desc: "Eliminating structural liabilities and establishing profitable unit economics.",
+                horizon: "2020 – 2025",
+                phase: "Heritage & Identity",
+                desc: "Defining the ELITE monogram, brand philosophy, leadership alignment, and foundational creative archive.",
               },
               {
                 num: "02",
-                phase: "Asset Accumulation",
-                desc: "Deploying cashflow into scalable consumer, financial, and lifestyle ventures.",
+                horizon: "2026 – 2031",
+                phase: "Craft & Prototyping",
+                desc: "Developing interactive digital previews, beverage reserve formulations, footwear drops, and pilot supply chains.",
               },
               {
                 num: "03",
-                phase: "Generational Scale",
-                desc: "Transitioning into an autonomous, globally diversified holding institution by 2030.",
+                horizon: "2033 Launch",
+                phase: "Full Global Operations",
+                desc: "Activating all four flagship divisions worldwide under ELITE GROUP with enduring retail and digital presence.",
               },
             ].map((item, idx) => (
               <motion.div
@@ -147,8 +149,8 @@ export default function Mission() {
                     <span className="w-8 h-8 rounded-lg border border-primary/40 bg-primary/10 font-mono text-xs font-semibold text-primary flex items-center justify-center tabular-nums">
                       {item.num}
                     </span>
-                    <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-wider">
-                      Phase {item.num}
+                    <span className="font-mono text-[11px] text-zinc-400 uppercase tracking-wider tabular-nums">
+                      {item.horizon}
                     </span>
                   </div>
                   <h3 className="font-heading text-xl font-semibold text-zinc-100">{item.phase}</h3>
@@ -162,11 +164,11 @@ export default function Mission() {
 
       <ArchitecturalDivider />
 
-      {/* Core Pillars Grid */}
+      {/* Core Brand Pillars Grid */}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {missions.map((mission, i) => (
+        {brandPillars.map((pillar, i) => (
           <motion.div
-            key={i}
+            key={pillar.title}
             initial={{ opacity: 0, y: 22, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={SCROLL_VIEWPORT}
@@ -176,18 +178,18 @@ export default function Mission() {
             <SpotlightCard className="p-7 space-y-4 h-full">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl border border-primary/25 bg-primary/10 flex items-center justify-center">
-                  <mission.icon className="w-5 h-5 text-primary" />
+                  <pillar.icon className="w-5 h-5 text-primary" />
                 </div>
-                <span className="text-xs text-zinc-400 font-medium">{mission.status}</span>
+                <span className="text-xs text-zinc-400 font-medium">{pillar.status}</span>
               </div>
-              <h3 className="font-heading text-2xl font-semibold text-zinc-100">{mission.title}</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">{mission.desc}</p>
+              <h3 className="font-heading text-2xl font-semibold text-zinc-100">{pillar.title}</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">{pillar.desc}</p>
             </SpotlightCard>
           </motion.div>
         ))}
       </div>
 
-      {/* Philosophy Split with Sovereign Vault Visual */}
+      {/* Craft Philosophy Split */}
       <motion.section
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -198,38 +200,41 @@ export default function Mission() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-              Operating Standard
+              Brand Standard
             </p>
             <h2 className="font-heading text-3xl md:text-4xl font-semibold text-zinc-50">
-              Discipline Before Scale
+              Built to Be Remembered
             </h2>
             <div className="space-y-4 text-base text-zinc-400 leading-relaxed">
               <p>
-                Sustainable enterprise value is never built on short-term noise. It requires
-                consistent operational rigor, clear accountability, and patient capital stewardship.
+                We are not chasing overnight hype. Since 2020, every choice inside GLOBAL ELITE 1M TEAM has been guided by one question: will this stand proudly on a global shelf in 2033 and beyond?
               </p>
               <p>
-                Every milestone reached reflects a shared commitment across our team to build
-                institutions that endure for decades.
+                Our promise rests on honest craftsmanship, unmistakable design authority, and a team united by patience and shared purpose.
               </p>
             </div>
             <div className="flex items-center gap-8 pt-4 border-t border-white/10">
               <div>
-                <span className="font-mono text-2xl font-semibold gold-text tabular-nums">100%</span>
-                <p className="text-xs text-zinc-400 mt-1">Execution Focus</p>
+                <span className="font-mono text-2xl font-semibold gold-text tabular-nums">2020</span>
+                <p className="text-xs text-zinc-400 mt-1">Origin Year</p>
               </div>
               <div className="w-px h-10 bg-white/10" />
               <div>
-                <span className="font-mono text-2xl font-semibold gold-text tabular-nums">2030</span>
-                <p className="text-xs text-zinc-400 mt-1">Horizon Target</p>
+                <span className="font-mono text-2xl font-semibold gold-text tabular-nums">2033</span>
+                <p className="text-xs text-zinc-400 mt-1">Full Operations Launch</p>
+              </div>
+              <div className="w-px h-10 bg-white/10" />
+              <div>
+                <span className="font-mono text-2xl font-semibold gold-text tabular-nums">04</span>
+                <p className="text-xs text-zinc-400 mt-1">Flagship Divisions</p>
               </div>
             </div>
           </div>
           <ParallaxFrame offsetY={16}>
             <div className="relative rounded-2xl overflow-hidden border border-primary/20 shadow-2xl group">
               <img
-                src={LOCAL_ASSETS.ecosystemVault}
-                alt="ELITE GROUP sovereign architectural vault"
+                src={LOCAL_ASSETS.brandHeritage}
+                alt="ELITE GROUP Brand Genesis Atelier established in 2020"
                 loading="lazy"
                 decoding="async"
                 className="w-full aspect-video object-cover transition-transform duration-700 group-hover:scale-[1.03]"

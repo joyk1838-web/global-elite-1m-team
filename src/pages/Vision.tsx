@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Layers, Zap, Trophy } from "lucide-react";
+import { Crown, Layers, Sparkles } from "lucide-react";
 import { useSiteConfig } from "../context/SiteContext";
 import { LOCAL_ASSETS } from "../lib/defaults";
 import { usePageSeo } from "../hooks/usePageSeo";
@@ -18,16 +18,18 @@ import {
 
 export default function Vision() {
   usePageSeo({
-    title: "Vision 2030",
+    title: "Vision 2033 | Global Brand House",
     description:
-      "Long-term 2030 valuation target, ecosystem divisions, and global expansion corridors of GLOBAL ELITE 1M TEAM.",
+      "Our long-term Vision 2033 — launching full global operations for ELITE GROUP across fashion, beverages, digital productivity, and brand holdings after 13 years of dedicated building.",
     path: "/vision",
   });
   const { config } = useSiteConfig();
 
-  const numericNetWorth = parseFloat(String(config.netWorth || "12450").replace(/,/g, "")) || 12450;
-  const numericTarget = parseFloat(String(config.valuationTarget || "1000000").replace(/,/g, "")) || 1000000;
-  const progressPct = Math.min(100, Math.max(4, Math.round((numericNetWorth / numericTarget) * 100)));
+  const currentYear = new Date().getFullYear();
+  const originYear = 2020;
+  const launchYear = 2033;
+  const elapsedYears = Math.max(1, Math.min(launchYear - originYear, currentYear - originYear));
+  const progressPct = Math.round((elapsedYears / (launchYear - originYear)) * 100);
 
   return (
     <div className="space-y-20 pb-16">
@@ -38,11 +40,11 @@ export default function Vision() {
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
           className="text-xs font-semibold uppercase tracking-[0.24em] text-primary"
         >
-          Future Project · Long-Term Horizon
+          2020 Origin → 2033 Full Global Launch
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            {config.visionHeadline || "Future Project · Vision 2030"}
+            {config.visionHeadline || "Vision 2033 · Global Brand House"}
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -55,7 +57,7 @@ export default function Vision() {
         </motion.p>
       </div>
 
-      {/* Valuation Target + Interactive Compounding Curve */}
+      {/* 2033 Launch Horizon Ring + Brand Evolution Curve */}
       <div className="space-y-8">
         <motion.section
           initial={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -72,18 +74,18 @@ export default function Vision() {
                   size={196}
                   strokeWidth={11}
                   label={`${progressPct}%`}
-                  sublabel="to $1M target"
+                  sublabel="2020 → 2033 journey"
                 />
               </div>
               <div className="md:col-span-7 space-y-5 text-center md:text-left">
                 <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-                  Primary Capital Milestone
+                  Full Operations Milestone
                 </p>
-                <h2 className="font-mono text-4xl sm:text-6xl font-semibold tracking-tight gold-gradient tabular-nums">
-                  <AnimatedCounter value={config.valuationTarget || "1,000,000"} prefix="$" durationMs={1350} />
+                <h2 className="font-mono text-5xl sm:text-6xl font-semibold tracking-tight gold-gradient tabular-nums">
+                  <AnimatedCounter value="2033" durationMs={1200} />
                 </h2>
                 <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-zinc-400">
-                  2030 Enterprise Valuation Target
+                  13-Year Brand Building Horizon (Est. 2020)
                 </p>
                 <div className="space-y-2.5 pt-2">
                   <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden">
@@ -97,8 +99,9 @@ export default function Vision() {
                     />
                   </div>
                   <div className="flex justify-between text-xs text-zinc-400 font-mono tabular-nums">
-                    <span>Current Phase: {config.status}</span>
-                    <span>${numericNetWorth.toLocaleString("en-US")} Base</span>
+                    <span>Origin: 2020</span>
+                    <span>Year {elapsedYears} of 13</span>
+                    <span>Launch: 2033</span>
                   </div>
                 </div>
               </div>
@@ -113,40 +116,40 @@ export default function Vision() {
 
       <ArchitecturalDivider />
 
-      {/* Ecosystem */}
+      {/* Brand House Ecosystem */}
       <section className="space-y-12">
         <div className="text-center space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-            Planned Ecosystem
+            Multi-Division Ecosystem
           </p>
           <h2 className="font-heading text-3xl md:text-4xl font-semibold text-zinc-50">
-            Future Project Architecture
+            Architecture of an Enduring Brand
           </h2>
           <p className="max-w-2xl mx-auto text-sm md:text-base text-zinc-400">
-            Upcoming interconnected initiatives sharing leadership governance, brand equity, and capital discipline toward 2030.
+            Three synergistic pillars driving every consumer product, digital experience, and flagship partnership opening in 2033.
           </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-7">
           {[
             {
-              title: "Elite Academy",
-              desc: "Developing executive capability and operational leadership for scaling new verticals.",
-              icon: Trophy,
+              title: "Iconic Consumer Labels",
+              desc: "Distinctive physical products led by ELITE 1M FASHION and Elite Soft Drink—engineered for immediate shelf and street recognition.",
+              icon: Sparkles,
             },
             {
-              title: "Digital Forge",
-              desc: "Engineering proprietary software platforms, automation systems, and digital infrastructure.",
+              title: "Smart Digital Ecosystem",
+              desc: "Seamless online flagship, productivity OS, and connected digital experiences built under ELITE 1M SMART ONLINE সলিউশন.",
               icon: Layers,
             },
             {
-              title: "Opus Capital",
-              desc: "Strategic capital placement and structured funding across high-conviction enterprises.",
-              icon: Zap,
+              title: "ELITE VENTURES Holdings",
+              desc: "Long-term stewardship, trademark authority, and strategic global partnerships unifying the entire house under one standard.",
+              icon: Crown,
             },
           ].map((eco, i) => (
             <motion.div
-              key={i}
+              key={eco.title}
               initial={{ opacity: 0, y: 24, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={SCROLL_VIEWPORT}
@@ -165,7 +168,7 @@ export default function Vision() {
         </div>
       </section>
 
-      {/* Global Corridors Panoramic + Interactive Orbital Map */}
+      {/* Global Corridors 2033 Panoramic + Interactive Orbital Map */}
       <div className="space-y-8">
         <ParallaxFrame offsetY={18}>
           <motion.section
@@ -173,28 +176,28 @@ export default function Vision() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={SCROLL_VIEWPORT}
             transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
-            className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#111114] min-h-[360px] flex items-center group"
+            className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#111114] min-h-[380px] flex items-center group"
           >
             <img
-              src={LOCAL_ASSETS.visionSkyline}
-              alt="Borderless global expansion skyline horizon"
+              src={LOCAL_ASSETS.brandHorizon2033}
+              alt="Vision 2033 futuristic global skyline horizon"
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover opacity-55 transition-transform duration-700 group-hover:scale-[1.03]"
+              className="absolute inset-0 w-full h-full object-cover opacity-65 transition-transform duration-700 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/95 via-[#07070a]/75 to-[#07070a]/30" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#07070a]/95 via-[#07070a]/72 to-[#07070a]/25" />
             <div className="relative z-10 p-10 sm:p-16 max-w-3xl space-y-6">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-                International Presence
+                International Footprint · 2033
               </p>
               <h2 className="font-heading text-3xl md:text-5xl font-semibold text-white">
-                Borderless Commercial Corridors
+                One Brand Across Global Corridors
               </h2>
               <p className="text-base text-zinc-200 leading-relaxed">
-                Positioning ELITE GROUP ventures across strategic global commercial hubs through 2030.
+                From our 2020 origin in Dhaka and active coordination in Malaysia and Saudi Arabia to flagship retail presence in Dubai, London, and Singapore by 2033.
               </p>
-              <p className="text-xs font-mono tracking-[0.22em] text-primary uppercase">
-                {config.globalCorridors || "Dhaka HQ · Dubai · London · Singapore"}
+              <p className="text-xs font-mono tracking-[0.18em] text-primary uppercase">
+                {config.globalCorridors}
               </p>
             </div>
           </motion.section>

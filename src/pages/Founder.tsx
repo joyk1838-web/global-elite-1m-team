@@ -35,45 +35,45 @@ import {
 const LEADERSHIP_PILLARS = [
   {
     num: "01",
-    category: "Capital Discipline · Series 01",
-    title: "Risk-First Execution",
+    category: "Brand Identity · Est. 2020",
+    title: "Timeless Aesthetic Authority",
     summary:
-      "Directing the Series 01 ($600 → $5,000) trading education challenge with strict risk-per-trade limits, drawdown control, and transparent progress documentation.",
+      "Establishing an unmistakable obsidian and champagne-gold identity standard linking every product, package, and digital screen across the house.",
   },
   {
     num: "02",
-    category: "Future Project · ELITE GROUP",
-    title: "Multi-Venture Blueprinting",
+    category: "Multi-Division · ELITE GROUP",
+    title: "Unified House Blueprinting",
     summary:
-      "Architecting pre-launch roadmaps for Elite Fashion, Elite Soft Drink, and Elite Funder alongside our connected storefront infrastructure.",
+      "Directing creative readiness across ELITE 1M FASHION, Elite Soft Drink, ELITE 1M SMART ONLINE সলিউশন, and ELITE VENTURES.",
   },
   {
     num: "03",
-    category: "ELITE TEAM 07 · Alignment",
-    title: "Long-Horizon Governance",
+    category: "ELITE TEAM 07 · Horizon 2033",
+    title: "Patient Global Execution",
     summary:
-      "Coordinating active operations in Saudi Arabia alongside our future team roster so every phase from 2025 through 2030 scales on clear standards.",
+      "Coordinating operations across Malaysia, Dhaka, and Saudi Arabia so every division launches at world-class standards in 2033.",
   },
 ];
 
 const FOUNDER_PHASES = [
   {
-    period: "2025",
-    title: "Foundation & Series 01 Initiation",
+    period: "2020 – 2023",
+    title: "Origin, Name & Brand Manifesto",
     detail:
-      "Established GLOBAL ELITE 1M TEAM (ELITE GROUP), codified team governance, and launched the $600 → $5K Bengali trading education challenge.",
+      "Initiated GLOBAL ELITE 1M TEAM (ELITE GROUP), defined the brand's enduring promise, and began assembling its foundational creative archive.",
   },
   {
-    period: "2026",
-    title: "Digital HQ, Portfolio & Storefront",
+    period: "2024 – 2027",
+    title: "Digital Flagship & Division Previews",
     detail:
-      "Launched the corporate portfolio platform (www.globaleliteteam.site) and connected the pre-launch commerce subdomain (shop.globaleliteteam.site).",
+      "Launched globaleliteteam.site with dedicated showcases for ELITE 1M FASHION, Elite Soft Drink, and ELITE 1M SMART ONLINE সলিউশন.",
   },
   {
-    period: "2027 – 2030",
-    title: "Future Venture Rollout & $1M Target",
+    period: "2028 – 2033",
+    title: "Pilot Releases & Full Global Launch",
     detail:
-      "Transitioning Series 01 and Series 02 capital reserves into scalable consumer ventures toward the $1,000,000 milestone.",
+      "Completing production partnerships, pilot drops, and flagship readiness ahead of simultaneous global operations launch in 2033.",
   },
 ];
 
@@ -102,7 +102,7 @@ export default function Founder() {
   );
   const founderBio =
     founder?.bio ||
-    "Founder of GLOBAL ELITE 1M TEAM (ELITE GROUP), directing long-term vision, capital discipline, and our Future Project ecosystem toward 2030.";
+    "Founder & Brand Architect of GLOBAL ELITE 1M TEAM (ELITE GROUP), building a multi-division global brand house from our 2020 origin to full launch in 2033.";
   const linkedInHref = sanitizeHref(founder?.linkedin || config.linkedinUrl);
   const twitterHref = sanitizeHref(founder?.twitter || config.twitterUrl);
   const safeShopUrl = sanitizeHref(config.shopUrl, "");
@@ -117,8 +117,8 @@ export default function Founder() {
   const sameAs = [linkedInHref, twitterHref].filter(Boolean);
 
   usePageSeo({
-    title: `${founderName} — Founder | GLOBAL ELITE 1M TEAM`,
-    description: `${founderName} is the Founder of GLOBAL ELITE 1M TEAM (ELITE GROUP), leading the 2025–2030 Future Project, Series 01 trading education, and multi-venture portfolio.`,
+    title: `${founderName} — Founder & Brand Architect | GLOBAL ELITE 1M TEAM`,
+    description: `${founderName} is the Founder & Brand Architect of GLOBAL ELITE 1M TEAM (ELITE GROUP), leading the 2020–2033 global brand building journey.`,
     path: "/md-joy-hossen",
     image: founderPortrait,
     jsonLd: {
@@ -130,7 +130,7 @@ export default function Founder() {
         "@id": "https://www.globaleliteteam.site/#founder",
         name: founderName,
         alternateName: ["MD Joy Hossen", "Joy Hossen"],
-        jobTitle: "Founder",
+        jobTitle: "Founder & Brand Architect",
         image: `https://www.globaleliteteam.site${
           founderPortrait.startsWith("/") ? founderPortrait : `/${founderPortrait}`
         }`,
@@ -158,7 +158,6 @@ export default function Founder() {
 
   return (
     <article className="space-y-16 pb-20 max-w-6xl mx-auto">
-      {/* 1. Executive Founder Dossier */}
       <header>
         <SpotlightCard active tilt={false} className="p-0 overflow-hidden bg-[#0b0b10]">
           <div className="grid md:grid-cols-12 items-stretch">
@@ -170,7 +169,7 @@ export default function Founder() {
             >
               <img
                 src={founderPortrait}
-                alt={`${founderName} — Founder of GLOBAL ELITE 1M TEAM`}
+                alt={`${founderName} — Founder & Brand Architect`}
                 decoding="async"
                 className="w-full h-full object-cover object-top"
                 referrerPolicy="no-referrer"
@@ -181,7 +180,7 @@ export default function Founder() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b10] via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-2 text-xs text-zinc-300">
                 <span className="font-medium text-primary">{founderName}</span>
-                <span className="font-mono text-zinc-400 tabular-nums">ELITE TEAM 07</span>
+                <span className="font-mono text-zinc-400 tabular-nums">Est. 2020</span>
               </div>
             </motion.div>
 
@@ -189,12 +188,12 @@ export default function Founder() {
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
                   <span className="font-semibold uppercase tracking-[0.2em] text-primary">
-                    Founder
+                    Founder &amp; Brand Architect
                   </span>
                   <span aria-hidden="true" className="text-zinc-600">·</span>
                   <span className="text-zinc-300">GLOBAL ELITE 1M TEAM</span>
                   <span aria-hidden="true" className="text-zinc-600">·</span>
-                  <span className="text-zinc-400">Future Project (2025–2030)</span>
+                  <span className="text-zinc-400">2020–2033</span>
                 </div>
 
                 <div className="space-y-2">
@@ -218,7 +217,7 @@ export default function Founder() {
                   <footer className="text-xs font-medium text-zinc-400">
                     <span className="text-primary">{founderName}</span>
                     <span aria-hidden="true" className="mx-2 text-zinc-600">·</span>
-                    <span>Founder &amp; Managing Lead</span>
+                    <span>Founder &amp; Brand Architect</span>
                   </footer>
                 </blockquote>
               </div>
@@ -229,7 +228,7 @@ export default function Founder() {
                     to="/portfolio"
                     className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-zinc-950 hover:brightness-110 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0"
                   >
-                    Project Portfolio
+                    Brand Portfolio
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
@@ -242,13 +241,13 @@ export default function Founder() {
                     type="button"
                     onClick={() =>
                       openChat(
-                        `Provide an executive briefing on Founder ${founderName} and the GLOBAL ELITE 1M TEAM Future Project.`
+                        `Provide an overview of Founder & Brand Architect ${founderName} and the GLOBAL ELITE 1M TEAM 2020–2033 brand journey.`
                       )
                     }
                     className="inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-xs font-medium text-zinc-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-primary" />
-                    Ask Strategist
+                    Ask Advisor
                   </button>
                 </div>
 
@@ -309,7 +308,7 @@ export default function Founder() {
         </SpotlightCard>
       </header>
 
-      {/* 2. Founder Mandate Metrics Strip */}
+      {/* Metrics Strip */}
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -320,21 +319,21 @@ export default function Founder() {
       >
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-zinc-50 tabular-nums">
-            2025–2030
+            2020
           </p>
-          <p className="text-xs text-zinc-400">Future Project Horizon</p>
+          <p className="text-xs text-zinc-400">Brand Origin Year</p>
         </div>
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-primary tabular-nums">
-            ${config.series1Start || 600} → ${(config.series1Target || 5000).toLocaleString("en-US")}
+            2033
           </p>
-          <p className="text-xs text-zinc-400">Series 01 Foundation</p>
+          <p className="text-xs text-zinc-400">Full Operations Launch</p>
         </div>
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-zinc-50 tabular-nums">
-            ${config.valuationTarget || "1,000,000"}
+            04
           </p>
-          <p className="text-xs text-zinc-400">2030 Valuation Objective</p>
+          <p className="text-xs text-zinc-400">Flagship Divisions</p>
         </div>
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-primary tabular-nums">
@@ -346,19 +345,19 @@ export default function Founder() {
 
       <ArchitecturalDivider />
 
-      {/* 3. Leadership Framework */}
+      {/* Leadership Pillars */}
       <section className="space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Executive Direction
+              Creative Direction
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-50">
-              Leadership Pillars
+              Brand Leadership Pillars
             </h2>
           </div>
           <p className="max-w-md text-sm text-zinc-400 leading-relaxed">
-            Core principles guiding GLOBAL ELITE 1M TEAM from early trading discipline to multi-venture enterprise readiness.
+            Guiding GLOBAL ELITE 1M TEAM from early identity craft to full multi-division launch in 2033.
           </p>
         </div>
 
@@ -387,7 +386,7 @@ export default function Founder() {
         </div>
       </section>
 
-      {/* 4. Strategic Chronology & Direct Venture Links */}
+      {/* Chronology & Direct Brand Links */}
       <section className="grid lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#0b0b0f] p-7 sm:p-9 space-y-6">
           <div className="space-y-1.5">
@@ -395,7 +394,7 @@ export default function Founder() {
               Founder Roadmap
             </p>
             <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-50">
-              Multi-Year Execution Sequence
+              13-Year Brand Building Sequence
             </h2>
           </div>
 
@@ -415,52 +414,43 @@ export default function Founder() {
         <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#0b0b0f] p-7 sm:p-9 space-y-6">
           <div className="space-y-1.5">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              Venture Stewardship
+              Brand Stewardship
             </p>
-            <h2 className="font-heading text-2xl font-semibold text-zinc-50">
-              Active &amp; Upcoming Tracks
+            <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-50">
+              Flagship Divisions
             </h2>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Explore live educational benchmarks and pre-launch future project portals managed under ELITE GROUP.
+              Navigate directly across every active showcase and roadmap portal managed under ELITE GROUP.
             </p>
           </div>
 
           <div className="divide-y divide-white/[0.08]">
-            <Link
-              to="/dashboard"
-              className="py-4 flex items-center justify-between gap-4 group"
-            >
+            <Link to="/dashboard" className="py-4 flex items-center justify-between gap-4 group">
               <div>
                 <p className="text-sm font-semibold text-zinc-100 group-hover:text-primary transition-colors">
-                  Series 01 Progress Dashboard
+                  Brand Launch Hub
                 </p>
-                <p className="text-xs text-zinc-500">Live $600 → $5K challenge metrics</p>
+                <p className="text-xs text-zinc-500">2020–2033 division readiness tracker</p>
               </div>
               <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:text-primary shrink-0 transition-colors" />
             </Link>
 
-            <Link
-              to="/portfolio"
-              className="py-4 flex items-center justify-between gap-4 group"
-            >
+            <Link to="/portfolio" className="py-4 flex items-center justify-between gap-4 group">
               <div>
                 <p className="text-sm font-semibold text-zinc-100 group-hover:text-primary transition-colors">
-                  Future Project Portfolio
+                  Brand Portfolio
                 </p>
-                <p className="text-xs text-zinc-500">All 6 planned initiatives (2025–2030)</p>
+                <p className="text-xs text-zinc-500">All divisions &amp; initiatives (2020–2033)</p>
               </div>
               <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:text-primary shrink-0 transition-colors" />
             </Link>
 
-            <Link
-              to="/vision"
-              className="py-4 flex items-center justify-between gap-4 group"
-            >
+            <Link to="/vision" className="py-4 flex items-center justify-between gap-4 group">
               <div>
                 <p className="text-sm font-semibold text-zinc-100 group-hover:text-primary transition-colors">
-                  Vision 2030 Blueprint
+                  Vision 2033 Blueprint
                 </p>
-                <p className="text-xs text-zinc-500">Long-term enterprise &amp; corridor goals</p>
+                <p className="text-xs text-zinc-500">Full global operations horizon</p>
               </div>
               <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:text-primary shrink-0 transition-colors" />
             </Link>
@@ -475,9 +465,9 @@ export default function Founder() {
                 <div>
                   <p className="text-sm font-semibold text-primary inline-flex items-center gap-1.5">
                     <ShoppingBag className="w-3.5 h-3.5" />
-                    Official Shopify Storefront
+                    Official Storefront
                   </p>
-                  <p className="text-xs text-zinc-500">Pre-launch commerce portal</p>
+                  <p className="text-xs text-zinc-500">Direct-to-consumer launch portal</p>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-primary shrink-0" />
               </a>
@@ -488,4 +478,3 @@ export default function Founder() {
     </article>
   );
 }
-

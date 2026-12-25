@@ -83,7 +83,7 @@ const FILM_BEATS: FilmBeat[] = [
     endSec: 27,
     headline: "Achieve more · Organize smarter",
     detail:
-      "Productivity redefined for founders, operators, and emerging online teams scaling toward 2030.",
+      "Productivity redefined for founders, operators, and emerging online teams launching globally in 2033.",
   },
   {
     id: "outro",
@@ -135,7 +135,7 @@ const SOLUTION_PHASES = [
       "Rolling out early-access digital workspaces with bilingual Bangla-English workflow templates and milestone tracking.",
   },
   {
-    period: "Phase 03 · 2028 – 2030",
+    period: "Phase 03 · 2030 – 2033",
     title: "Public Launch & Storefront Integration",
     detail:
       "Opening ELITE 1M SMART ONLINE সলিউশন as a full SaaS productivity suite synchronized with ELITE GROUP's global ecosystem.",
@@ -361,7 +361,7 @@ export default function EliteSmartOnline() {
                 to="/dashboard"
                 className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-white/25 bg-black/45 backdrop-blur-md hover:border-primary/60 hover:text-primary text-xs sm:text-sm font-medium text-zinc-100 transition-colors whitespace-nowrap shrink-0"
               >
-                Live Series 01 Tracker
+                2020–2033 Brand Hub
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
@@ -415,7 +415,7 @@ export default function EliteSmartOnline() {
             </div>
             <div className="space-y-1">
               <p className="font-mono text-2xl sm:text-3xl font-semibold text-zinc-50 tabular-nums">
-                2026 – 2030
+                2020 – 2033
               </p>
               <p className="text-xs text-zinc-400">Build &amp; Launch Horizon</p>
             </div>
@@ -513,7 +513,7 @@ export default function EliteSmartOnline() {
                   Explore Next
                 </h2>
                 <p className="text-sm text-zinc-300 leading-relaxed">
-                  Navigate across our active trading education hub and upcoming ELITE GROUP ventures.
+                  Navigate across our flagship ELITE GROUP brand divisions toward full global launch in 2033.
                 </p>
               </div>
 
@@ -524,9 +524,9 @@ export default function EliteSmartOnline() {
                 >
                   <div>
                     <p className="text-sm font-semibold text-zinc-100 group-hover:text-primary transition-colors">
-                      Future Project Portfolio
+                      Brand Portfolio
                     </p>
-                    <p className="text-xs text-zinc-400">All planned initiatives (2025–2030)</p>
+                    <p className="text-xs text-zinc-400">All brand divisions (2020–2033)</p>
                   </div>
                   <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-primary shrink-0 transition-colors" />
                 </Link>

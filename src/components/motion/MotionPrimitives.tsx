@@ -377,40 +377,40 @@ interface CapitalStageNode {
   y: number;
 }
 
-const CAPITAL_CURVE_STAGES: CapitalStageNode[] = [
+const BRAND_TRAJECTORY_STAGES: CapitalStageNode[] = [
   {
-    id: "seed",
-    phase: "Series 01 · Start",
-    capital: "$600",
-    horizon: "2025",
-    detail: "Disciplined trading education, rule validation, and drawdown limits.",
+    id: "origin",
+    phase: "Brand Genesis",
+    capital: "Origin",
+    horizon: "2020",
+    detail: "Founding mandate established with a patient 13-year commitment to craft an enduring global brand house.",
     x: 56,
     y: 176,
   },
   {
-    id: "series1",
-    phase: "Series 01 · Target",
-    capital: "$5,000",
-    horizon: "2026",
-    detail: "First live challenge milestone unlocking multi-venture operational runway.",
+    id: "identity",
+    phase: "Identity & HQ",
+    capital: "Concept",
+    horizon: "2024–26",
+    detail: "Unified visual language, digital flagship portal, and interactive Fashion, Beverage & Digital OS previews.",
     x: 245,
-    y: 146,
+    y: 142,
   },
   {
-    id: "series2",
-    phase: "Series 02 · Expansion",
-    capital: "$100,000",
-    horizon: "2027–2028",
-    detail: "Capital reserve scaling plus Elite Fashion & Soft Drink pre-launch rollouts.",
+    id: "prototype",
+    phase: "Pilot Readiness",
+    capital: "Build",
+    horizon: "2029–31",
+    detail: "Packaging engineering, regional manufacturing partners, and limited pilot drops across key hubs.",
     x: 475,
-    y: 94,
+    y: 92,
   },
   {
-    id: "vision",
-    phase: "2030 North Star",
-    capital: "$1,000,000",
-    horizon: "2030",
-    detail: "Sovereign multi-venture holding scale across Dhaka, Saudi Arabia, Dubai & London.",
+    id: "launch",
+    phase: "Full Global Launch",
+    capital: "2033",
+    horizon: "2033",
+    detail: "Simultaneous worldwide activation of ELITE 1M FASHION, Elite Soft Drink, Smart Online OS & ELITE VENTURES.",
     x: 684,
     y: 34,
   },
@@ -419,31 +419,36 @@ const CAPITAL_CURVE_STAGES: CapitalStageNode[] = [
 export function InteractiveCapitalCurve({ className = "" }: { className?: string }) {
   const [selectedIdx, setSelectedIdx] = useState(3);
   const gradId = useId();
-  const activeStage = CAPITAL_CURVE_STAGES[selectedIdx] || CAPITAL_CURVE_STAGES[0];
+  const activeStage = BRAND_TRAJECTORY_STAGES[selectedIdx] || BRAND_TRAJECTORY_STAGES[0];
 
   return (
-    <div className={`rounded-2xl border border-white/[0.08] bg-[#07070c]/90 p-5 sm:p-7 space-y-5 ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className={`relative overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-b from-[#0b0b12]/95 to-[#06060a]/95 p-5 sm:p-7 space-y-5 ${className}`}>
+      <div
+        className="pointer-events-none absolute -top-20 right-10 w-64 h-40 rounded-full blur-3xl opacity-20"
+        style={{ background: "radial-gradient(circle, rgba(226, 190, 83, 0.4), transparent 70%)" }}
+        aria-hidden="true"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            Compounding Architecture
+            Brand Evolution Blueprint
           </p>
           <p className="font-heading text-lg sm:text-xl font-semibold text-zinc-100 mt-0.5">
-            $600 → $1,000,000 Trajectory Blueprint
+            2020 Origin → 2033 Full Global Launch
           </p>
         </div>
         <div className="text-right">
           <span className="font-mono text-lg sm:text-xl font-semibold text-primary tabular-nums">
-            {activeStage.capital}
+            {activeStage.horizon}
           </span>
-          <p className="text-[11px] font-mono text-zinc-400 tabular-nums">
-            {activeStage.phase} · {activeStage.horizon}
+          <p className="text-[11px] font-mono text-zinc-400">
+            {activeStage.phase} · {activeStage.capital}
           </p>
         </div>
       </div>
 
-      <div className="relative w-full">
-        <svg viewBox="0 0 740 215" className="w-full h-auto overflow-visible" role="img" aria-label="Compounding capital curve from $600 to $1,000,000">
+      <div className="relative w-full z-10">
+        <svg viewBox="0 0 740 215" className="w-full h-auto overflow-visible" role="img" aria-label="Brand evolution curve from 2020 origin to 2033 full global launch">
           <defs>
             <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#94a3b8" />
@@ -451,9 +456,16 @@ export function InteractiveCapitalCurve({ className = "" }: { className?: string
               <stop offset="100%" stopColor="#f8eab9" />
             </linearGradient>
             <linearGradient id={`${gradId}-fill`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgba(226, 190, 83, 0.25)" />
+              <stop offset="0%" stopColor="rgba(226, 190, 83, 0.28)" />
               <stop offset="100%" stopColor="rgba(226, 190, 83, 0)" />
             </linearGradient>
+            <filter id={`${gradId}-glow`} x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
 
           {[45, 95, 145, 185].map((yLine) => (
@@ -469,7 +481,7 @@ export function InteractiveCapitalCurve({ className = "" }: { className?: string
           ))}
 
           <motion.path
-            d="M 56 176 C 145 170, 175 156, 245 146 C 340 132, 390 116, 475 94 C 570 68, 625 46, 684 34 L 684 195 L 56 195 Z"
+            d="M 56 176 C 145 168, 175 154, 245 142 C 340 126, 390 112, 475 92 C 570 68, 625 46, 684 34 L 684 195 L 56 195 Z"
             fill={`url(#${gradId}-fill)`}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -478,18 +490,19 @@ export function InteractiveCapitalCurve({ className = "" }: { className?: string
           />
 
           <motion.path
-            d="M 56 176 C 145 170, 175 156, 245 146 C 340 132, 390 116, 475 94 C 570 68, 625 46, 684 34"
+            d="M 56 176 C 145 168, 175 154, 245 142 C 340 126, 390 112, 475 92 C 570 68, 625 46, 684 34"
             fill="none"
             stroke={`url(#${gradId})`}
-            strokeWidth="2.8"
+            strokeWidth="3"
             strokeLinecap="round"
+            filter={`url(#${gradId}-glow)`}
             initial={{ pathLength: 0, opacity: 0.35 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={SCROLL_VIEWPORT}
-            transition={{ duration: 1.4, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 1.45, ease: EASE_OUT_EXPO }}
           />
 
-          {CAPITAL_CURVE_STAGES.map((stage, idx) => {
+          {BRAND_TRAJECTORY_STAGES.map((stage, idx) => {
             const isSelected = idx === selectedIdx;
             return (
               <g
@@ -503,17 +516,20 @@ export function InteractiveCapitalCurve({ className = "" }: { className?: string
                   y1={stage.y}
                   x2={stage.x}
                   y2={195}
-                  stroke={isSelected ? "rgba(226, 190, 83, 0.45)" : "rgba(255,255,255,0.08)"}
+                  stroke={isSelected ? "rgba(226, 190, 83, 0.5)" : "rgba(255,255,255,0.08)"}
                   strokeDasharray="3 4"
                 />
                 {isSelected && (
-                  <circle
+                  <motion.circle
                     cx={stage.x}
                     cy={stage.y}
-                    r="14"
+                    r="15"
                     fill="rgba(226, 190, 83, 0.16)"
-                    stroke="rgba(226, 190, 83, 0.45)"
+                    stroke="rgba(226, 190, 83, 0.5)"
                     strokeWidth="1"
+                    animate={{ scale: [0.92, 1.15, 0.92], opacity: [0.7, 1, 0.7] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                    style={{ transformOrigin: `${stage.x}px ${stage.y}px` }}
                   />
                 )}
                 <circle
@@ -551,13 +567,13 @@ export function InteractiveCapitalCurve({ className = "" }: { className?: string
         </svg>
       </div>
 
-      <div className="pt-3 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="pt-3 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10">
         <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
           <span className="font-semibold text-primary">{activeStage.phase}:</span>{" "}
           {activeStage.detail}
         </p>
-        <div className="flex items-center gap-1.5 shrink-0">
-          {CAPITAL_CURVE_STAGES.map((stage, idx) => (
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          {BRAND_TRAJECTORY_STAGES.map((stage, idx) => (
             <button
               key={stage.id}
               type="button"
@@ -587,22 +603,24 @@ interface CorridorHub {
 }
 
 const CORRIDOR_HUBS: CorridorHub[] = [
-  { id: "london", city: "London", role: "Institutional Capital Corridor", status: "Planned 2028", x: 105, y: 66 },
-  { id: "riyadh", city: "Saudi Arabia", role: "Active Operations · ELITE TEAM 07", status: "Active Ops", x: 300, y: 120 },
-  { id: "dubai", city: "Dubai", role: "GCC Trade & Venture Hub", status: "Planned 2027", x: 390, y: 128 },
-  { id: "dhaka", city: "Dhaka HQ", role: "Founding Mandate & Research Base", status: "Origin HQ", x: 525, y: 138 },
-  { id: "singapore", city: "Singapore", role: "APAC FinTech & Custody Node", status: "Planned 2029", x: 642, y: 172 },
+  { id: "london", city: "London", role: "European Brand Flagship Market", status: "Launch 2033", x: 96, y: 62 },
+  { id: "riyadh", city: "Saudi Arabia", role: "Active Operations · ELITE TEAM 07", status: "Active Ops", x: 265, y: 120 },
+  { id: "dubai", city: "Dubai", role: "Middle East Showcase & Retail Hub", status: "Planned 2031", x: 356, y: 126 },
+  { id: "dhaka", city: "Dhaka Origin", role: "Founding Heritage Base (Est. 2020)", status: "Origin 2020", x: 486, y: 132 },
+  { id: "malaysia", city: "Malaysia", role: "Regional HQ & Brand Coordination", status: "Active Base", x: 576, y: 162 },
+  { id: "singapore", city: "Singapore", role: "APAC Distribution & Logistics Gateway", status: "Launch 2033", x: 658, y: 174 },
 ];
 
 export function OrbitalCorridorMap({ className = "" }: { className?: string }) {
-  const [selectedHubId, setSelectedHubId] = useState("dhaka");
-  const activeHub = CORRIDOR_HUBS.find((h) => h.id === selectedHubId) || CORRIDOR_HUBS[3];
+  const [selectedHubId, setSelectedHubId] = useState("malaysia");
+  const activeHub = CORRIDOR_HUBS.find((h) => h.id === selectedHubId) || CORRIDOR_HUBS[4];
 
   const arcs = [
-    { from: CORRIDOR_HUBS[3], to: CORRIDOR_HUBS[1], ctrlX: 412, ctrlY: 70 },
-    { from: CORRIDOR_HUBS[3], to: CORRIDOR_HUBS[2], ctrlX: 458, ctrlY: 82 },
-    { from: CORRIDOR_HUBS[3], to: CORRIDOR_HUBS[4], ctrlX: 590, ctrlY: 112 },
-    { from: CORRIDOR_HUBS[1], to: CORRIDOR_HUBS[0], ctrlX: 195, ctrlY: 36 },
+    { from: CORRIDOR_HUBS[3], to: CORRIDOR_HUBS[1], ctrlX: 375, ctrlY: 66 },
+    { from: CORRIDOR_HUBS[3], to: CORRIDOR_HUBS[2], ctrlX: 422, ctrlY: 78 },
+    { from: CORRIDOR_HUBS[3], to: CORRIDOR_HUBS[4], ctrlX: 536, ctrlY: 112 },
+    { from: CORRIDOR_HUBS[4], to: CORRIDOR_HUBS[5], ctrlX: 618, ctrlY: 136 },
+    { from: CORRIDOR_HUBS[1], to: CORRIDOR_HUBS[0], ctrlX: 178, ctrlY: 32 },
   ];
 
   return (

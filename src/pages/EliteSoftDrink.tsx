@@ -263,7 +263,7 @@ export default function EliteSoftDrink() {
                   to="/vision"
                   className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-white/25 bg-black/45 backdrop-blur-md hover:border-primary/60 hover:text-primary text-xs sm:text-sm font-medium text-zinc-100 transition-colors whitespace-nowrap shrink-0"
                 >
-                  View 2030 Vision
+                  View 2033 Vision
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
@@ -538,7 +538,7 @@ export default function EliteSoftDrink() {
                     <p className="text-sm font-semibold text-zinc-100 group-hover:text-primary transition-colors">
                       Future Project Portfolio
                     </p>
-                    <p className="text-xs text-zinc-400">View all planned initiatives (2025–2030)</p>
+                    <p className="text-xs text-zinc-400">View all brand divisions (2020–2033)</p>
                   </div>
                   <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-primary shrink-0 transition-colors" />
                 </Link>

@@ -85,7 +85,7 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
       res.status(200).json({
-        text: "GLOBAL ELITE 1M TEAM (ELITE GROUP) is operating toward the $1M milestone under Founder MD Joy Hossen and ELITE TEAM 07 across Elite Soft Drink, Elite Funder, Elite Fashion, and the Series 01 ($600 to $5K) trading education project.",
+        text: "GLOBAL ELITE 1M TEAM (ELITE GROUP) began in 2020 as a long-term Global Brand House under Founder & Brand Architect MD JOY HOSSEN. We are building ELITE 1M FASHION, Elite Soft Drink, ELITE 1M SMART ONLINE সলিউশন, and ELITE VENTURES toward full global operations launch in 2033.",
       });
       return;
     }
@@ -104,13 +104,13 @@ export default async function handler(req: ServerlessRequest, res: ServerlessRes
       contents,
       config: {
         systemInstruction:
-          "You are the official AI Strategist and Chief Advisory System for GLOBAL ELITE 1M TEAM (ELITE GROUP). Core message: ONE TEAM. ONE VISION. ONE GOAL. Values: DISCIPLINE. CONSISTENCY. TRANSPARENCY. GROWTH. Always clarify clearly when relevant that GLOBAL ELITE 1M TEAM (ELITE GROUP) is an upcoming Future Project and multi-year portfolio (2025–2030) currently in its foundation and planning phase. You represent Founder MD Joy Hossen, Operations Team member ASIF HOSSAIN (Saudi Arabia), and Future Team Members TARIF HOSSAIN, ANISUR RAHMAN, and AHAMMED BABU of ELITE TEAM 07. The core mission is scaling from $1K to $1M toward 2030 across planned portfolio ventures (Elite Soft Drink, Elite Funder, Elite Fashion, shop.globaleliteteam.site) and our Series 01 '$600 to $5K Challenge Series' (সহজ বাংলায় ট্রেডিং শিক্ষা — রিস্ক ম্যানেজমেন্ট, ট্রেডিং সাইকোলজি, প্রফেশনাল মাইন্ডসেট). Never guarantee financial returns and remind visitors that trading involves financial risk when asked about trading.",
+          "You are the official AI Brand Advisor for GLOBAL ELITE 1M TEAM (ELITE GROUP). Core message: ONE TEAM. ONE VISION. ONE GOAL. Values: CRAFT. INTEGRITY. CONSISTENCY. LEGACY. Founded in 2020 by MD JOY HOSSEN (Founder & Brand Architect), GLOBAL ELITE 1M TEAM is building an enduring multi-division global brand house whose full commercial operations launch in 2033. Divisions include ELITE 1M FASHION (footwear & contemporary apparel), Elite Soft Drink (Silver Reserve & Emerald Lime Reserve beverages), ELITE 1M SMART ONLINE সলিউশন (digital productivity OS), and ELITE VENTURES (brand holdings & strategic growth). Operations coordination spans Malaysia, Dhaka, and Saudi Arabia (ASIF HOSSAIN), alongside Future Team Members TARIF HOSSAIN, ANISUR RAHMAN, and AHAMMED BABU of ELITE TEAM 07. Never mention trading, Series 01/02, or Funder.",
       },
     });
 
     const text =
       response.text ||
-      "Command acknowledged. Systems proceeding according to the 2030 Vision.";
+      "Command acknowledged. Our brand house continues building steadily toward full global launch in 2033.";
     res.status(200).json({ text });
   } catch (error) {
     console.error("Vercel AI Chat Error:", error);

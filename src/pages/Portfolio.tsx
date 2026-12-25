@@ -20,16 +20,16 @@ type CategoryFilter = "All" | PortfolioItem["category"];
 
 const CATEGORIES: CategoryFilter[] = [
   "All",
-  "Capital & Trading",
-  "Consumer Ventures",
-  "Digital & Commerce",
+  "Consumer Brands",
+  "Digital Ecosystem",
+  "Brand Holdings",
 ];
 
 export default function Portfolio() {
   usePageSeo({
-    title: "Future Project Portfolio",
+    title: "Brand Portfolio (2020–2033) | GLOBAL ELITE 1M TEAM",
     description:
-      "Explore the GLOBAL ELITE 1M TEAM (ELITE GROUP) Future Project Portfolio — upcoming consumer brands, Series 01 & 02 capital tracks, and digital commerce architecture.",
+      "Explore the GLOBAL ELITE 1M TEAM (ELITE GROUP) brand portfolio — ELITE 1M FASHION, Elite Soft Drink, ELITE 1M SMART ONLINE সলিউশন, and ELITE VENTURES launching in 2033.",
     path: "/portfolio",
   });
 
@@ -89,11 +89,11 @@ export default function Portfolio() {
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
           className="text-xs font-semibold uppercase tracking-[0.22em] text-primary"
         >
-          Future Project Portfolio · Pre-Launch &amp; Foundation
+          Global Brand House · 2020 – 2033
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            Project Portfolio
+            Brand Portfolio
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -102,38 +102,38 @@ export default function Portfolio() {
           transition={{ duration: 0.6, delay: 0.14, ease: EASE_OUT_EXPO }}
           className="text-base md:text-lg text-zinc-400 leading-relaxed"
         >
-          This platform presents an upcoming Future Project by GLOBAL ELITE 1M TEAM (ELITE GROUP). Below is our multi-year venture portfolio connecting active Series 01 trading foundations with future consumer brands and digital commerce.
+          Begun in 2020, GLOBAL ELITE 1M TEAM (ELITE GROUP) is building a cohesive house of consumer, apparel, beverage, digital, and holding brands preparing for full global operations launch in 2033.
         </motion.p>
       </header>
 
-      {/* Portfolio Trajectory Strip */}
+      {/* Brand Portfolio Metrics Strip */}
       <section
-        aria-label="Future Project Overview"
+        aria-label="Brand Portfolio Overview"
         className="border-y border-white/[0.08] py-7 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center"
       >
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-zinc-50 tabular-nums">
             {String(items.length).padStart(2, "0")}
           </p>
-          <p className="text-xs text-zinc-400">Portfolio Initiatives</p>
+          <p className="text-xs text-zinc-400">Brand Initiatives</p>
         </div>
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-primary tabular-nums">
-            Future Project
+            2020
           </p>
-          <p className="text-xs text-zinc-400">Current Organization Stage</p>
+          <p className="text-xs text-zinc-400">Journey Initiated</p>
         </div>
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-zinc-50 tabular-nums">
-            2025 – 2030
+            2020 – 2033
           </p>
-          <p className="text-xs text-zinc-400">Execution Horizon</p>
+          <p className="text-xs text-zinc-400">Build Horizon</p>
         </div>
         <div className="space-y-1">
           <p className="font-mono text-2xl sm:text-3xl font-semibold text-primary tabular-nums">
-            $1,000,000
+            2033
           </p>
-          <p className="text-xs text-zinc-400">Long-Term Target</p>
+          <p className="text-xs text-zinc-400">Full Operations Launch</p>
         </div>
       </section>
 
@@ -185,6 +185,7 @@ export default function Portfolio() {
               : item.id === "port-elite-smart-online"
               ? "/elite-smart-online"
               : null;
+
           const cardBody = (
             <>
               <div
@@ -194,7 +195,7 @@ export default function Portfolio() {
               >
                 {!imgFailed ? (
                   <img
-                    src={sanitizeImageSrc(item.image, LOCAL_ASSETS.corporateHq)}
+                    src={sanitizeImageSrc(item.image, LOCAL_ASSETS.brandHeritage)}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
@@ -231,7 +232,7 @@ export default function Portfolio() {
                 </div>
 
                 <div className="pt-4 mt-2 border-t border-white/[0.07] flex items-center justify-between text-xs font-medium text-zinc-300 group-hover:text-primary transition-colors">
-                  <span>{directBrandRoute ? "Open Brand Page" : "Inspect Blueprint"}</span>
+                  <span>{directBrandRoute ? "Open Brand Page" : "Inspect Dossier"}</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </div>
               </div>
@@ -277,10 +278,10 @@ export default function Portfolio() {
             Explore Further
           </p>
           <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-50">
-            Track Our Future Project Journey
+            Follow Our 2020–2033 Brand Journey
           </h2>
           <p className="text-sm text-zinc-400 leading-relaxed">
-            Follow live Series 01 educational updates, view our multi-year corporate timeline, or inspect media highlights in the gallery.
+            Inspect division readiness in the Brand Hub, trace our 13-year roadmap, or explore campaign visuals in the archive.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -288,20 +289,20 @@ export default function Portfolio() {
             to="/timeline"
             className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-xs font-semibold text-zinc-200 transition-colors whitespace-nowrap shrink-0"
           >
-            2030 Roadmap
+            2020–2033 Roadmap
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
           <Link
             to="/gallery"
             className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-zinc-50 text-zinc-950 hover:bg-primary text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
           >
-            Visual Gallery
+            Visual Archive
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </section>
 
-      {/* Project Blueprint Modal */}
+      {/* Dossier Modal */}
       <Dialog
         open={Boolean(selectedProject)}
         onOpenChange={(open) => {
@@ -313,11 +314,11 @@ export default function Portfolio() {
             <div>
               <div className="relative aspect-video w-full bg-black overflow-hidden">
                 <img
-                  src={sanitizeImageSrc(selectedProject.image, LOCAL_ASSETS.corporateHq)}
+                  src={sanitizeImageSrc(selectedProject.image, LOCAL_ASSETS.brandHeritage)}
                   alt={selectedProject.title}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.corporateHq;
+                    (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.brandHeritage;
                   }}
                   className="w-full h-full object-cover"
                 />
@@ -344,7 +345,7 @@ export default function Portfolio() {
 
                 <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400">
-                    Key Blueprint Milestones
+                    Key Brand Deliverables
                   </p>
                   <ul className="space-y-2">
                     {selectedProject.deliverables.map((point) => (
@@ -366,12 +367,12 @@ export default function Portfolio() {
                     onClick={() => {
                       const title = selectedProject.title;
                       setSelectedProject(null);
-                      openChat(`Give me the future project blueprint and roadmap for ${title}.`);
+                      openChat(`Give me an overview and 2033 launch plan for ${title}.`);
                     }}
                     className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-xs font-medium text-zinc-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-primary" />
-                    Ask AI Strategist
+                    Ask Brand Advisor
                   </button>
                 </div>
               </div>

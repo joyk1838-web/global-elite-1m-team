@@ -6,7 +6,6 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/
 import { usePageSeo } from "../hooks/usePageSeo";
 import { getGallery } from "../services/firebase";
 import { DEFAULT_GALLERY, LOCAL_ASSETS } from "../lib/defaults";
-
 import {
   ArchitecturalDivider,
   EASE_OUT_EXPO,
@@ -15,9 +14,9 @@ import {
 
 export default function Gallery() {
   usePageSeo({
-    title: "Visual Archive & Gallery",
+    title: "Visual Archive & Brand Gallery | GLOBAL ELITE 1M TEAM",
     description:
-      "Visual archive showcasing Series 01, leadership, and ventures of GLOBAL ELITE 1M TEAM.",
+      "Visual archive showcasing the 2020 brand heritage, product craft studio, leadership, flagship divisions, and Vision 2033 of GLOBAL ELITE 1M TEAM.",
     path: "/gallery",
   });
 
@@ -30,50 +29,85 @@ export default function Gallery() {
         const data = await getGallery();
         if (data && data.length > 0) {
           const cleaned = data
-            .filter(
-              (item: any) =>
-                item.id !== "gal-member-anisur" &&
-                item.id !== "gal-member-babu" &&
-                !String(item.url || "").includes("IMG_1071_809c7918") &&
-                !String(item.url || "").includes("IMG_1078_1b4ee57c")
-            )
-            .map((item: any) => {
+            .filter((item: any) => {
+              const id = String(item?.id || "");
+              const url = String(item?.url || "");
+              const title = String(item?.title || "").toLowerCase();
+              const cat = String(item?.category || "").toLowerCase();
+              // Exclude legacy removed portraits and all trading/Series 01/Funder items
               if (
-                item.id === "gal6" ||
-                String(item.url || "").includes("1zd5W3ODQ-8wdU8zn_ABNn8CR7a-6BTgz")
+                id === "gal-member-anisur" ||
+                id === "gal-member-babu" ||
+                id === "gal-s1-1" ||
+                id === "gal-s1-2" ||
+                id === "gal-trading-studio" ||
+                url.includes("IMG_1071_809c7918") ||
+                url.includes("IMG_1078_1b4ee57c") ||
+                url.includes("IMG_8920") ||
+                url.includes("IMG_9147") ||
+                url.includes("trading_discipline") ||
+                title.includes("trading") ||
+                title.includes("series 0") ||
+                title.includes("$600") ||
+                cat.includes("series")
               ) {
+                return false;
+              }
+              return true;
+            })
+            .map((item: any) => {
+              const url = String(item?.url || "");
+              const titleLower = String(item?.title || "").toLowerCase();
+              if (item.id === "gal7" || url.includes("elite_funder_capital") || titleLower.includes("funder")) {
+                return {
+                  ...item,
+                  id: "gal-elite-ventures",
+                  url: LOCAL_ASSETS.eliteVentures,
+                  title: "ELITE VENTURES — Flagship Brand House Atrium",
+                  category: "Divisions",
+                };
+              }
+              if (item.id === "gal-vision-horizon" || url.includes("vision_2030") || titleLower.includes("2030")) {
+                return {
+                  ...item,
+                  id: "gal-horizon-2033",
+                  url: LOCAL_ASSETS.brandHorizon2033,
+                  title: "Vision 2033 — Full Global Operations Horizon",
+                  category: "Vision 2033",
+                };
+              }
+              if (item.id === "gal6" || url.includes("1zd5W3ODQ-8wdU8zn_ABNn8CR7a-6BTgz")) {
                 return {
                   ...item,
                   url: LOCAL_ASSETS.eliteSoftDrinkHero,
                   title: "Elite Soft Drink — Silver Reserve Pour Edition",
+                  category: "Divisions",
                 };
               }
-              if (
-                item.id === "gal8" ||
-                String(item.url || "").includes("1J1UaPpZ95un_go-wFGAQ8sMiUMUsdIDZ")
-              ) {
+              if (item.id === "gal8" || url.includes("1J1UaPpZ95un_go-wFGAQ8sMiUMUsdIDZ")) {
                 return {
                   ...item,
                   url: LOCAL_ASSETS.eliteFashionHero,
                   title: "ELITE 1M FASHION — Onyx Gold Reserve",
+                  category: "Divisions",
                 };
               }
-              if (
-                item.id === "gal1" ||
-                String(item.url || "").includes("corporate_hq_architecture")
-              ) {
+              if (item.id === "gal1" || url.includes("corporate_hq_architecture")) {
                 return {
                   ...item,
                   url: LOCAL_ASSETS.ecosystemVault,
-                  title: "ELITE GROUP — Sovereign Architectural Vault",
+                  title: "ELITE GROUP — Architectural Brand Vault",
                 };
               }
               return item;
             });
+
           const requiredIds = [
+            "gal-heritage-2020",
+            "gal-design-studio",
+            "gal-horizon-2033",
+            "gal-elite-ventures",
             "gal-soft-drink-emerald",
-            "gal-trading-studio",
-            "gal-vision-horizon",
             "gal-smart-online-os",
           ];
           const existingIds = new Set(cleaned.map((item: any) => item.id));
@@ -84,15 +118,15 @@ export default function Gallery() {
           if (merged.length > 0) setPhotos(merged);
         }
       } catch (e) {
-        console.warn("Using default corporate gallery", e);
+        console.warn("Using default brand archive gallery", e);
       }
     };
     fetchGallery();
   }, []);
 
-  const categories = ["All", ...Array.from(new Set(photos.map((p) => p.category || "General")))];
+  const categories = ["All", ...Array.from(new Set(photos.map((p) => p.category || "Brand")))];
   const filteredPhotos =
-    filter === "All" ? photos : photos.filter((p) => (p.category || "General") === filter);
+    filter === "All" ? photos : photos.filter((p) => (p.category || "Brand") === filter);
 
   return (
     <div className="space-y-14 pb-16">
@@ -103,11 +137,11 @@ export default function Gallery() {
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
           className="text-xs font-semibold uppercase tracking-[0.24em] text-primary"
         >
-          Visual Archive
+          Brand Archive · 2020 – 2033
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            Corporate Gallery
+            Visual Archive
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -116,11 +150,11 @@ export default function Gallery() {
           transition={{ duration: 0.6, delay: 0.14, ease: EASE_OUT_EXPO }}
           className="text-base md:text-lg text-zinc-400 leading-relaxed"
         >
-          Documenting our executive team, architectural spaces, and flagship ventures.
+          Documenting our 2020 heritage atelier, packaging craft studio, leadership, flagship divisions, and 2033 launch horizon.
         </motion.p>
       </div>
 
-      {/* Interactive Filter Segmented Control */}
+      {/* Filter Control */}
       <div className="flex flex-wrap justify-center gap-2">
         {categories.map((cat) => {
           const isSelected = filter === cat;
@@ -169,14 +203,14 @@ export default function Gallery() {
                 }
               >
                 <img
-                  src={sanitizeImageSrc(photo.url, LOCAL_ASSETS.corporateHq)}
+                  src={sanitizeImageSrc(photo.url, LOCAL_ASSETS.brandHeritage)}
                   alt={photo.title}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.corporateHq;
+                    (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.brandHeritage;
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-5">
@@ -192,13 +226,13 @@ export default function Gallery() {
               <DialogContent className="max-w-4xl p-0 overflow-hidden bg-[#09090b] border border-white/10">
                 <DialogTitle className="sr-only">{photo.title}</DialogTitle>
                 <img
-                  src={sanitizeImageSrc(photo.url, LOCAL_ASSETS.corporateHq)}
+                  src={sanitizeImageSrc(photo.url, LOCAL_ASSETS.brandHeritage)}
                   alt={photo.title}
                   decoding="async"
                   className="w-full h-auto max-h-[80vh] object-contain bg-black"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.corporateHq;
+                    (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.brandHeritage;
                   }}
                 />
                 <div className="p-6 border-t border-white/10 flex items-center justify-between">

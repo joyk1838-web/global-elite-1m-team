@@ -11,14 +11,14 @@ const navItems = [
   { path: "/", label: "Home" },
   { path: "/portfolio", label: "Portfolio" },
   { path: "/team", label: "Leadership" },
-  { path: "/dashboard", label: "Progress" },
+  { path: "/dashboard", label: "Brand Hub" },
 ];
 
 const mobileExtraItems = [
   { path: "/mission", label: "Mission" },
   { path: "/gallery", label: "Gallery" },
-  { path: "/vision", label: "Vision 2030" },
-  { path: "/timeline", label: "Roadmap" },
+  { path: "/vision", label: "Vision 2033" },
+  { path: "/timeline", label: "2020–2033 Roadmap" },
 ];
 
 export default function Navbar() {

@@ -1,7 +1,7 @@
 import * as React from "react";
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { getSiteConfig } from "../services/firebase";
-import { DEFAULT_SITE_CONFIG, SiteConfigData } from "../lib/defaults";
+import { DEFAULT_SITE_CONFIG, SiteConfigData, sanitizeSiteConfig } from "../lib/defaults";
 
 interface SiteContextType {
   config: SiteConfigData;
@@ -23,7 +23,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     try {
       const data = await getSiteConfig();
       if (data) {
-        setConfig({ ...DEFAULT_SITE_CONFIG, ...data });
+        setConfig(sanitizeSiteConfig(data));
       }
     } catch (err) {
       console.warn("Using default site configuration:", err);

@@ -21,11 +21,19 @@ const iconMap: Record<string, any> = {
   Crown,
 };
 
+function isLegacyTimeline(items: any[]): boolean {
+  if (!Array.isArray(items) || items.length === 0) return true;
+  return items.some((ev) => {
+    const text = `${ev?.year || ""} ${ev?.title || ""} ${ev?.desc || ""}`.toLowerCase();
+    return text.includes("2025") || text.includes("2030") || text.includes("trading") || text.includes("funder");
+  });
+}
+
 export default function Timeline() {
   usePageSeo({
-    title: "Corporate Roadmap",
+    title: "2020–2033 Brand Roadmap | GLOBAL ELITE 1M TEAM",
     description:
-      "Multi-year strategic roadmap and growth phases of GLOBAL ELITE 1M TEAM from 2025 through 2030.",
+      "Multi-year brand chronology of GLOBAL ELITE 1M TEAM (ELITE GROUP) from our 2020 origin to full global operations launch in 2033.",
     path: "/timeline",
   });
 
@@ -44,7 +52,11 @@ export default function Timeline() {
 
   useEffect(() => {
     getTimeline().then((data) => {
-      if (data && data.length > 0) setEvents(data);
+      if (data && data.length > 0 && !isLegacyTimeline(data)) {
+        setEvents(data);
+      } else {
+        setEvents(DEFAULT_TIMELINE);
+      }
     });
   }, []);
 
@@ -57,11 +69,11 @@ export default function Timeline() {
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
           className="text-xs font-semibold uppercase tracking-[0.24em] text-primary"
         >
-          Future Project · Strategic Chronology
+          13-Year Brand Chronology · 2020 – 2033
         </motion.p>
         <h1 className="font-heading text-4xl md:text-6xl font-semibold tracking-tight gold-gradient">
           <TextMaskReveal immediate delay={0.05}>
-            Future Project Roadmap
+            2020–2033 Roadmap
           </TextMaskReveal>
         </h1>
         <motion.p
@@ -70,7 +82,7 @@ export default function Timeline() {
           transition={{ duration: 0.6, delay: 0.14, ease: EASE_OUT_EXPO }}
           className="text-base md:text-lg text-zinc-400 leading-relaxed"
         >
-          Mapping our ongoing foundation steps and multi-year future project milestones from 2025 through 2030.
+          Every milestone from our founding origin in 2020 through prototyping, pilot releases, and full global operations launch in 2033.
         </motion.p>
       </div>
 
@@ -87,7 +99,7 @@ export default function Timeline() {
         {/* Scroll-Tracked Specular Beacon */}
         <motion.div
           style={{ top: beaconTop }}
-          className="hidden md:block absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#f6e7b2] shadow-[0_0_16px_rgba(226,190,83,0.9)] pointer-events-none z-20"
+          className="hidden md:block absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#f6e7b2] shadow-[0_0_20px_rgba(226,190,83,0.95)] pointer-events-none z-20"
           aria-hidden="true"
         />
 

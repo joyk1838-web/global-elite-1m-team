@@ -259,10 +259,10 @@ export default function Team() {
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2.5 text-xs">
                     <span className="font-semibold uppercase tracking-[0.2em] text-primary">
-                      Founder
+                      Founder &amp; Brand Architect
                     </span>
                     <span aria-hidden="true" className="text-zinc-600">·</span>
-                    <span className="text-zinc-400">GLOBAL ELITE 1M TEAM</span>
+                    <span className="text-zinc-400">GLOBAL ELITE 1M TEAM · Est. 2020</span>
                   </div>
 
                   <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-zinc-50">

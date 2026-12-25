@@ -6,7 +6,6 @@ import {
   Mail,
   MessageSquare,
   Send,
-  ShieldAlert,
   Quote,
   MapPin,
   ShoppingBag,
@@ -14,30 +13,29 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { sanitizeHref, sanitizeImageSrc } from "@/lib/utils";
 import { usePageSeo } from "../hooks/usePageSeo";
-import { getBrands, getTeam, getDailyProgress, type DailyProgressEntry } from "../services/firebase";
+import { getBrands, getTeam } from "../services/firebase";
 import { Logo } from "@/components/ui/Logo";
 import { useSiteConfig } from "../context/SiteContext";
 import { useExecutiveChat } from "../context/ChatContext";
 import {
+  BRAND_SHOWCASE_SLIDES,
   DEFAULT_BRANDS,
   DEFAULT_PORTFOLIO,
   DEFAULT_TEAM,
   LOCAL_ASSETS,
-  SERIES_ONE_ASSETS,
   getMemberLocation,
   isFounderMember,
   normalizeTeamMembers,
 } from "../lib/defaults";
-import { SeriesProgressTracker } from "../components/series/SeriesProgressTracker";
 import { MemberPortrait } from "../components/team/MemberPortrait";
 import { MemberProfileModal } from "../components/team/MemberProfileModal";
 import { ParticleSculpture, type ParticleShape } from "../components/motion/ParticleSculpture";
-import { AnimatedCounter } from "../components/motion/AnimatedCounter";
 import { SpotlightCard } from "../components/motion/SpotlightCard";
 import {
   EASE_OUT_EXPO,
   SCROLL_VIEWPORT,
   ArchitecturalDivider,
+  InteractiveCapitalCurve,
   OrbitalCorridorMap,
   TextMaskReveal,
   WordStaggerReveal,
@@ -86,65 +84,65 @@ interface CapabilityItem {
 const CAPABILITIES: CapabilityItem[] = [
   {
     num: "01",
-    title: "Corporate Strategy",
-    category: "Capital Architecture · Governance",
+    title: "Brand Architecture",
+    category: "Identity · Monogram · Systems",
     shape: "sphere",
     summary:
-      "Structuring disciplined capital allocation, holding governance, and long-horizon compounding across our operating units.",
-    pillars: ["Capital Allocation", "Governance", "Venture Structuring"],
+      "Designing a timeless visual language uniting every ELITE division under one recognizable standard built since 2020.",
+    pillars: ["Visual Identity", "House Standards", "Long-Term Equity"],
   },
   {
     num: "02",
-    title: "Digital Infrastructure",
-    category: "Engineering · Automation",
+    title: "Digital Brand OS",
+    category: "Platforms · Productivity",
     shape: "cube",
     summary:
-      "Building resilient cloud platforms, real-time analytics dashboards, and operational automation pipelines that scale globally.",
-    pillars: ["Cloud Systems", "Data Pipelines", "Executive Tooling"],
+      "Building smart scheduling, workflow, and flagship web platforms led by ELITE 1M SMART ONLINE সলিউশন.",
+    pillars: ["Flagship Web", "Smart OS", "Global Scale"],
   },
   {
     num: "03",
-    title: "Revenue Scaling",
-    category: "Commercial Growth · $1K to $1M",
+    title: "Strategic Growth",
+    category: "ELITE VENTURES · 2020–2033",
     shape: "chart",
     summary:
-      "Validating unit economics, expanding recurring revenue streams, and compounding portfolio equity toward the $1M milestone.",
-    pillars: ["Unit Economics", "Distribution", "Compounding Growth"],
+      "Coordinating intellectual property, retail partnerships, and phased market readiness toward our 2033 full launch.",
+    pillars: ["Brand Holdings", "IP Stewardship", "Launch Readiness"],
   },
   {
     num: "04",
-    title: "Consumer Luxury",
-    category: "Beverage · Formulation",
+    title: "Beverage Craft",
+    category: "Elite Soft Drink · R&D",
     shape: "helix",
     summary:
-      "Crafting flagship consumer brands led by Elite Soft Drink with uncompromising formulation standards and modern brand positioning.",
-    pillars: ["Product Craft", "Supply Chain", "Retail Presence"],
+      "Formulating crisp signature editions—Silver Reserve and Emerald Lime Reserve—for iconic global shelf presence.",
+    pillars: ["Formulation", "Metallic Packaging", "Distribution"],
   },
   {
     num: "05",
-    title: "Bespoke Fashion",
-    category: "Apparel · Tailoring",
+    title: "Footwear & Apparel",
+    category: "ELITE 1M FASHION · Drops",
     shape: "diamonds",
     summary:
-      "Designing tailored executive collections under Elite Fashion built for discerning leaders across international markets.",
-    pillars: ["Material Sourcing", "Atelier Craft", "Global Lookbooks"],
+      "Curating six sculptural sneaker silhouettes and contemporary apparel engineered for discerning modern audiences.",
+    pillars: ["Design Drops", "Material Craft", "Direct Retail"],
   },
   {
     num: "06",
-    title: "Executive Intelligence",
-    category: "Advisory · AI Strategy",
+    title: "Executive Advisory",
+    category: "Brand Direction · Intelligence",
     shape: "constellation",
     summary:
-      "Equipping leadership with real-time strategic synthesis, scenario modeling, and 24/7 operational decision support.",
-    pillars: ["Scenario Planning", "KPI Telemetry", "Advisory Chat"],
+      "Guiding our multi-region leadership with clear roadmaps, scenario reviews, and dedicated brand advisor support.",
+    pillars: ["Roadmap Clarity", "Global Sync", "Advisor Chat"],
   },
 ];
 
 export default function Home() {
   usePageSeo({
-    title: "GLOBAL ELITE 1M TEAM | Founder MD JOY HOSSEN",
+    title: "GLOBAL ELITE 1M TEAM | Global Brand House (2020–2033)",
     description:
-      "GLOBAL ELITE 1M TEAM led by Founder MD JOY HOSSEN — disciplined trading education, Series 01 $600 to $5K challenge, transparent performance tracking, and multi-venture growth toward 2030.",
+      "Begun in 2020 by Founder & Brand Architect MD JOY HOSSEN — building ELITE 1M FASHION, Elite Soft Drink, ELITE 1M SMART ONLINE সলিউশন, and ELITE VENTURES for full global launch in 2033.",
     path: "/",
     image: LOCAL_ASSETS.founderPortrait,
   });
@@ -153,12 +151,10 @@ export default function Home() {
   const { config } = useSiteConfig();
   const { openChat } = useExecutiveChat();
   const [brands, setBrands] = useState<any[]>(DEFAULT_BRANDS);
-  const [teamMembers, setTeamMembers] = useState<any[]>(DEFAULT_TEAM);
-  const [dailyEntries, setDailyEntries] = useState<DailyProgressEntry[]>([]);
-  const [loadingDaily, setLoadingDaily] = useState(true);
+  const [teamMembers, setTeamMembers] = useState<any[]>(normalizeTeamMembers(DEFAULT_TEAM));
   const [activeCapIndex, setActiveCapIndex] = useState(0);
   const [activeVentureIndex, setActiveVentureIndex] = useState(0);
-  const [activeSeriesIndex, setActiveSeriesIndex] = useState(0);
+  const [activeStoryIndex, setActiveStoryIndex] = useState(0);
   const [selectedMember, setSelectedMember] = useState<any | null>(null);
   const [inlinePrompt, setInlinePrompt] = useState("");
 
@@ -173,21 +169,49 @@ export default function Home() {
     restDelta: 0.001,
   });
   const heroSphereY = useTransform(smoothHeroProgress, [0, 1], [0, 84]);
-  const heroSphereScale = useTransform(smoothHeroProgress, [0, 1], [1, 1.07]);
-  const heroSphereOpacity = useTransform(smoothHeroProgress, [0, 0.85], [1, 0.22]);
+  const heroSphereScale = useTransform(smoothHeroProgress, [0, 1], [1, 1.08]);
+  const heroSphereOpacity = useTransform(smoothHeroProgress, [0, 0.85], [1, 0.2]);
 
   useEffect(() => {
     getBrands().then((data) => {
       if (data && data.length > 0) {
         const normalized = data.map((b: any) => {
-          if (b?.id === "brand-1" || /elite\s*soft\s*drink/i.test(String(b?.name || ""))) {
-            return { ...b, image: LOCAL_ASSETS.eliteSoftDrinkHero };
+          const nameLower = String(b?.name || "").toLowerCase();
+          if (b?.id === "brand-1" || /elite\s*soft\s*drink/.test(nameLower)) {
+            return {
+              ...b,
+              name: "Elite Soft Drink",
+              tagline: "Signature Beverage Division · R&D",
+              image: LOCAL_ASSETS.eliteSoftDrinkHero,
+              desc: DEFAULT_BRANDS[0].desc,
+            };
           }
-          if (b?.id === "brand-3" || /elite.*fashion/i.test(String(b?.name || ""))) {
-            return { ...b, name: "ELITE 1M FASHION", image: LOCAL_ASSETS.eliteFashionHero };
+          if (b?.id === "brand-2" || nameLower.includes("funder") || nameLower.includes("venture")) {
+            return {
+              ...b,
+              name: "ELITE VENTURES",
+              tagline: "Brand Holdings & Strategic Growth",
+              image: LOCAL_ASSETS.eliteVentures,
+              link: "/portfolio",
+              desc: DEFAULT_BRANDS[1].desc,
+            };
           }
-          if (b?.id === "brand-4" || /smart\s*online/i.test(String(b?.name || ""))) {
-            return { ...b, image: LOCAL_ASSETS.eliteSmartOnlineHero };
+          if (b?.id === "brand-3" || /elite.*fashion/.test(nameLower)) {
+            return {
+              ...b,
+              name: "ELITE 1M FASHION",
+              tagline: "Footwear & Contemporary Apparel",
+              image: LOCAL_ASSETS.eliteFashionHero,
+              desc: DEFAULT_BRANDS[2].desc,
+            };
+          }
+          if (b?.id === "brand-4" || /smart\s*online/.test(nameLower)) {
+            return {
+              ...b,
+              tagline: "Digital Workspace & Smart OS",
+              image: LOCAL_ASSETS.eliteSmartOnlineHero,
+              desc: DEFAULT_BRANDS[3].desc,
+            };
           }
           return b;
         });
@@ -207,13 +231,11 @@ export default function Home() {
         setTeamMembers(normalizeTeamMembers(DEFAULT_TEAM));
       }
     });
-    getDailyProgress()
-      .then((data) => setDailyEntries(data || []))
-      .finally(() => setLoadingDaily(false));
   }, []);
 
   const activeCap = CAPABILITIES[activeCapIndex] || CAPABILITIES[0];
   const activeVenture = brands[activeVentureIndex] || brands[0] || DEFAULT_BRANDS[0];
+  const activeStory = BRAND_SHOWCASE_SLIDES[activeStoryIndex] || BRAND_SHOWCASE_SLIDES[0];
 
   const handleInlineAsk = (e: FormEvent) => {
     e.preventDefault();
@@ -226,8 +248,7 @@ export default function Home() {
     openChat(query);
   };
 
-  // Split multi-word hero title cleanly for crisp 2026 contrast without losing Admin edits
-  const titleWords = (config.heroTitle || "Building Excellence").trim().split(/\s+/);
+  const titleWords = (config.heroTitle || "Crafting An Icon").trim().split(/\s+/);
   const leadWords = titleWords.length > 1 ? titleWords.slice(0, -1).join(" ") : "";
   const accentWord = titleWords.length > 1 ? titleWords[titleWords.length - 1] : titleWords[0];
   const safeShopUrl = sanitizeHref(config.shopUrl, "");
@@ -240,14 +261,17 @@ export default function Home() {
     }
   })();
 
+  const currentYear = new Date().getFullYear();
+  const yearsRemaining = Math.max(0, 2033 - currentYear);
+
   return (
     <div className="w-full overflow-x-clip">
-      {/* 1. Full-Bleed 2026 Obsidian Hero */}
+      {/* 1. Full-Bleed Obsidian Brand House Hero */}
       <section
         ref={heroRef}
         className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between bg-[#050507] overflow-hidden"
       >
-        {/* Masked Architectural Grid & Atmospheric Light */}
+        {/* Masked Architectural Grid & Ambient Illumination */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div
             className="absolute inset-0 architectural-grid opacity-85"
@@ -269,24 +293,24 @@ export default function Home() {
             className="absolute -inset-1/4 animate-ambient-pan"
             style={{
               background:
-                "radial-gradient(circle at 68% 42%, rgba(226, 190, 83, 0.16) 0%, transparent 45%), radial-gradient(circle at 22% 24%, rgba(148, 163, 184, 0.07) 0%, transparent 42%)",
+                "radial-gradient(circle at 68% 42%, rgba(226, 190, 83, 0.19) 0%, transparent 45%), radial-gradient(circle at 20% 24%, rgba(148, 163, 184, 0.08) 0%, transparent 42%)",
             }}
           />
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050507] to-transparent" />
         </div>
 
-        {/* Interactive 3D Particle Sphere Stage with spring-damped scroll parallax */}
+        {/* Interactive 3D Particle Sphere Stage */}
         <motion.div
           style={{ y: heroSphereY, scale: heroSphereScale, opacity: heroSphereOpacity }}
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, ease: EASE_OUT_EXPO }}
+          transition={{ duration: 1.15, ease: EASE_OUT_EXPO }}
           className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] h-[300px] sm:h-[380px] lg:h-full z-10"
         >
-          <ParticleSculpture shape="sphere" interactive density={640} />
+          <ParticleSculpture shape="sphere" interactive density={680} />
         </motion.div>
 
-        {/* Main Container */}
+        {/* Main Hero Content */}
         <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 lg:pt-24 pb-10 flex-1 flex flex-col justify-between pointer-events-none">
           <div className="max-w-2xl space-y-7">
             <motion.div
@@ -297,11 +321,11 @@ export default function Home() {
             >
               <Logo size="sm" />
               <span className="text-[11px] sm:text-xs font-medium tracking-[0.18em] uppercase text-zinc-300">
-                GLOBAL ELITE 1M TEAM · FUTURE PROJECT · 2025–2030
+                GLOBAL ELITE 1M TEAM · EST. 2020 · LAUNCH 2033
               </span>
             </motion.div>
 
-            <h1 className="font-heading text-4xl sm:text-6xl lg:text-[5rem] font-semibold tracking-[-0.035em] leading-[1.06] text-zinc-50">
+            <h1 className="font-heading text-4xl sm:text-6xl lg:text-[5.2rem] font-semibold tracking-[-0.035em] leading-[1.04] text-zinc-50">
               {leadWords && (
                 <TextMaskReveal immediate delay={0.05} className="text-zinc-50">
                   {leadWords}
@@ -318,8 +342,7 @@ export default function Home() {
               transition={{ duration: 0.75, delay: 0.22, ease: EASE_OUT_EXPO }}
               className="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed"
             >
-              {config.heroSubtitle ||
-                "An upcoming Future Project by GLOBAL ELITE 1M TEAM (ELITE GROUP). Currently in our foundation, trading education, and portfolio blueprint phase toward 2030."}
+              {config.heroSubtitle}
             </motion.p>
 
             <motion.p
@@ -328,7 +351,7 @@ export default function Home() {
               transition={{ duration: 0.65, delay: 0.26, ease: EASE_OUT_EXPO }}
               className="text-xs font-medium tracking-[0.18em] uppercase text-primary/90"
             >
-              FUTURE PROJECT · ONE TEAM. ONE VISION. ONE GOAL. · DISCIPLINE · CONSISTENCY · GROWTH
+              ONE TEAM. ONE VISION. ONE GOAL. · CRAFT · INTEGRITY · LEGACY
             </motion.p>
 
             <motion.div
@@ -338,86 +361,85 @@ export default function Home() {
               className="flex flex-wrap items-center gap-4 sm:gap-5 pt-2 pointer-events-auto"
             >
               <MagneticWrap>
-                <button
-                  type="button"
-                  onClick={() => openChat()}
-                  className="inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-zinc-50 text-zinc-950 hover:bg-primary hover:text-zinc-950 text-sm font-semibold transition-all duration-200 hover:scale-[1.02] cursor-pointer"
+                <Link
+                  to="/portfolio"
+                  className="inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-zinc-50 text-zinc-950 hover:bg-primary hover:text-zinc-950 text-sm font-semibold transition-all duration-200 hover:scale-[1.02]"
                 >
-                  <MessageSquare className="w-4 h-4" />
-                  Ask AI Strategist
-                </button>
+                  Explore Brand Portfolio
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </MagneticWrap>
 
               <MagneticWrap strength={0.16}>
-                <Link
-                  to="/portfolio"
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-white/15 bg-white/[0.02] hover:border-primary/45 hover:text-primary text-sm font-medium text-zinc-200 transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openChat()}
+                  className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-white/15 bg-white/[0.02] hover:border-primary/45 hover:text-primary text-sm font-medium text-zinc-200 transition-colors cursor-pointer"
                 >
-                  Explore Portfolio
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <MessageSquare className="w-4 h-4" />
+                  Ask Brand Advisor
+                </button>
               </MagneticWrap>
             </motion.div>
           </div>
 
-          {/* Hairline Bottom Metrics Rail */}
+          {/* Hairline Bottom Heritage Rail */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.32, ease: EASE_OUT_EXPO }}
             className="mt-12 sm:mt-14 pt-8 border-t border-white/[0.08] flex flex-wrap items-end justify-between gap-8"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-12 w-full sm:w-auto">
+            <div className="grid grid-cols-3 gap-6 sm:gap-12 w-full sm:w-auto">
               <div className="space-y-1">
-                <p className="font-mono text-2xl sm:text-3xl font-medium text-zinc-50">
-                  <AnimatedCounter value={config.netWorth} prefix="$" suffix="+" />
+                <p className="font-mono text-2xl sm:text-3xl font-medium text-zinc-50 tabular-nums">
+                  2020
                 </p>
-                <p className="text-xs text-zinc-500">Foundation Seed Base</p>
+                <p className="text-xs text-zinc-500">Work Started</p>
               </div>
               <div className="space-y-1">
-                <p className="font-mono text-2xl sm:text-3xl font-medium text-primary">
-                  <AnimatedCounter value={config.multiplier} prefix="x" />
+                <p className="font-mono text-2xl sm:text-3xl font-medium text-primary tabular-nums">
+                  2033
                 </p>
-                <p className="text-xs text-zinc-500">Projected Growth Ratio</p>
+                <p className="text-xs text-zinc-500">Full Launch</p>
               </div>
               <div className="space-y-1">
                 <p className="font-mono text-2xl sm:text-3xl font-medium text-zinc-50 tabular-nums">
-                  2030
+                  04
                 </p>
-                <p className="text-xs text-zinc-500">Future Project Horizon</p>
+                <p className="text-xs text-zinc-500">Brand Divisions</p>
               </div>
             </div>
 
-            <p className="hidden md:block text-xs text-zinc-500 tracking-wide">
-              GLOBAL ELITE 1M TEAM · Future Project Blueprint
+            <p className="hidden md:block text-xs text-zinc-500 tracking-wide font-mono tabular-nums">
+              {yearsRemaining} years to full global launch · 2020–2033
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Kinetic Portfolio & Mandate Marquee */}
+      {/* Kinetic Brand House Marquee */}
       <KineticMarquee
         items={[
-          "FUTURE PROJECT · 2025–2030",
-          "ELITE TEAM 07 PORTFOLIO",
-          "Series 01 · $600 → $5K Foundation",
-          "Elite Soft Drink (Concept)",
-          "Elite Funder (Planned)",
-          "ELITE 1M FASHION (Pre-Launch)",
-          "ELITE 1M SMART ONLINE সলিউশন (Future Project)",
+          "GLOBAL BRAND HOUSE · EST. 2020",
+          "FULL OPERATIONS LAUNCH · 2033",
+          "ELITE 1M FASHION",
+          "Elite Soft Drink",
+          "ELITE 1M SMART ONLINE সলিউশন",
+          "ELITE VENTURES",
           ...(shopHostLabel ? [`Official Store · ${shopHostLabel}`] : []),
-          "2030 Horizon · $1M Target",
+          "CRAFT · INTEGRITY · CONSISTENCY · LEGACY",
         ]}
       />
 
-      {/* 2. Featured First Series: $600 -> $5K Live Trading & Education Project */}
+      {/* 2. Brand Genesis 2020 → Full Launch 2033 Showcase */}
       <section className="border-t border-white/[0.07] py-24 sm:py-32 bg-[#07070a] relative overflow-hidden">
         <div
-          className="pointer-events-none absolute -top-24 right-0 w-[380px] h-[380px] rounded-full blur-3xl opacity-15"
-          style={{ background: "radial-gradient(circle, rgba(226, 190, 83, 0.24), transparent 70%)" }}
+          className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[420px] rounded-full blur-3xl opacity-15"
+          style={{ background: "radial-gradient(circle, rgba(226, 190, 83, 0.28), transparent 70%)" }}
           aria-hidden="true"
         />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 relative z-10">
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -427,23 +449,22 @@ export default function Home() {
           >
             <motion.div variants={fadeUpItem} className="space-y-3">
               <p className="text-xs font-medium tracking-[0.2em] uppercase text-primary">
-                First Series · {config.series1Status || "Active Project"}
+                Brand Building Journey · 2020 – 2033
               </p>
               <h2 className="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-50">
-                <WordStaggerReveal text={config.series1Title || "$600 → $5K Live Challenge Series"} />
+                <WordStaggerReveal text="Thirteen Years to Craft a Global Name" />
               </h2>
             </motion.div>
             <motion.p
               variants={fadeUpItem}
               className="max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed"
             >
-              {config.series1Subtitle ||
-                "সহজ বাংলায় ট্রেডিং শিক্ষা এবং নিয়ম মেনে $600 থেকে $5,000 ক্যাপিটাল গ্রোথের লাইভ প্রজেক্ট।"}
+              আমাদের কাজ শুরু হয়েছে ২০২০ সালে—ধাপে ধাপে একটি শক্তিশালী, বিশ্বমানের ব্র্যান্ড তৈরি করে ২০৩৩ সালে পূর্ণাঙ্গ অপারেশন চালুর লক্ষ্যে।
             </motion.p>
           </motion.div>
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Series Specification & Targets */}
+            {/* Left Story Chapter Narrative */}
             <motion.div
               variants={staggerContainer}
               initial="hidden"
@@ -451,45 +472,54 @@ export default function Home() {
               viewport={SCROLL_VIEWPORT}
               className="lg:col-span-5 space-y-7"
             >
-              <motion.div variants={fadeUpItem} className="space-y-3">
-                <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-100 leading-snug">
-                  {SERIES_ONE_ASSETS[activeSeriesIndex]?.title}
-                </h3>
-                <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                  Our inaugural live execution series documenting disciplined capital growth from $600 to $5,000 through strict risk management, trading psychology, and a professional mindset.
-                </p>
-              </motion.div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeStory.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
+                  className="space-y-3"
+                >
+                  <p className="text-xs font-mono text-primary uppercase tracking-[0.18em]">
+                    {activeStory.label}
+                  </p>
+                  <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-100 leading-snug">
+                    {activeStory.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                    {activeStory.description}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
 
-              <motion.div
-                variants={fadeUpItem}
-                className="space-y-5 py-6 border-y border-white/[0.08]"
-              >
+              <div className="space-y-5 py-6 border-y border-white/[0.08]">
                 <div className="grid grid-cols-3 gap-5">
                   <div className="space-y-1">
                     <p className="font-mono text-xl sm:text-3xl font-medium text-zinc-50 tabular-nums">
-                      $600
+                      2020
                     </p>
-                    <p className="text-xs text-zinc-500">শুরু · Start</p>
+                    <p className="text-xs text-zinc-500">শুরু · Origin</p>
                   </div>
                   <div className="space-y-1">
                     <p className="font-mono text-xl sm:text-3xl font-medium text-primary tabular-nums">
-                      $5,000
+                      2033
                     </p>
-                    <p className="text-xs text-zinc-500">লক্ষ্য · Target</p>
+                    <p className="text-xs text-zinc-500">চালু · Launch</p>
                   </div>
                   <div className="space-y-1">
                     <p className="font-mono text-xl sm:text-3xl font-medium text-zinc-50 tabular-nums">
-                      8.3x
+                      13 Yrs
                     </p>
-                    <p className="text-xs text-zinc-500">Target Ratio</p>
+                    <p className="text-xs text-zinc-500">Brand Craft</p>
                   </div>
                 </div>
 
-                {/* Animated Series Trajectory Bar */}
+                {/* Progress Beam */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between font-mono text-[11px] text-zinc-400 tabular-nums">
-                    <span>Series 01 Target Range</span>
-                    <span className="text-primary">$600 → $5,000</span>
+                    <span>2020 Origin</span>
+                    <span className="text-primary">Full Operations · 2033</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-white/[0.07] overflow-hidden">
                     <motion.div
@@ -497,56 +527,30 @@ export default function Home() {
                       whileInView={{ scaleX: 1 }}
                       viewport={SCROLL_VIEWPORT}
                       transition={{ duration: 1.25, delay: 0.15, ease: EASE_OUT_EXPO }}
-                      className="h-full w-full origin-left rounded-full bg-gradient-to-r from-primary/65 via-primary to-[#f3df9b]"
+                      className="h-full w-1/2 origin-left rounded-full bg-gradient-to-r from-primary/65 via-primary to-[#f3df9b]"
                     />
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                variants={fadeUpItem}
-                className="text-xs sm:text-sm text-zinc-300 flex flex-wrap items-center gap-x-2.5 gap-y-1"
-              >
-                <span>রিস্ক ম্যানেজমেন্ট</span>
-                <span aria-hidden="true" className="text-zinc-600">·</span>
-                <span>ট্রেডিং সাইকোলজি</span>
-                <span aria-hidden="true" className="text-zinc-600">·</span>
-                <span>প্রফেশনাল মাইন্ডসেট</span>
-              </motion.div>
-
-              <motion.div variants={fadeUpItem} className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-4 pt-1">
                 <Link
                   to="/dashboard"
                   className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-zinc-50 text-zinc-950 hover:bg-primary text-xs sm:text-sm font-semibold transition-colors"
                 >
-                  Track Progress
+                  Open Brand Hub
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <button
-                  type="button"
-                  onClick={() =>
-                    openChat(
-                      "Tell me about our First Series $600 to $5K Challenge Project and its risk management principles."
-                    )
-                  }
-                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-xs sm:text-sm font-medium text-zinc-200 transition-colors cursor-pointer"
+                <Link
+                  to="/timeline"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-xs sm:text-sm font-medium text-zinc-200 transition-colors"
                 >
-                  Ask AI Strategist
-                </button>
-              </motion.div>
-
-              <motion.p
-                variants={fadeUpItem}
-                className="flex items-start gap-2 text-[11px] text-zinc-500 leading-relaxed pt-1"
-              >
-                <ShieldAlert className="w-3.5 h-3.5 text-primary/70 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  Trading involves substantial financial risk. Past performance does not guarantee future results. Visitors should make independent financial decisions.
-                </span>
-              </motion.p>
+                  2020–2033 Roadmap
+                </Link>
+              </div>
             </motion.div>
 
-            {/* Right Interactive 16:9 Visual Switcher Stage */}
+            {/* Right Interactive 16:9 Chapter Switcher */}
             <ParallaxFrame offsetY={20} className="lg:col-span-7">
               <motion.div
                 variants={scaleRevealItem}
@@ -559,9 +563,9 @@ export default function Home() {
                   <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black">
                     <AnimatePresence mode="wait">
                       <motion.img
-                        key={SERIES_ONE_ASSETS[activeSeriesIndex]?.id}
-                        src={sanitizeImageSrc(SERIES_ONE_ASSETS[activeSeriesIndex]?.url, LOCAL_ASSETS.corporateHq)}
-                        alt={SERIES_ONE_ASSETS[activeSeriesIndex]?.title}
+                        key={activeStory.id}
+                        src={sanitizeImageSrc(activeStory.url, LOCAL_ASSETS.brandHeritage)}
+                        alt={activeStory.title}
                         loading="lazy"
                         decoding="async"
                         initial={{ opacity: 0, scale: 1.04, filter: "blur(6px)" }}
@@ -570,27 +574,20 @@ export default function Home() {
                         transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
                         className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.corporateHq;
-                        }}
                       />
                     </AnimatePresence>
                   </div>
                 </SpotlightCard>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {SERIES_ONE_ASSETS.map((item, idx) => {
-                    const isCurrent = idx === activeSeriesIndex;
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                  {BRAND_SHOWCASE_SLIDES.map((item, idx) => {
+                    const isCurrent = idx === activeStoryIndex;
                     return (
-                      <motion.button
+                      <button
                         key={item.id}
                         type="button"
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={SCROLL_VIEWPORT}
-                        transition={{ duration: 0.5, delay: 0.1 + idx * 0.08, ease: EASE_OUT_EXPO }}
-                        onClick={() => setActiveSeriesIndex(idx)}
-                        className={`relative group text-left rounded-xl border p-2.5 transition-colors cursor-pointer flex items-center gap-3.5 overflow-hidden ${
+                        onClick={() => setActiveStoryIndex(idx)}
+                        className={`relative group text-left rounded-xl border p-2.5 transition-colors cursor-pointer flex items-center gap-3 overflow-hidden ${
                           isCurrent
                             ? "border-primary/50 bg-[#121218]"
                             : "border-white/[0.08] bg-[#0b0b0f] hover:border-white/20"
@@ -598,34 +595,26 @@ export default function Home() {
                       >
                         {isCurrent && (
                           <motion.span
-                            layoutId="series-active-indicator"
+                            layoutId="story-active-indicator"
                             transition={{ type: "spring", stiffness: 360, damping: 32 }}
                             className="absolute inset-x-3 bottom-0 h-[2px] bg-primary rounded-full"
                             aria-hidden="true"
                           />
                         )}
-                        <div className="w-20 sm:w-24 aspect-video rounded-lg overflow-hidden bg-black shrink-0">
+                        <div className="w-14 aspect-video rounded-md overflow-hidden bg-black shrink-0">
                           <img
-                            src={sanitizeImageSrc(item.url, LOCAL_ASSETS.corporateHq)}
+                            src={sanitizeImageSrc(item.url, LOCAL_ASSETS.brandHeritage)}
                             alt={item.label}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
-                            onError={(e) => {
-                              (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.corporateHq;
-                            }}
                           />
                         </div>
-                        <div className="min-w-0">
-                          <p className={`text-xs font-semibold truncate ${isCurrent ? "text-primary" : "text-zinc-200"}`}>
-                            {item.label}
-                          </p>
-                          <p className="text-[11px] text-zinc-500 truncate mt-0.5">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                      </motion.button>
+                        <p className={`text-xs font-semibold truncate ${isCurrent ? "text-primary" : "text-zinc-200"}`}>
+                          {item.label}
+                        </p>
+                      </button>
                     );
                   })}
                 </div>
@@ -633,16 +622,12 @@ export default function Home() {
             </ParallaxFrame>
           </div>
 
-          {/* Upcoming Series 02 ($5K -> $100K) */}
-          <SeriesProgressTracker
-            config={config}
-            dailyEntries={dailyEntries}
-            loading={loadingDaily}
-          />
+          {/* Interactive Brand Evolution Curve */}
+          <InteractiveCapitalCurve />
         </div>
       </section>
 
-      {/* 3. Morphing 3D Capabilities Showcase */}
+      {/* 3. Morphing 3D Brand Capabilities Showcase */}
       <section className="border-t border-white/[0.07] py-24 sm:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <motion.div
@@ -654,22 +639,22 @@ export default function Home() {
           >
             <motion.div variants={fadeUpItem} className="space-y-3">
               <p className="text-xs font-medium tracking-[0.2em] uppercase text-primary">
-                Operating Architecture
+                Craft &amp; Capability
               </p>
               <h2 className="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-50">
-                Engineered for compounding scale
+                Engineered as a Living Brand House
               </h2>
             </motion.div>
             <motion.p
               variants={fadeUpItem}
               className="max-w-md text-sm sm:text-base text-zinc-400 leading-relaxed"
             >
-              Select or hover any discipline below to inspect our execution pillars and watch the interactive lattice morph.
+              Hover or select any pillar below to inspect how our divisions share design discipline, digital reach, and operational unity.
             </motion.p>
           </motion.div>
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Sticky Void 3D Morphing Canvas */}
+            {/* Sticky Morphing 3D Canvas */}
             <motion.div
               variants={scaleRevealItem}
               initial="hidden"
@@ -678,7 +663,7 @@ export default function Home() {
               className="lg:col-span-5 lg:sticky lg:top-24 space-y-6"
             >
               <div className="h-[320px] sm:h-[380px] lg:h-[420px] relative">
-                <ParticleSculpture shape={activeCap.shape} interactive density={500} />
+                <ParticleSculpture shape={activeCap.shape} interactive density={520} />
               </div>
 
               <AnimatePresence mode="wait">
@@ -699,18 +684,18 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() =>
-                      openChat(`Explain ELITE GROUP's ${activeCap.title} framework.`)
+                      openChat(`Explain ELITE GROUP's ${activeCap.title} direction.`)
                     }
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline cursor-pointer shrink-0"
                   >
-                    Ask Strategist
+                    Ask Advisor
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </motion.div>
               </AnimatePresence>
             </motion.div>
 
-            {/* Right Interactive Cursor-Spotlight Grid */}
+            {/* Right Interactive Grid */}
             <motion.div
               variants={staggerContainer}
               initial="hidden"
@@ -791,7 +776,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Full-Bleed Ventures Index & Live Hover Visual */}
+      {/* 4. Flagship Brand Divisions Index & Live Preview */}
       <section className="border-t border-white/[0.07] py-24 sm:py-32 bg-[#07070a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <motion.div
@@ -803,22 +788,22 @@ export default function Home() {
           >
             <motion.div variants={fadeUpItem} className="space-y-3">
               <p className="text-xs font-medium tracking-[0.2em] uppercase text-primary">
-                Future Project Portfolio
+                House of Brands · 2020 – 2033
               </p>
               <h2 className="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-50">
-                Planned Ventures &amp; Concepts
+                Our Four Flagship Divisions
               </h2>
             </motion.div>
             <motion.div variants={fadeUpItem} className="max-w-md space-y-3">
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Upcoming future-project businesses spanning consumer beverages, structured capital allocation, and tailored apparel planned toward 2030.
+                Click any brand below to enter its dedicated showcase across beverage, fashion, smart digital solutions, and brand holdings.
               </p>
               <div className="flex flex-wrap items-center gap-5">
                 <Link
                   to="/portfolio"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-100 hover:text-primary transition-colors"
                 >
-                  Full Project Portfolio
+                  Full Brand Portfolio
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 {safeShopUrl && (
@@ -838,7 +823,6 @@ export default function Home() {
           </motion.div>
 
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Numbered Editorial Venture List */}
             <motion.div
               variants={staggerContainer}
               initial="hidden"
@@ -848,15 +832,10 @@ export default function Home() {
             >
               {brands.map((brand, idx) => {
                 const isSelected = idx === activeVentureIndex;
-                const isSoftDrink =
-                  brand?.id === "brand-1" ||
-                  /elite\s*soft\s*drink/i.test(String(brand?.name || ""));
-                const isFashion =
-                  brand?.id === "brand-3" ||
-                  /elite.*fashion/i.test(String(brand?.name || ""));
-                const isSmartOnline =
-                  brand?.id === "brand-4" ||
-                  /smart\s*online/i.test(String(brand?.name || ""));
+                const nameStr = String(brand?.name || "");
+                const isSoftDrink = brand?.id === "brand-1" || /elite\s*soft\s*drink/i.test(nameStr);
+                const isFashion = brand?.id === "brand-3" || /elite.*fashion/i.test(nameStr);
+                const isSmartOnline = brand?.id === "brand-4" || /smart\s*online/i.test(nameStr);
                 const targetHref = isSoftDrink
                   ? "/elite-soft-drink"
                   : isFashion
@@ -864,11 +843,10 @@ export default function Home() {
                   : isSmartOnline
                   ? "/elite-smart-online"
                   : sanitizeHref(
-                      brand.link && brand.link !== "#" ? brand.link : "/vision",
-                      "/vision"
+                      brand.link && brand.link !== "#" ? brand.link : "/portfolio",
+                      "/portfolio"
                     );
-                const isVideoBrandPage = isSoftDrink || isFashion || isSmartOnline;
-                const isExternal = /^https?:\/\//i.test(targetHref);
+                const isInteractivePage = isSoftDrink || isFashion || isSmartOnline;
                 const linkClass = `relative z-10 w-10 h-10 rounded-full border flex items-center justify-center shrink-0 transition-all duration-200 ${
                   isSelected
                     ? "border-primary bg-primary text-zinc-950 scale-105"
@@ -880,12 +858,8 @@ export default function Home() {
                     variants={fadeUpItem}
                     onMouseEnter={() => setActiveVentureIndex(idx)}
                     onClick={() => {
-                      if (isSoftDrink) {
-                        navigate("/elite-soft-drink");
-                      } else if (isFashion) {
-                        navigate("/elite-fashion");
-                      } else if (isSmartOnline) {
-                        navigate("/elite-smart-online");
+                      if (isInteractivePage) {
+                        navigate(targetHref);
                       } else {
                         setActiveVentureIndex(idx);
                       }
@@ -895,12 +869,8 @@ export default function Home() {
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        if (isSoftDrink) {
-                          navigate("/elite-soft-drink");
-                        } else if (isFashion) {
-                          navigate("/elite-fashion");
-                        } else if (isSmartOnline) {
-                          navigate("/elite-smart-online");
+                        if (isInteractivePage) {
+                          navigate(targetHref);
                         } else {
                           setActiveVentureIndex(idx);
                         }
@@ -927,44 +897,27 @@ export default function Home() {
                       <div className="min-w-0 space-y-1">
                         <h3
                           className={`font-heading text-2xl sm:text-3xl font-semibold tracking-tight transition-colors truncate ${
-                            isSelected
-                              ? "text-zinc-50"
-                              : "text-zinc-400 group-hover:text-zinc-100"
+                            isSelected ? "text-zinc-50" : "text-zinc-400 group-hover:text-zinc-100"
                           }`}
                         >
                           {isFashion ? "ELITE 1M FASHION" : brand.name}
                         </h3>
                         <p className="text-xs text-zinc-500">
                           <span>{brand.tagline}</span>
-                          <span aria-hidden="true" className="mx-2 text-zinc-700">
-                            ·
-                          </span>
-                          <span>{isVideoBrandPage ? "Video Brand Page" : "Operating Division"}</span>
+                          <span aria-hidden="true" className="mx-2 text-zinc-700">·</span>
+                          <span>{isInteractivePage ? "Interactive Experience" : "Brand Holdings"}</span>
                         </p>
                       </div>
                     </div>
 
-                    {isExternal ? (
-                      <a
-                        href={targetHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Explore ${brand.name}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className={linkClass}
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    ) : (
-                      <Link
-                        to={targetHref}
-                        aria-label={`Explore ${brand.name}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className={linkClass}
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
-                    )}
+                    <Link
+                      to={targetHref}
+                      aria-label={`Explore ${brand.name}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className={linkClass}
+                    >
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
                   </motion.div>
                 );
               })}
@@ -989,18 +942,15 @@ export default function Home() {
                 >
                   <div className="aspect-[16/10] relative overflow-hidden bg-zinc-950">
                     <motion.img
-                      src={sanitizeImageSrc(activeVenture?.image, LOCAL_ASSETS.corporateHq)}
-                      alt={activeVenture?.name || "GLOBAL ELITE 1M TEAM Venture"}
+                      src={sanitizeImageSrc(activeVenture?.image, LOCAL_ASSETS.brandHeritage)}
+                      alt={activeVenture?.name || "ELITE GROUP Brand"}
                       loading="lazy"
                       decoding="async"
                       initial={{ scale: 1.07 }}
                       animate={{ scale: 1 }}
-                      transition={{ duration: 1.4, ease: EASE_OUT_EXPO }}
+                      transition={{ duration: 1.3, ease: EASE_OUT_EXPO }}
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.corporateHq;
-                      }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0f] via-black/15 to-transparent" />
                   </div>
@@ -1018,74 +968,20 @@ export default function Home() {
                       {activeVenture?.desc}
                     </p>
                     <div className="pt-3 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4">
-                      {(() => {
-                        const isSoftDrinkActive =
-                          activeVenture?.id === "brand-1" ||
-                          /elite\s*soft\s*drink/i.test(String(activeVenture?.name || ""));
-                        const isFashionActive =
-                          activeVenture?.id === "brand-3" ||
-                          /elite.*fashion/i.test(String(activeVenture?.name || ""));
-                        const isSmartOnlineActive =
-                          activeVenture?.id === "brand-4" ||
-                          /smart\s*online/i.test(String(activeVenture?.name || ""));
-                        const targetHref = isSoftDrinkActive
-                          ? "/elite-soft-drink"
-                          : isFashionActive
-                          ? "/elite-fashion"
-                          : isSmartOnlineActive
-                          ? "/elite-smart-online"
-                          : sanitizeHref(
-                              activeVenture?.link && activeVenture.link !== "#"
-                                ? activeVenture.link
-                                : "/vision",
-                              "/vision"
-                            );
-                        const isExternal = /^https?:\/\//i.test(targetHref);
-                        return isExternal ? (
-                          <a
-                            href={targetHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center text-xs font-semibold uppercase tracking-widest text-zinc-100 hover:text-primary transition-colors"
-                          >
-                            Explore Division
-                            <ArrowUpRight className="ml-2 w-3.5 h-3.5" />
-                          </a>
-                        ) : (
-                          <Link
-                            to={targetHref}
-                            className="inline-flex items-center text-xs font-semibold uppercase tracking-widest text-zinc-100 hover:text-primary transition-colors"
-                          >
-                            {isSoftDrinkActive || isFashionActive || isSmartOnlineActive
-                              ? "Open Brand Page"
-                              : "Explore Division"}
-                            <ArrowRight className="ml-2 w-3.5 h-3.5" />
-                          </Link>
-                        );
-                      })()}
-                      <div className="flex items-center gap-4">
-                        {safeShopUrl && (
-                          <a
-                            href={safeShopUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary hover:text-zinc-50 transition-colors"
-                          >
-                            <ShoppingBag className="w-3.5 h-3.5" />
-                            Visit Store
-                            <ArrowUpRight className="w-3 h-3" />
-                          </a>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openChat(`Give me an executive brief on ${activeVenture?.name}.`)
-                          }
-                          className="text-xs text-zinc-400 hover:text-primary transition-colors cursor-pointer"
-                        >
-                          Ask Strategist
-                        </button>
-                      </div>
+                      <Link
+                        to={sanitizeHref(activeVenture?.link, "/portfolio")}
+                        className="inline-flex items-center text-xs font-semibold uppercase tracking-widest text-zinc-100 hover:text-primary transition-colors"
+                      >
+                        Explore Division
+                        <ArrowRight className="ml-2 w-3.5 h-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => openChat(`Tell me about ${activeVenture?.name} and its 2033 launch plan.`)}
+                        className="text-xs text-zinc-400 hover:text-primary transition-colors cursor-pointer"
+                      >
+                        Ask Advisor
+                      </button>
                     </div>
                   </div>
                 </motion.div>
@@ -1093,22 +989,22 @@ export default function Home() {
             </motion.div>
           </div>
 
-          {/* Highlighted Future Project Portfolio Grid */}
+          {/* Highlighted Portfolio Cards */}
           <div className="pt-8 border-t border-white/[0.07] space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="space-y-1.5">
                 <p className="text-xs font-medium tracking-[0.18em] uppercase text-primary">
-                  Portfolio Blueprints · 2025–2030
+                  Portfolio Highlights · 2020–2033
                 </p>
                 <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-50">
-                  Selected Future Project Initiatives
+                  Selected Brand Initiatives
                 </h3>
               </div>
               <Link
                 to="/portfolio"
                 className="inline-flex items-center gap-2 h-10 px-5 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-xs font-medium text-zinc-200 transition-colors self-start sm:self-auto whitespace-nowrap shrink-0"
               >
-                View All {DEFAULT_PORTFOLIO.length} Projects
+                View All {DEFAULT_PORTFOLIO.length} Initiatives
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -1130,14 +1026,11 @@ export default function Home() {
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden bg-zinc-950 relative">
                     <img
-                      src={sanitizeImageSrc(item.image, LOCAL_ASSETS.corporateHq)}
+                      src={sanitizeImageSrc(item.image, LOCAL_ASSETS.brandHeritage)}
                       alt={item.title}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = LOCAL_ASSETS.corporateHq;
-                      }}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0f] via-black/25 to-transparent" />
@@ -1162,9 +1055,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Full-Bleed Luminous Curved Horizon & Executive Leadership */}
+      {/* 5. Luminous Curved Horizon & Leadership */}
       <section className="relative border-t border-white/[0.07] pt-24 pb-24 sm:pb-32 overflow-hidden">
-        {/* Full-Width Curved Horizon Rim with Draw-On Path Reveal */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0.92 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
@@ -1173,11 +1065,7 @@ export default function Home() {
           className="pointer-events-none max-w-6xl mx-auto px-4 relative"
           aria-hidden="true"
         >
-          <svg
-            viewBox="0 0 1200 160"
-            preserveAspectRatio="none"
-            className="w-full h-24 sm:h-36"
-          >
+          <svg viewBox="0 0 1200 160" preserveAspectRatio="none" className="w-full h-24 sm:h-36">
             <defs>
               <radialGradient id="horizonRimGlow" cx="50%" cy="100%" r="65%">
                 <stop offset="0%" stopColor="rgba(226, 190, 83, 0.28)" />
@@ -1218,45 +1106,27 @@ export default function Home() {
               variants={fadeUpItem}
               className="text-xs font-medium uppercase tracking-[0.2em] text-primary"
             >
-              Future Project Mandate
+              Global Presence Roadmap
             </motion.p>
             <motion.h2
               variants={fadeUpItem}
               className="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-50"
             >
-              Planned Expansion Through 2030
+              Full Global Launch in 2033
             </motion.h2>
             <motion.p
               variants={fadeUpItem}
               className="text-sm sm:text-base text-zinc-400 leading-relaxed"
             >
-              {config.vision ||
-                "Building a borderless portfolio of upcoming consumer, financial, and digital enterprises as our future project matures."}
+              {config.vision}
             </motion.p>
-            <motion.div
-              variants={fadeUpItem}
-              className="pt-2 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm font-medium text-zinc-300"
-            >
-              {(config.globalCorridors || "Dhaka HQ · Dubai · London · Singapore")
-                .split("·")
-                .map((c) => c.trim())
-                .filter(Boolean)
-                .map((corridor, idx, arr) => (
-                  <span key={`${corridor}-${idx}`} className="inline-flex items-center gap-7">
-                    <span>{corridor}</span>
-                    {idx < arr.length - 1 && (
-                      <span className="text-primary/60" aria-hidden="true">·</span>
-                    )}
-                  </span>
-                ))}
-            </motion.div>
           </motion.div>
 
           <OrbitalCorridorMap />
 
           <ArchitecturalDivider />
 
-          {/* Founder & Team Board */}
+          {/* Founder & Leadership Board */}
           <div className="space-y-12">
             <motion.div
               variants={staggerContainer}
@@ -1270,7 +1140,7 @@ export default function Home() {
                   ELITE TEAM 07
                 </p>
                 <h2 className="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-50">
-                  Founder & Team
+                  Founder &amp; Team
                 </h2>
               </motion.div>
               <motion.div variants={fadeUpItem}>
@@ -1313,7 +1183,7 @@ export default function Home() {
                             </div>
                             <div className="space-y-1.5">
                               <p className="text-xs font-medium tracking-[0.18em] uppercase text-primary">
-                                Founder · GLOBAL ELITE 1M TEAM
+                                Founder &amp; Brand Architect · Est. 2020
                               </p>
                               <h3 className="font-heading text-2xl sm:text-3xl font-semibold text-zinc-50">
                                 <Link
@@ -1428,7 +1298,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. 2026 Executive Command Bar + Silk Horizon Closing Banner */}
+      {/* 6. Brand Advisor Bar & Closing Editorial Statement */}
       <section className="border-t border-white/[0.07] bg-[#07070a] py-24 sm:py-32 relative overflow-hidden">
         <div
           className="pointer-events-none absolute -inset-y-16 left-1/4 w-2/3 bg-gradient-to-r from-transparent via-primary/[0.12] to-transparent blur-3xl animate-silk-sweep"
@@ -1436,7 +1306,6 @@ export default function Home() {
         />
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {/* Interactive Strategist Command Palette Bar */}
           <motion.div
             variants={scaleRevealItem}
             initial="hidden"
@@ -1447,13 +1316,13 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-medium tracking-[0.18em] uppercase text-primary">
-                  Executive Intelligence
+                  Brand Concierge
                 </p>
                 <h2 className="font-heading text-2xl font-semibold text-zinc-50 mt-1">
-                  Consult the AI Strategist
+                  Consult the Brand Advisor
                 </h2>
               </div>
-              <p className="text-xs text-zinc-500">Real-time portfolio & roadmap synthesis</p>
+              <p className="text-xs text-zinc-500">2020–2033 Roadmap &amp; Division Insights</p>
             </div>
 
             <form onSubmit={handleInlineAsk} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -1461,7 +1330,7 @@ export default function Home() {
                 type="text"
                 value={inlinePrompt}
                 onChange={(e) => setInlinePrompt(e.target.value)}
-                placeholder="Ask about our $600 to $5K challenge, divisions, or 2030 targets..."
+                placeholder="Ask about our 2020 origin, divisions, or 2033 global launch..."
                 className="flex-1 h-12 px-5 rounded-full bg-black/50 border border-white/15 focus:border-primary/60 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none transition-colors"
               />
               <button
@@ -1474,12 +1343,12 @@ export default function Home() {
             </form>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-500">
-              <span>Quick briefings:</span>
-              {["$600 → $5K Series", "$1M Roadmap", "Elite Soft Drink", "Leadership Board"].map((topic) => (
+              <span>Quick topics:</span>
+              {["2020–2033 Story", "ELITE 1M FASHION", "Elite Soft Drink", "ELITE VENTURES"].map((topic) => (
                 <button
                   key={topic}
                   type="button"
-                  onClick={() => openChat(`Brief me on ${topic}`)}
+                  onClick={() => openChat(`Tell me about ${topic}`)}
                   className="text-zinc-300 hover:text-primary underline underline-offset-4 cursor-pointer transition-colors"
                 >
                   {topic}
@@ -1505,7 +1374,7 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Closing Editorial Quote & Final Action */}
+          {/* Closing Editorial Quote */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
@@ -1520,7 +1389,7 @@ export default function Home() {
               variants={fadeUpItem}
               className="font-heading text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-50 leading-tight"
             >
-              We turn bold vision into lasting global enterprises.
+              Built with patience since 2020. Launching worldwide in 2033.
             </motion.h2>
             <motion.p
               variants={fadeUpItem}
@@ -1533,29 +1402,26 @@ export default function Home() {
               className="text-xs font-medium tracking-widest uppercase text-primary"
             >
               <Link to="/md-joy-hossen" className="hover:underline">
-                {config.mdName && config.mdName !== "MD Joy Hossen"
-                  ? config.mdName
-                  : "MD JOY HOSSEN"}
+                {config.mdName || "MD JOY HOSSEN"}
               </Link>{" "}
-              · Founder · GLOBAL ELITE 1M TEAM
+              · Founder &amp; Brand Architect · GLOBAL ELITE 1M TEAM
             </motion.p>
             <motion.div
               variants={fadeUpItem}
               className="pt-3 flex flex-wrap items-center justify-center gap-4"
             >
-              <button
-                type="button"
-                onClick={() => openChat()}
-                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-primary text-zinc-950 hover:brightness-110 text-sm font-semibold transition-all cursor-pointer"
-              >
-                Launch Strategist Chat
-                <ArrowRight className="w-4 h-4" />
-              </button>
               <Link
                 to="/vision"
+                className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-primary text-zinc-950 hover:brightness-110 text-sm font-semibold transition-all"
+              >
+                Explore Vision 2033
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/mission"
                 className="inline-flex items-center gap-2 h-12 px-7 rounded-full border border-white/15 hover:border-primary/45 hover:text-primary text-sm font-medium text-zinc-200 transition-colors"
               >
-                Explore Vision 2030
+                Read Brand Mission
               </Link>
             </motion.div>
           </motion.div>

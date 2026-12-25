@@ -15,9 +15,9 @@ interface ChatMessage {
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const SUGGESTED_PROMPTS = [
-  "Outline the $1K to $1M scaling strategy",
-  "Overview of Elite Soft Drink & Elite Funder",
-  "How is ELITE TEAM 07 preparing for 2030?",
+  "Share the 2020 to 2033 brand roadmap",
+  "Overview of Elite Soft Drink & ELITE VENTURES",
+  "Tell me about ELITE 1M FASHION & Smart Online OS",
 ];
 
 function renderFormattedText(raw: string) {
@@ -94,7 +94,7 @@ export function ExecutiveChatModal() {
   const initialGreeting: ChatMessage = {
     id: "welcome",
     role: "assistant",
-    content: `Welcome to ${config.companyName || "ELITE GROUP"}. Ask about our $1K to $1M trajectory, core ventures, leadership board, or 2030 expansion roadmap.`,
+    content: `Welcome to ${config.companyName || "ELITE GROUP"}. Started in 2020, launching full global operations in 2033. Ask about our brand mission, divisions, or leadership.`,
     animateReveal: false,
   };
 
@@ -157,7 +157,7 @@ export function ExecutiveChatModal() {
       }
       const replyText =
         data?.text ||
-        "Command acknowledged. GLOBAL ELITE 1M TEAM operations continue toward the 2030 milestone.";
+        "Command acknowledged. Our brand house continues building steadily toward full global launch in 2033.";
 
       setMessages((prev) => [
         ...prev,
@@ -396,7 +396,7 @@ export function ExecutiveChatModal() {
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask about strategy, ventures, or 2030 goals..."
+                    placeholder="Ask about our brand, divisions, or 2033 launch..."
                     disabled={isLoading}
                     className="flex-1 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none disabled:opacity-60"
                   />
