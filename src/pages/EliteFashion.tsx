@@ -253,16 +253,27 @@ export default function EliteFashion() {
   const currentSelectionKey = `${drop.id}-${selectedSize}-${selectedWidth}`;
   const isCurrentJustAdded = justAddedKey === currentSelectionKey;
 
-  const mutedTextClass = drop.isLight ? "text-zinc-600" : "text-zinc-400";
-  const bodyTextClass = drop.isLight ? "text-zinc-700" : "text-zinc-300";
+  const isMidTone = drop.id === "dusk-trail";
+  const mutedTextClass = drop.isLight
+    ? "text-zinc-800"
+    : isMidTone
+    ? "text-zinc-200"
+    : "text-zinc-400";
+  const bodyTextClass = drop.isLight
+    ? "text-zinc-900"
+    : isMidTone
+    ? "text-zinc-100"
+    : "text-zinc-300";
   const primaryTextClass = drop.isLight ? "text-zinc-950" : "text-zinc-50";
-  const borderHairlineClass = drop.isLight ? "border-zinc-900/14" : "border-white/[0.12]";
+  const borderHairlineClass = drop.isLight ? "border-zinc-900/18" : "border-white/[0.14]";
   const panelSurfaceClass = drop.isLight
-    ? "bg-white/88 border-zinc-900/12 text-zinc-950 shadow-xl shadow-black/[0.06]"
-    : "bg-black/50 border-white/[0.12] text-zinc-50 shadow-2xl shadow-black/50";
+    ? "bg-white/92 border-zinc-900/14 text-zinc-950 shadow-xl shadow-black/[0.08]"
+    : isMidTone
+    ? "bg-[#191f26]/82 border-white/[0.16] text-zinc-50 shadow-2xl shadow-black/45"
+    : "bg-black/55 border-white/[0.12] text-zinc-50 shadow-2xl shadow-black/50";
   const secondaryBtnClass = drop.isLight
-    ? "border-zinc-900/18 text-zinc-800 hover:border-zinc-900/45 hover:bg-zinc-900/[0.04]"
-    : "border-white/15 text-zinc-200 hover:border-white/40 hover:bg-white/[0.05]";
+    ? "border-zinc-900/22 text-zinc-900 hover:border-zinc-900/55 hover:bg-zinc-900/[0.05]"
+    : "border-white/20 text-zinc-100 hover:border-white/45 hover:bg-white/[0.06]";
 
   return (
     <div
@@ -291,8 +302,8 @@ export default function EliteFashion() {
             to="/portfolio"
             className={`inline-flex items-center gap-2 text-xs font-medium transition-colors min-h-[40px] whitespace-nowrap shrink-0 ${
               drop.isLight
-                ? "text-zinc-700 hover:text-zinc-950"
-                : "text-zinc-300 hover:text-white"
+                ? "text-zinc-800 hover:text-zinc-950"
+                : "text-zinc-200 hover:text-white"
             }`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -429,9 +440,9 @@ export default function EliteFashion() {
           >
             {/* Precision Orbital Ring Accent (Compositor Transform Only) */}
             <div
-              className="pointer-events-none absolute w-[260px] h-[260px] sm:w-[370px] sm:h-[370px] lg:w-[420px] lg:h-[420px] rounded-full border transition-colors duration-500 animate-orbit-slow"
+              className="pointer-events-none absolute w-[250px] h-[250px] sm:w-[360px] sm:h-[360px] lg:w-[410px] lg:h-[410px] rounded-full border transition-colors duration-500 animate-orbit-slow"
               style={{
-                borderColor: drop.isLight ? "rgba(15,23,42,0.08)" : "rgba(255,255,255,0.07)",
+                borderColor: drop.isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.08)",
                 borderStyle: "dashed",
               }}
               aria-hidden="true"
@@ -439,60 +450,56 @@ export default function EliteFashion() {
 
             {/* Ambient Stage Halo */}
             <div
-              className="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-45 transition-colors duration-500"
+              className="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-3xl opacity-40 transition-colors duration-500"
               style={{ backgroundColor: drop.glowRgba }}
               aria-hidden="true"
             />
 
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={drop.id}
-                custom={direction}
-                initial={{ opacity: 0, x: direction * 54, scale: 0.92, rotate: direction * -4 }}
-                animate={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, x: direction * -54, scale: 0.92, rotate: direction * 4 }}
-                transition={{ duration: 0.46, ease: EASE_OUT_EXPO }}
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : {
-                        rotateX,
-                        rotateY,
-                        x: floatX,
-                        y: floatY,
-                        transformStyle: "preserve-3d",
-                      }
-                }
-                className="relative w-full max-w-[590px] aspect-[4/3] flex items-center justify-center"
-              >
-                <img
-                  src={drop.image}
-                  alt={`${drop.fullName} — ELITE 1M FASHION silhouette`}
-                  draggable={false}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain pointer-events-none"
-                  style={{
-                    maskImage:
-                      "radial-gradient(ellipse 75% 71% at 50% 50%, #000 60%, transparent 98%)",
-                    WebkitMaskImage:
-                      "radial-gradient(ellipse 75% 71% at 50% 50%, #000 60%, transparent 98%)",
-                  }}
-                />
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Studio Ground Contact Shadow */}
-            <div
-              className="pointer-events-none w-2/3 max-w-[360px] h-6 -mt-3 rounded-full blur-xl opacity-40 transition-colors duration-500"
-              style={{
-                background: drop.isLight ? "rgba(15, 23, 42, 0.32)" : "rgba(0, 0, 0, 0.9)",
-              }}
-              aria-hidden="true"
-            />
+            {/* Outer 3D Parallax Wrapper (Isolated from AnimatePresence x/rotate) */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      rotateX,
+                      rotateY,
+                      x: floatX,
+                      y: floatY,
+                      transformStyle: "preserve-3d",
+                    }
+              }
+              className="relative w-full max-w-[600px] aspect-[4/3] flex items-center justify-center"
+            >
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={drop.id}
+                  custom={direction}
+                  initial={{ opacity: 0, x: direction * 46, scale: 0.94, rotate: direction * -3 }}
+                  animate={{ opacity: 1, x: 0, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, x: direction * -46, scale: 0.94, rotate: direction * 3 }}
+                  transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
+                  className="relative w-full h-full flex items-center justify-center"
+                >
+                  <img
+                    src={drop.image}
+                    alt={`${drop.fullName} — ELITE 1M FASHION silhouette`}
+                    draggable={false}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain pointer-events-none"
+                    style={{
+                      maskImage:
+                        "radial-gradient(ellipse 96% 92% at 50% 50%, #000 72%, transparent 100%)",
+                      WebkitMaskImage:
+                        "radial-gradient(ellipse 96% 92% at 50% 50%, #000 72%, transparent 100%)",
+                    }}
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
 
             {/* Single-Line Material Metadata Below Turntable */}
-            <p className={`mt-4 text-xs text-center ${mutedTextClass}`}>
+            <p className={`mt-3 text-xs text-center ${mutedTextClass}`}>
               {drop.specs.upper} · {drop.specs.outsole}
             </p>
           </div>
@@ -676,10 +683,10 @@ export default function EliteFashion() {
         {/* Bottom Pair Switcher Dock + Auto-Cycle Reel Toggle */}
         <div className="pt-2 flex flex-col items-center gap-3">
           <div
-            className={`inline-flex items-center gap-2 p-2 rounded-2xl border backdrop-blur-xl max-w-full overflow-x-auto ${
+            className={`inline-flex items-center gap-2 p-2.5 rounded-2xl border backdrop-blur-xl max-w-full overflow-x-auto ${
               drop.isLight
-                ? "bg-white/80 border-zinc-900/12 shadow-lg shadow-black/[0.05]"
-                : "bg-black/55 border-white/12 shadow-xl shadow-black/50"
+                ? "bg-white/88 border-zinc-900/14 shadow-lg shadow-black/[0.06]"
+                : "bg-black/60 border-white/14 shadow-xl shadow-black/50"
             }`}
             role="tablist"
             aria-label="Select ELITE 1M FASHION edition"
@@ -739,8 +746,17 @@ export default function EliteFashion() {
         </div>
       </section>
 
+      {/* Smooth Atmospheric Bridge Into Obsidian Collection Grid */}
+      <div
+        className="relative z-10 h-16 -mt-4 pointer-events-none"
+        aria-hidden="true"
+        style={{
+          background: "linear-gradient(to bottom, transparent 0%, #050507 100%)",
+        }}
+      />
+
       {/* 2. Featured 6-Drop Capsule Lookbook Grid */}
-      <section className="relative z-10 bg-[#050507] border-t border-white/[0.08] py-20 lg:py-24 px-4 sm:px-6 lg:px-10">
+      <section className="relative z-10 bg-[#050507] py-16 lg:py-24 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1320px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-xl">
@@ -783,7 +799,10 @@ export default function EliteFashion() {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div
+            key={activeFilter}
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          >
             {filteredDrops.map((item) => {
               const globalIdx = FASHION_DROPS.findIndex((d) => d.id === item.id);
               const quickKey = `${item.id}-${selectedSize}-${selectedWidth}`;
@@ -791,11 +810,9 @@ export default function EliteFashion() {
               return (
                 <motion.article
                   key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={SCROLL_VIEWPORT}
-                  transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
                   className="group rounded-2xl border border-white/[0.08] bg-[#0b0b10] overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 hover:border-white/20"
                 >
                   <button
@@ -980,7 +997,7 @@ export default function EliteFashion() {
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover aspect-[16/9] lg:aspect-auto"
+              className="w-full h-full min-h-[300px] object-cover aspect-[16/9] lg:aspect-auto"
             />
           </div>
 
